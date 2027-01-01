@@ -95,15 +95,15 @@ python3 tools/decimate_props.py
 
 | 파일 | 크기 | 설명 |
 |---|---|---|
-| `index.html` | 161,835 B (2,644행) | UI·CSS·three.js 장면·GLB 소품 로더·오디오·게임 로직 전체 (단일 파일) |
-| `qa.py` | 65,540 B (912행) | Playwright QA **194개 체크** + 스크린샷 4장 + 오디오/벨 스펙트럼 프로브 |
+| `index.html` | 163,187 B (2,668행) | UI·CSS·three.js 장면·GLB 소품 로더·오디오·게임 로직 전체 (단일 파일) |
+| `qa.py` | 66,050 B (923행) | Playwright QA **194개 체크** + 스크린샷 4장 + 오디오/벨 스펙트럼 프로브 |
 | `assets/vintage_rotary_phone.glb` | (미포함) | Meshy 6 Lite 다이얼 전화기 — 브라우저 차단으로 미생성, 절차 도형 폴백 |
 | `assets/swivel_desk_chair.glb` | (미포함) | Meshy 6 Lite 회전의자 — 〃 |
 | `assets/desk_lamp.glb` | (미포함) | Meshy 6 Lite 책상 스탠드 — 〃 |
 | `assets/props_manifest.json` | — | 경량화 전후 삼각형 수·용량 기록 (QA가 읽음) — GLB 추가 시 생성 |
 | `vendor/three.module.min.js` | 691,648 B | three.js r170 (horong-xr 사본과 바이트 동일) |
 | `vendor/GLTFLoader.js` · `vendor/BufferGeometryUtils.js` | 110,266 B · 31,768 B | three.js r170 addons 로컬 사본 (import 경로만 상대 경로로 수정) |
-| `_preview/v3_01_desk_props_desktop.png` | 1280×720 | 소품 3종 + 교환대, 1통 울림·메모장 |
+| `_preview/v3_01_desk_props_desktop.png` | 1280×720 | 교환대 + 소품(현재 절차 폴백), 1통 울림·메모장 |
 | `_preview/v3_02_dual_ring_round4.png` | 1280×720 | 후반 동시 울림(4 역전 긴급 + 1 부두 보통) + 메모장 |
 | `_preview/v3_03_mobile_play.png` | 390×844 | 모바일 동시 울림 1구간 — 카드가 소켓·소품을 가리지 않음 |
 | `_preview/v3_04_ending_5calls.png` | 1280×720 | 5행 교환 기록 + `반전 단서 4/4 수집` 엔딩 |
