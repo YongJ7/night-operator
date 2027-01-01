@@ -16,6 +16,7 @@
     --side-w:330px;
   }
   *{ box-sizing:border-box; }
+  [hidden]{ display:none !important; }
   html,body{ margin:0; height:100%; overflow:hidden; background:#070b14; font-family:var(--sans); color:var(--cream); -webkit-tap-highlight-color:transparent; }
   body{ -webkit-user-select:none; user-select:none; }
   #stage{ position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; outline:none; }
@@ -81,9 +82,30 @@
   #capActions .btn{ flex:1 1 auto; }
   @media (max-width:400px){ .ex .say{ font-size:13.5px; } }
 
-  /* on phones the result card docks to the bottom so the patched panel & cables stay visible above it */
+  /* on phones the result card docks to the bottom so the patched panel & cables stay visible above it.
+     v2: compact max-height (<=32vh / 280px) so the socket row and sagging 3D cable are never covered; the card scrolls inside,
+     actions stay sticky at the bottom, and a 접기/펼치기 chip collapses the dialogue to a tiny summary. */
   body:not(.layout-column)[data-phase="result"] #caption{ top:auto; bottom:calc(var(--safe-bottom) + 46px); }
   body:not(.layout-column)[data-phase="result"] #dock{ opacity:0; }
+  body:not(.layout-column)[data-phase="result"] #caption .card{ max-height:min(32vh, 280px); padding:8px 12px 8px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  body:not(.layout-column)[data-phase="result"] #capText{ font-size:14.5px; }
+  body:not(.layout-column)[data-phase="result"] .ex{ margin-top:6px; }
+  body:not(.layout-column)[data-phase="result"] .ex .say{ font-size:13px; line-height:1.46; }
+  body:not(.layout-column)[data-phase="result"] .ex.narr{ margin-top:7px; padding-top:6px; font-size:12px; line-height:1.5; }
+  body:not(.layout-column)[data-phase="result"] #clueCard{ margin-top:6px; padding:6px 9px; font-size:11.8px; line-height:1.42; }
+  body:not(.layout-column)[data-phase="result"] #capHint{ margin-top:5px; }
+  body:not(.layout-column)[data-phase="result"] #capActions{ margin-top:6px; position:sticky; bottom:-2px; padding:5px 0 1px; background:linear-gradient(180deg, rgba(20,16,12,0), rgba(20,16,12,.97) 34%); z-index:2; }
+  body:not(.layout-column)[data-phase="result"] #capActions .btn.sm{ padding:9px 12px; font-size:13px; }
+  body:not(.layout-column)[data-phase="result"] #caption .card.folded #capExchange,
+  body:not(.layout-column)[data-phase="result"] #caption .card.folded #clueCard,
+  body:not(.layout-column)[data-phase="result"] #caption .card.folded #capHint{ display:none !important; }
+  body:not(.layout-column)[data-phase="result"] #caption .card.folded #capActions{ position:static; background:none; }
+  #capFold{ display:none; flex:0 0 auto; margin-left:2px; border:1px solid var(--line); background:rgba(243,231,207,.08); color:#ffd9a2; font-family:var(--sans); font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; cursor:pointer; white-space:nowrap; }
+  body:not(.layout-column)[data-phase="result"] #capFold:not([hidden]){ display:inline-flex; align-items:center; }
+  #capFold:active{ transform:translateY(1px); }
+  #miniLink{ display:flex; align-items:center; gap:6px; margin:3px 0 4px; font-size:11.5px; font-weight:800; color:#ffe2b4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #miniLink i{ width:8px; height:8px; border-radius:50%; flex:0 0 auto; box-shadow:0 0 8px currentColor; }
+  #miniLink .mk{ margin-left:auto; font-size:10px; font-weight:800; padding:1px 7px; border-radius:999px; background:rgba(255,205,120,.16); border:1px solid rgba(255,205,120,.4); color:#ffe2ae; }
   /* ---------- column layout (landscape desktop/tablet): scene left, card right ---------- */
   .layout-column #caption{ left:auto; right:14px; top:66px; transform:none; width:var(--side-w); }
   .layout-column #caption .card{ max-height:calc(100vh - 90px); }
@@ -170,8 +192,60 @@
   #loading p{ margin:0; font-family:var(--serif); font-size:14.5px; letter-spacing:.06em; }
   #loading.error p{ color:#ffb0a0; }
 
+  /* ---------- v2: dual ringing panel · urgency · delay note · reject feedback ---------- */
+  #capBadge[data-kind="urgent"]{ background:rgba(255,96,72,.24); color:#ffd1c6; border-color:rgba(255,110,90,.68); }
+  #capBadge[data-kind="delay"]{ background:rgba(255,90,74,.2); color:#ffc2b8; border-color:rgba(255,110,90,.5); }
+  #dualPanel{ display:flex; flex-direction:column; gap:5px; margin:8px 0 2px; }
+  .dp-row{ padding:5px 7px 6px; border-radius:9px; background:rgba(255,255,255,.04); border:1px solid rgba(255,205,140,.18); cursor:pointer; transition:border-color .2s, background .2s, opacity .2s; }
+  .dp-row.active{ border-color:rgba(255,208,130,.62); background:rgba(255,196,110,.12); cursor:default; }
+  .dp-row.held{ opacity:.66; }
+  .dp-top{ display:flex; align-items:center; gap:5px; }
+  .dp-dot{ width:8px; height:8px; border-radius:50%; flex:0 0 auto; box-shadow:0 0 8px currentColor; }
+  .dp-name{ font-size:12px; font-weight:800; color:#fff1da; white-space:nowrap; }
+  .dp-urg{ font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:999px; white-space:nowrap; }
+  .dp-urg.urgent{ background:rgba(255,96,72,.26); color:#ffcabd; border:1px solid rgba(255,120,96,.6); }
+  .dp-urg.normal{ background:rgba(255,200,100,.14); color:#ffe0a8; border:1px solid rgba(255,200,110,.35); }
+  .dp-row.held .dp-urg{ background:rgba(190,200,255,.14); color:#dfe4ff; border-color:rgba(190,200,255,.36); }
+  .dp-sec{ margin-left:auto; font-size:11px; font-weight:800; color:#ffe3b6; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .dp-btn{ flex:0 0 auto; font-family:var(--sans); font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; border:1px solid rgba(255,206,140,.45); background:rgba(243,231,207,.1); color:#ffe6c2; cursor:pointer; white-space:nowrap; }
+  .dp-btn:active{ transform:translateY(1px); }
+  .dp-here{ flex:0 0 auto; font-size:10px; font-weight:800; color:#ffcf8a; opacity:.88; white-space:nowrap; }
+  .dp-gauge{ height:5px; margin-top:4px; border-radius:999px; background:rgba(255,255,255,.1); overflow:hidden; }
+  .dp-fill{ display:block; height:100%; width:100%; border-radius:999px; background:#ffcf6b; box-shadow:0 0 8px rgba(255,150,90,.55); }
+  .dp-row.low .dp-fill{ background:#ff5a4a !important; animation:lowPulse .42s ease-in-out infinite alternate; }
+  @keyframes lowPulse{ from{ opacity:.5; } to{ opacity:1; } }
+  #delayNote{ margin-top:7px; font-size:11.5px; font-weight:800; color:#ffb3a6; background:rgba(255,90,74,.14); border:1px solid rgba(255,110,90,.5); border-radius:8px; padding:5px 9px; word-break:keep-all; }
+  .kind.delay{ background:rgba(255,90,74,.22); color:#ffc2b8; border:1px solid rgba(255,110,90,.55); }
+  .logRow .fix{ font-style:normal; font-size:10px; font-weight:800; color:#ffd48a; border:1px solid rgba(255,200,120,.4); border-radius:999px; padding:1px 6px; flex:0 0 auto; }
+  #endingNote{ display:none; margin-top:8px; font-size:11.5px; font-weight:800; color:#ffe0b0; }
+  #endingNote.on{ display:block; }
+  .hot.urgent .ring{ border-color:#ff7a5c; animation-duration:.98s; }
+  .hot.urgent .pip{ background:#ff8a70; color:#1b0d08; }
+  .hot.heldring .ring{ border-color:#b9c4ff; border-style:dashed; opacity:.8; animation:none; }
+  .hot.heldring .pip{ background:#c7d0ff; color:#141826; }
+  .hot.reject .ring{ border:2.5px solid #ff5a4a !important; border-style:solid !important; opacity:1 !important; background:rgba(255,90,74,.18) !important; box-shadow:0 0 0 5px rgba(255,90,74,.32), 0 0 16px rgba(255,90,74,.75) !important; transition:none !important; }
+  .hot.reject{ animation:hotShake .2s linear; }
+  @keyframes hotShake{ 0%,100%{ transform:translate(0,0); } 20%{ transform:translate(-5px,0); } 45%{ transform:translate(5px,0); } 70%{ transform:translate(-3px,1px); } 88%{ transform:translate(2px,-1px); } }
+
+  /* ---------- v2: 교환실 메모장 (desktop always-on small card / mobile vertical tab + sheet) ---------- */
+  #memo{ display:none; position:fixed; z-index:24; left:12px; top:54px; width:236px; padding:7px 10px 8px; border-radius:12px; background:linear-gradient(180deg, rgba(30,24,18,.9), rgba(14,11,9,.92)); border:1px solid rgba(255,205,140,.24); box-shadow:0 10px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,224,180,.08); color:var(--cream); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); }
+  body.layout-column[data-stage="playing"] #memo{ display:block; }
+  body:not(.layout-column).memo-open[data-stage="playing"] #memo{ display:flex; flex-direction:column; left:10px; right:10px; top:auto; bottom:calc(var(--safe-bottom) + 42px); width:auto; max-height:44vh; z-index:27; }
+  .memo-head{ display:flex; align-items:center; gap:6px; margin-bottom:3px; }
+  .memo-k{ font-size:10px; font-weight:800; letter-spacing:.14em; color:#ffb65c; }
+  #memoClose{ display:none; margin-left:auto; border:1px solid var(--line); background:rgba(243,231,207,.08); color:#ffd9a2; font-family:var(--sans); font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:999px; cursor:pointer; }
+  body:not(.layout-column) #memoClose{ display:inline-flex; }
+  .memo-body{ overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  .memo-row{ display:grid; grid-template-columns:8px 1fr; column-gap:5px; font-size:10.2px; line-height:1.36; color:#efe0c6; word-break:keep-all; padding:1.5px 0; }
+  .memo-row i{ width:6px; height:6px; margin-top:3.5px; border-radius:50%; box-shadow:0 0 6px currentColor; }
+  .memo-row b{ color:#ffe3b4; font-weight:800; margin-right:3px; }
+  .memo-note{ margin-top:4px; padding-top:4px; border-top:1px dashed rgba(255,205,140,.25); font-size:9.6px; line-height:1.4; color:rgba(243,231,207,.7); word-break:keep-all; }
+  #memoToggle{ display:none; position:fixed; left:0; top:44%; transform:translateY(-50%); z-index:26; align-items:center; justify-content:center; writing-mode:vertical-rl; text-orientation:mixed; letter-spacing:.1em; padding:11px 5px 11px 4px; border:1px solid var(--line); border-left:0; border-radius:0 10px 10px 0; background:rgba(22,17,13,.9); color:#ffd9a2; font-family:var(--sans); font-size:10.5px; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.45); }
+  body:not(.layout-column)[data-stage="playing"] #memoToggle{ display:inline-flex; }
+  body.memo-open #memoToggle{ color:#2a1a08; background:rgba(255,206,140,.92); }
+
   @media (prefers-reduced-motion: reduce){
-    .hot.ringing .ring, .hot.selected .ring, .loadLamp, #capDot.blink{ animation:none; }
+    .hot.ringing .ring, .hot.selected .ring, .loadLamp, #capDot.blink, .hot.reject, .dp-row.low .dp-fill{ animation:none; }
   }
 </style>
 <script type="importmap">
@@ -206,7 +280,11 @@
       <span id="capDot" aria-hidden="true"></span>
       <span id="capTitle">발신 · 1 부두</span>
       <span id="capBadge" data-kind="ring">울리는 중</span>
+      <button id="capFold" type="button" aria-pressed="false" aria-label="교환 기록 접기" hidden>기록 접기</button>
     </div>
+    <div id="dualPanel" hidden aria-label="동시에 울리는 회선"></div>
+    <div id="delayNote" hidden></div>
+    <div id="miniLink" hidden></div>
     <p id="capText"></p>
     <div id="capExchange"></div>
     <div id="clueCard"></div>
@@ -214,6 +292,12 @@
     <div id="capActions"></div>
   </div>
 </section>
+
+<aside id="memo" aria-label="교환실 메모장">
+  <div class="memo-head"><span class="memo-k">교환실 메모장</span><button id="memoClose" type="button">접기</button></div>
+  <div class="memo-body" id="memoBody"></div>
+</aside>
+<button id="memoToggle" type="button" aria-expanded="false" aria-controls="memo">교환실 메모장</button>
 
 <div id="dock"><div id="hintText"></div></div>
 
@@ -223,9 +307,9 @@
     <div class="kicker">Z-AXIS AWARDS 2027 · 2호작 프리미티브 프로토타입</div>
     <h1>교환수<small>THE NIGHT OPERATOR</small></h1>
     <div class="rule">울리는 전화를, 맞는 곳으로 이어 주세요</div>
-    <p class="desc">1978년, 비 오는 밤의 수동 교환실. 세 통의 전화가 울립니다. 자막 요청을 읽고 <b>발신 소켓에서 대상 소켓으로</b> 패치 케이블을 꽂으세요. <b>틀려도 괜찮습니다</b> — 엉뚱한 연결에서도 뜻밖의 단서가 나옵니다.</p>
+    <p class="desc">1978년, 비 오는 밤의 수동 교환실. 세 통의 전화가 울립니다. 요청은 정답 회선을 말해 주지 않아요 — <b>상황 단서와 교환실 메모장</b>을 근거로 이어 줄 곳을 추리하세요. 두 회선이 동시에 울리면 <b>급한 쪽부터</b>, 필요하면 <b>홀드·전환</b>하세요. 늦어도 게임오버는 없고, 지연 기록만 남습니다.</p>
     <button id="startBtn" class="btn" type="button">교환대 앞에 앉기</button>
-    <p class="note">소리는 전부 자체 합성 (아날로그 벨 · 딸깍 · 은은한 빗소리)<br><b>M</b> 음소거 · 소리가 없어도 자막만으로 끝까지 진행돼요</p>
+    <p class="note">소리는 전부 자체 합성 (아날로그 벨 · 딸깍 · 은은한 빗소리)<br><b>M</b> 음소거 · 소리가 없어도 자막과 메모장만으로 100% 추리돼요</p>
   </div>
 </section>
 
@@ -236,6 +320,7 @@
     <h2 id="endingTitle"></h2>
     <div id="endingStory"></div>
     <div id="endingClues"></div>
+    <div id="endingNote"></div>
     <div id="endingLog"></div>
     <button id="replayBtn" class="btn" type="button">다시 하기</button>
   </div>
@@ -273,21 +358,34 @@ const SF = '"Noto Serif CJK KR","Noto Serif KR","AppleMyungjo","Batang",Georgia,
    1. DATA — 네 회선, 세 통의 전화, 엔딩
    ===================================================================== */
 const LINES = {
-  pier:       { id:'pier',       no:1, name:'부두', en:'PIER',       lamp:0xff7b4d, css:'#ff8f62', bell:[1130, 1390] },
-  bakery:     { id:'bakery',     no:2, name:'빵집', en:'BAKERY',     lamp:0xffc44f, css:'#ffca5c', bell:[1270, 1560] },
-  lighthouse: { id:'lighthouse', no:3, name:'등대', en:'LIGHTHOUSE', lamp:0xffe39a, css:'#ffe6a6', bell:[1420, 1740] },
-  station:    { id:'station',    no:4, name:'역전', en:'STATION',    lamp:0xff6a5e, css:'#ff8072', bell:[1010, 1240] },
+  pier:       { id:'pier',       no:1, name:'부두', en:'PIER',       lamp:0xff7b4d, css:'#ff8f62', bell:[1320, 1580] },
+  bakery:     { id:'bakery',     no:2, name:'빵집', en:'BAKERY',     lamp:0xffc44f, css:'#ffca5c', bell:[1410, 1690] },
+  lighthouse: { id:'lighthouse', no:3, name:'등대', en:'LIGHTHOUSE', lamp:0xffe39a, css:'#ffe6a6', bell:[1500, 1790] },
+  station:    { id:'station',    no:4, name:'역전', en:'STATION',    lamp:0xff6a5e, css:'#ff8072', bell:[1240, 1530] },
 };
 const LINE_ORDER = ['pier', 'bakery', 'lighthouse', 'station'];
 const SOCKET_X = { pier:-1.44, bakery:-0.48, lighthouse:0.48, station:1.44 };
-const KIND_LABEL = { correct:'정연결', twist:'반전 단서', odd:'엉뚱한 연결' };
-const CABLE_COLOR = { correct:0xd9bd88, twist:0xc65a41, odd:0xc9a23f };
+const KIND_LABEL = { correct:'정연결', twist:'반전 단서', odd:'엉뚱한 연결', delay:'지연' };
+const CABLE_COLOR = { correct:0xd9bd88, twist:0xc65a41, odd:0xc9a23f, delay:0x7c4a44 };
 const PREVIEW_COLOR = 0xf0b457;
+
+/* v2 — 교환실 메모장: 회선별 역할·인물·연결 근거 (무음에서도 100% 추리 가능) */
+const MEMO = [
+  { id:'pier',       text:'<b>1 부두</b> 막배가 드나들고 짐을 내리는 곳. 안개가 짙으면 뱃길을 밝혀 줄 불빛을 기다린다.' },
+  { id:'bakery',     text:'<b>2 빵집</b> 새벽 빵을 굽는 곳. 밀가루 자루가 떨어지면 새벽 첫차 편으로 받고, 갓 구운 빵도 첫차에 싣는다.' },
+  { id:'lighthouse', text:'<b>3 등대</b> 등대지기가 밤새 불을 지켜 안개 속 뱃길을 밝힌다. 불빛이 흐리면 배들이 들어올 길을 잃는다.' },
+  { id:'station',    text:'<b>4 역전</b> 막차 기관사가 밤을 지키는 플랫폼. 새벽 첫차가 서고, 빵과 짐이 오간다.' },
+];
+const MEMO_NOTE = '어젯밤 소문 — 등대지기가 부두 창고에 밀가루 자루 두 포대를 내려놨다고 한다. 막차도 안개 때문에 20분 늦출지 모른다.';
+
+/* v2 — 벨소리 bandpass 중심(Hz): 회선별 1.3~1.8kHz, Q 2.0 */
+const BELL_BAND_MIN = 1340, BELL_BAND_MAX = 1760, BELL_Q = 2.4;
+function bellBandHz(pitches){ return Math.round(clamp(((pitches[0] + pitches[1]) / 2) + 180, BELL_BAND_MIN, BELL_BAND_MAX)); }
 
 const CALLS = [
   {
-    id:'c1', from:'pier', expected:'lighthouse', clock:137,
-    request:'여보세요, 부두인데요. 안개가 너무 짙어서 막배가 못 들어와요. 등대 불빛이 꼭 필요해요.',
+    id:'c1', from:'pier', expected:'lighthouse', clock:137, urgency:'normal', waitMs:0,
+    request:'여보세요, 부두예요. 안개 때문에 막배 등불이 안 보여요. 불을 봐야 출항하죠.',
     correct:{
       exchange:[
         { who:'pier', text:'등대지기님, 안개가 너무 짙어요. 막배가 앞을 못 봐요.' },
@@ -316,8 +414,8 @@ const CALLS = [
     },
   },
   {
-    id:'c2', from:'lighthouse', expected:'pier', clock:178,
-    request:'여보세요, 등대예요. 오늘 밤 안개가 유난히 짙어요. 불빛이 흐려서… 부두 쪽에 꼭 전해 주세요.',
+    id:'c2', from:'lighthouse', expected:'pier', clock:178, urgency:'urgent', waitMs:26000,
+    request:'여보세요, 등대예요. 오늘 밤 안개가 유난히 짙어 불빛이 흐려요. 막배가 천천히 들어오도록, 막배가 정박하는 곳에 미리 알려 주세요.',
     correct:{
       exchange:[
         { who:'lighthouse', text:'부두예요? 안개가 짙어 불빛이 잘 안 보일 거예요. 배들은 천천히 들어오세요.' },
@@ -346,8 +444,8 @@ const CALLS = [
     },
   },
   {
-    id:'c3', from:'bakery', expected:'station', clock:246,
-    request:'빵집이에요! 갓 구운 새벽 빵이 한 트레이 나왔어요. 막차 기관사님께 전해 주세요.',
+    id:'c3', from:'bakery', expected:'station', clock:246, urgency:'normal', waitMs:45000,
+    request:'여보세요, 빵집이에요! 밀가루 자루가 떨어졌는데 새벽 첫차에 실려 온다고 했어요. 갓 구운 새벽 빵도 첫차 편으로 보내야 해요.',
     correct:{
       exchange:[
         { who:'bakery', text:'기관사님, 갓 구운 새벽 빵 다 나왔어요. 오늘은 유난히 부풀었네요.' },
@@ -375,35 +473,37 @@ const CALLS = [
   },
 ];
 
+/* v2 — 상호배타적 엔딩 판정 (위에서 첫 참인 조건 적용)
+   ① 미해결 긴급 통화(지연/만료) 하나라도 → delayed 「지연된 새벽 교대」
+   ② 없고, 정정하지 못한 오연결 하나라도 → crossed 「엇갈린 인연의 교대」 (반전 단서 포함 여부로 문구 변화)
+   ③ 둘 다 없음 → perfect 「완벽한 새벽 교대」 */
 const ENDINGS = {
-  A: { branch:'A', label:'정연결 위주', title:'고요한 교대',
+  delayed: { branch:'delayed', label:'지연된 새벽 교대', title:'지연된 새벽 교대',
     story:[
-      '등대 불빛이 막배를 부두로 이끌었고, 갓 구운 빵은 막차에 실렸다. 세 통 모두 부른 곳과 맞는 곳으로 이어졌다. 아무것도 늦지 않고, 아무도 다치지 않은 밤.',
-      '교환대의 램프가 하나씩 잠이 든다. 수첩에는 한 줄만 적혀 있다. “오늘 밤, 무사고.”',
+      '새벽 5시 40분. 대기 시간을 넘긴 전화가 끊겨 나갔다. 수화기 너머로 “여보세요?” 하는 소리가 한 번, 그리고 고요. 교환대에는 붉은 지연 점이 하나 남았다.',
+      '그래도 나머지 선은 제 길을 찾았고, 늦은 교대 벨이 울린다. 수첩에는 이렇게 적혀 있다. “끊긴 선은 내일 첫 통으로 다시 걸자.”',
     ] },
-  Btwist: { branch:'B', label:'반전 단서 포함', title:'뜻밖의 단서가 남은 교대',
+  crossedTwist: { branch:'crossed', label:'엇갈린 인연의 교대 · 반전 단서 포함', title:'엇갈린 인연의 교대',
     story:[
       '교환수는 한 번, 부른 곳과 다른 곳으로 선을 이어 줬다. 보통이라면 틀린 연결. 그런데 그 선을 따라 마을이 한 뼘 더 가까워졌다. 창밖이 주황빛으로 물들고, 비가 그친다.',
       '수첩에는 이렇게 적혀 있다. “틀린 선이 아니었다. 아직 이름이 없던 인연이었다.”',
     ] },
-  Bodd: { branch:'B', label:'엉뚱한 연결 포함', title:'엉뚱하지만 다정한 교대',
+  crossedOdd: { branch:'crossed', label:'엇갈린 인연의 교대 · 엉뚱한 연결', title:'엇갈린 인연의 교대',
     story:[
       '반듯한 연결 사이로 엉뚱한 선이 섞였다. 수화기 너머 낯선 두 사람이 잠깐 웃었고, 그 웃음이 밤의 기록에 남았다. 새벽 마을은 그 정도 장난쯤 가뿐히 안아 준다.',
       '수첩에는 이렇게 적혀 있다. “다음엔 어디로 이어질까.”',
     ] },
-  C: { branch:'C', label:'모두 의외의 조합', title:'아무도 예상 못 한 교대',
+  perfect: { branch:'perfect', label:'완벽한 새벽 교대', title:'완벽한 새벽 교대',
     story:[
-      '세 통 모두, 요청과 다른 곳으로 이어졌다. 그런데 이상하다 — 아무도 화내지 않는다. 부두는 창고에서 밀가루를 찾았고, 막차는 손님을 기다려 줬고, 빵집은 등대지기와 웃었다. 오히려 새벽 마을이 한결 다정해졌다.',
-      '수첩에는 이렇게 적혀 있다. “오늘 밤, 선 하나하나가 예정에 없던 인연이 되었다.”',
+      '등대 불빛이 막배를 부두로 이끌었고, 갓 구운 빵은 막차에 실렸다. 세 통 모두 부른 곳과 맞는 곳으로 이어졌다. 지연도, 다시 걸 오연결도 없이 새벽 교대가 찾아왔다.',
+      '교환대의 램프가 하나씩 잠이 든다. 수첩에는 한 줄만 적혀 있다. “오늘 밤, 무사고.”',
     ] },
 };
-function computeEndingKey(conns){
-  const nC = conns.filter(c => c.kind === 'correct').length;
-  const nT = conns.filter(c => c.kind === 'twist').length;
-  if (nC === 3) return 'A';
-  if (nC === 0) return 'C';
-  if (nT > 0) return 'Btwist';
-  return 'Bodd';
+function computeEndingKey(conns, delays){
+  if (delays && delays.length > 0) return 'delayed';
+  const mis = conns.filter(c => c.kind !== 'correct');
+  if (mis.length > 0) return mis.some(c => c.kind === 'twist') ? 'crossedTwist' : 'crossedOdd';
+  return 'perfect';
 }
 
 /* =====================================================================
@@ -412,19 +512,24 @@ function computeEndingKey(conns){
 const dpr0 = window.devicePixelRatio || 1;
 const state = {
   stage: 'loading', phase: 'idle',
-  callIndex: 0, ringing: null,
+  callIndex: 0, round: 0, ringing: null,
+  pending: [], focus: null, delays: [], corrections: 0, correctionByCi: {},
   selected: null, dragging: false, hoverTarget: null,
   result: null,
   connections: [], clues: [],
-  muted: false, dawnT: 0, dawnStart: 0, ringPulse: 0,
+  muted: false, dawnT: 0, dawnStart: 0,
+  ringPulse: { pier: 0, bakery: 0, lighthouse: 0, station: 0 },
+  ringOnAt: { pier: -1e9, bakery: -1e9, lighthouse: -1e9, station: -1e9 },
+  ringIdx: 0, recentDelay: null, lastReject: null, rejectTimers: {},
   clockMin: 137, clockTargetMin: 137,
   endingKey: null, endingBranch: null,
-  attempts: { invalid:0, self:0, retries:0, correct:0, twist:0, odd:0 },
+  folded: false, memoOpen: false, springTauMs: 70,
+  ptrSm: { x: -1, y: -1, init: false },
+  attempts: { invalid:0, self:0, retries:0, correct:0, twist:0, odd:0, delays:0, holds:0 },
   perf: { frames:0, ema:16, cap: Math.min(dpr0, 1.5), minCap: dpr0 > 1 ? 0.8 : 1.0, lowered:false, lastT: nowMs(), resizeAt: 0 },
   lastPointer: { x: -1, y: -1, active: false },
   revealTimers: [], hintTimer: 0,
 };
-let ringVisualOnAt = -1e9;
 
 /* =====================================================================
    3. RENDERER · CAMERA · LIGHTS
@@ -1209,7 +1314,7 @@ const Sound = (() => {
     const am = ctx.createGain(); am.gain.value = 0.55; am.connect(g);
     const lfo = ctx.createOscillator(); lfo.type = 'square'; lfo.frequency.value = 21.5;
     const lg = ctx.createGain(); lg.gain.value = 0.45; lfo.connect(lg); lg.connect(am.gain); lfo.start(t); lfo.stop(t + dur + 0.05);
-    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = ((pitches[0] + pitches[1]) / 2) * 1.15; bp.Q.value = 1.1; bp.connect(am);
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = bellBandHz(pitches); bp.Q.value = BELL_Q; bp.connect(am);
     pitches.forEach((f) => {
       const o1 = ctx.createOscillator(); o1.type = 'triangle'; o1.frequency.value = f; o1.connect(bp); o1.start(t); o1.stop(t + dur + 0.05);
       const o2 = ctx.createOscillator(); o2.type = 'sawtooth'; o2.frequency.value = f * 2.76;
@@ -1269,6 +1374,17 @@ const Sound = (() => {
       o.connect(lp); lp.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.12);
     });
   }
+  // v2: 보류 토글 — 짧은 두 음 하강
+  function holdTone() { if (!ctx) return; const t = ctx.currentTime + 0.01; softNote(t, 740, { dur: 0.16, gain: 0.032, type: 'triangle' }); softNote(t + 0.09, 560, { dur: 0.2, gain: 0.03, type: 'triangle' }); }
+  // v2: 대기 만료(지연) — 아래로 미끄러지는 끊김음
+  function dropTone() {
+    if (!ctx) return; const t = ctx.currentTime + 0.01;
+    const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(210, t + 0.34);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.058, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+    o.connect(lp); lp.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.45);
+    staticBurst(0.16, 0.025);
+  }
   /* --- beds & controls --- */
   function rainOn() { if (!ctx) return; const t = ctx.currentTime; rainFade.gain.cancelScheduledValues(t); rainFade.gain.setTargetAtTime(1.0, t, 0.9); rainOut.gain.setTargetAtTime(0.085, t, 0.5); rainLfoGain.gain.setTargetAtTime(0.018, t, 0.5); }
   function rainToDawn() { if (!ctx) return; const t = ctx.currentTime; rainFade.gain.cancelScheduledValues(t); rainFade.gain.setTargetAtTime(0.0001, t, 1.2); }
@@ -1290,10 +1406,11 @@ const Sound = (() => {
       highpass: hp ? +hp.frequency.value.toFixed(1) : 0, compThreshold: comp ? comp.threshold.value : 0, compRatio: comp ? comp.ratio.value : 0,
       masterGain: master ? +master.gain.value.toFixed(3) : 0, muted: info.muted, rainFade: rainFade ? +rainFade.gain.value.toFixed(3) : 0,
       chain: 'sources→bus→highpass(60Hz)→compressor→master→destination',
+      bellBand: LINE_ORDER.map((id) => ({ line: id, centerHz: bellBandHz(LINES[id].bell), q: BELL_Q })),
     };
   }
   return {
-    init, resume, time, bell, plugIn, staticBurst, chime, twistTone, oddTone, dawnBell, retract, tick, invalid,
+    init, resume, time, bell, plugIn, staticBurst, chime, twistTone, oddTone, dawnBell, retract, tick, invalid, holdTone, dropTone,
     rainOn, rainToDawn, dawnBegin, setMuted, scheduleRing, describe,
     get ready() { return info.ready; },
     get ctx() { return ctx; },
@@ -1309,26 +1426,44 @@ const Sound = (() => {
 const ui = {
   capDot: $('#capDot'), capTitle: $('#capTitle'), capBadge: $('#capBadge'), capText: $('#capText'),
   capExchange: $('#capExchange'), clueCard: $('#clueCard'), capHint: $('#capHint'), capActions: $('#capActions'),
+  capFold: $('#capFold'), miniLink: $('#miniLink'), dualPanel: $('#dualPanel'), delayNote: $('#delayNote'),
+  memo: $('#memo'), memoBody: $('#memoBody'), memoToggle: $('#memoToggle'), memoClose: $('#memoClose'),
   hintText: $('#hintText'), hudConn: $('#hudConn'), hudClue: $('#hudClue'),
   soundBtn: $('#soundBtn'), soundLabel: $('#soundLabel'),
-  endingTitle: $('#endingTitle'), endingKicker: $('#endingKicker'), endingStory: $('#endingStory'), endingClues: $('#endingClues'), endingLog: $('#endingLog'),
+  endingTitle: $('#endingTitle'), endingKicker: $('#endingKicker'), endingStory: $('#endingStory'), endingClues: $('#endingClues'), endingNote: $('#endingNote'), endingLog: $('#endingLog'),
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const KIND_DOT = { correct: '#ffcf7d', twist: '#ff876e', odd: '#c3ccff', ring: '#ffc857' };
+const KIND_DOT = { correct: '#ffcf7d', twist: '#ff876e', odd: '#c3ccff', delay: '#ff7a5c', ring: '#ffc857', urgent: '#ff7a5c' };
+
+/* 교환실 메모장 내용 (정적) — 무음에서도 100% 추리 가능하도록 회선별 근거를 항상 표시 */
+ui.memoBody.innerHTML = MEMO.map((m) => `<div class="memo-row" data-line="${m.id}"><i style="background:${LINES[m.id].css};color:${LINES[m.id].css}"></i><span>${m.text}</span></div>`).join('') + `<div class="memo-note">${esc(MEMO_NOTE)}</div>`;
+function setMemoOpen(open) {
+  state.memoOpen = !!open;
+  document.body.classList.toggle('memo-open', state.memoOpen);
+  ui.memoToggle.setAttribute('aria-expanded', state.memoOpen ? 'true' : 'false');
+}
+function closeMemoMobile() { if (state.memoOpen) setMemoOpen(false); }
+ui.memoToggle.addEventListener('click', () => { setMemoOpen(!state.memoOpen); Sound.tick(); });
+ui.memoClose.addEventListener('click', () => { setMemoOpen(false); });
 
 function setStage(s) { state.stage = s; document.body.dataset.stage = s; }
 function syncPhase() { document.body.dataset.phase = state.phase; }
-function updateHud() { ui.hudConn.textContent = String(state.connections.length); ui.hudClue.textContent = String(state.clues.length); }
+function updateHud() { ui.hudConn.textContent = String(state.connections.length + state.delays.length); ui.hudClue.textContent = String(state.clues.length); }
 function setHint(text) { ui.hintText.textContent = text; }
-function setHintRinging() { const L = LINES[state.ringing]; if (L) setHint(`${L.no} ${L.name} 소켓을 누르고 이어 줄 소켓을 누르세요 — 끌어서 놓아도 돼요`); }
+function setHintRinging() {
+  if (state.pending.length > 1) { setHint('두 회선이 동시에 울려요 — 메모장의 근거로 추리해 급한 쪽부터, 필요하면 홀드·전환으로'); return; }
+  const p = state.pending[0];
+  const L = p ? LINES[CALLS[p.ci].from] : LINES[state.ringing];
+  if (L) setHint(`${L.no} ${L.name} 소켓을 누르고 이어 줄 소켓을 누르세요 — 끌어서 놓아도 돼요`);
+}
 function setHintForSelection(line, dragging) {
   const L = LINES[line]; if (!L) return;
   if (dragging) setHint('손을 떼면 그 소켓에 꽂혀요');
   else setHint(`플러그를 들었어요 (${L.no} ${L.name}) — 이어 줄 소켓을 누르거나 끌어다 놓으세요 · Esc 취소`);
 }
 function setHintResult(kind) {
-  if (kind === 'correct') setHint('맑게 이어졌어요 — 다음 통을 받거나 새벽을 맞이하세요');
-  else setHint('요청과 달라도 괜찮아요 — 다시 걸거나, 이대로 두고 이야기를 이어 갈 수 있어요');
+  if (kind === 'correct') setHint('맑게 이어졌어요 — 남은 통을 받거나 새벽을 맞이하세요');
+  else setHint('요청과 달라도 괜찮아요 — 플러그를 빼고 다시 걸거나, 이대로 두고 이야기를 이어 갈 수 있어요');
 }
 function clearRevealTimers() { state.revealTimers.forEach(clearTimeout); state.revealTimers = []; if (state.hintTimer) { clearTimeout(state.hintTimer); state.hintTimer = 0; } }
 
@@ -1376,14 +1511,31 @@ function nearestSocketScreen(x, y, maxDist) {
 function updateHotspotClasses() {
   for (const id of LINE_ORDER) {
     const b = hots[id]; const pip = b.querySelector('.pip');
-    const ringing = state.stage === 'playing' && state.phase === 'ringing' && state.ringing === id;
-    const selected = state.selected === id && state.stage === 'playing' && state.phase === 'ringing';
-    const target = state.hoverTarget === id && state.selected && state.hoverTarget !== state.selected && state.stage === 'playing' && state.phase === 'ringing';
+    const inRing = state.stage === 'playing' && state.phase === 'ringing';
+    const pend = inRing ? state.pending.find((p) => CALLS[p.ci].from === id) : null;
+    const ringing = !!pend;
+    const selected = state.selected === id && inRing;
+    const target = state.hoverTarget === id && state.selected && state.hoverTarget !== state.selected && inRing;
     b.classList.toggle('ringing', ringing && !selected);
+    b.classList.toggle('urgent', !!(pend && !pend.held && CALLS[pend.ci].urgency === 'urgent'));
+    b.classList.toggle('heldring', !!(pend && pend.held));
     b.classList.toggle('selected', !!selected);
     b.classList.toggle('target', !!target);
-    pip.textContent = target ? '연결!' : selected ? (state.dragging ? '여기 놓기' : '여기로 꽂기') : ringing ? '울려요' : '';
+    pip.textContent = target ? '연결!' : selected ? (state.dragging ? '여기 놓기' : '여기로 꽂기') : ringing ? (pend.held ? '보류 중' : (CALLS[pend.ci].urgency === 'urgent' ? '울려요 · 긴급' : '울려요')) : '';
   }
+}
+/* v2 — 잘못된 짝 거절: 해당 소켓에 0.2초 빨간 링 + 짧은 흔들림 */
+function flashReject(line) {
+  const b = hots[line]; if (!b) return;
+  b.classList.remove('reject'); void b.offsetWidth; b.classList.add('reject');
+  state.lastReject = { line, at: nowMs() };
+  clearTimeout(state.rejectTimers[line]);
+  state.rejectTimers[line] = setTimeout(() => { b.classList.remove('reject'); if (state.lastReject && state.lastReject.line === line) state.lastReject = null; }, 240);
+}
+/* 소켓을 누르면 그 회선이 현재 보고 있는 통화(state.focus)가 된다 — v2의 소켓 클릭 '전환' */
+function maybeFocusLine(line) {
+  const p = state.pending.find((q) => CALLS[q.ci].from === line);
+  if (p && p.ci !== state.focus) { state.focus = p.ci; showRingingUI(); }
 }
 
 const raycaster = new THREE.Raycaster();
@@ -1400,8 +1552,24 @@ function pointerToPanel(cx, cy) {
 }
 
 /* =====================================================================
-   11. GAME FLOW
+   11. GAME FLOW (v2 — 추리 퍼즐 · 동시 울림/홀드 · 정정·지연 · 상호배타 엔딩)
    ===================================================================== */
+const captionCard = document.querySelector('#caption .card');
+function pendingFor(ci) { return state.pending.find((p) => p.ci === ci) || null; }
+function pendingLine(line) { return state.pending.find((p) => CALLS[p.ci].from === line) || null; }
+
+/* 60~80ms 스프링 지연 보간: 손에 든 플러그/프리뷰 케이블의 자유 끝이 커서를 살짝 늦게 따라온다 */
+function updateSpring(rawMs) {
+  const lp = state.lastPointer, sm = state.ptrSm;
+  if (!lp.active) return;
+  if (!sm.init || state.stage !== 'playing' || state.phase !== 'ringing' || !state.selected) {
+    sm.x = lp.x; sm.y = lp.y; sm.init = true; return;
+  }
+  const k = 1 - Math.exp(-Math.min(rawMs, 250) / state.springTauMs);
+  sm.x += (lp.x - sm.x) * k; sm.y += (lp.y - sm.y) * k;
+  if (Math.hypot(lp.x - sm.x, lp.y - sm.y) < 0.05) { sm.x = lp.x; sm.y = lp.y; }
+}
+
 function updatePreviewFrame() {
   if (!state.selected || state.stage !== 'playing' || state.phase !== 'ringing') {
     if (preview.active) hidePreview();
@@ -1419,7 +1587,8 @@ function updatePreviewFrame() {
   let p;
   if (snap) { const t = sockets[snap]; p = t.mouth.clone().addScaledVector(t.normal, 0.125); }
   else {
-    p = (lp.active ? pointerToPanel(lp.x, lp.y) : null) || null;
+    const sp = state.ptrSm.init ? state.ptrSm : lp;
+    p = (lp.active ? pointerToPanel(sp.x, sp.y) : null) || null;
     const s = sockets[src];
     if (!p || p.distanceTo(s.mouth) < 0.18) { p = s.mouth.clone().addScaledVector(s.normal, 0.3).addScaledVector(s.right, -0.06); p.y -= 0.05; }
   }
@@ -1434,10 +1603,11 @@ function onHotDown(line, e) {
   if (e.pointerType === 'mouse' && e.button !== 0) return;
   e.preventDefault();
   state.lastPointer.x = e.clientX; state.lastPointer.y = e.clientY; state.lastPointer.active = true;
+  if (!state.selected) { state.ptrSm.x = e.clientX; state.ptrSm.y = e.clientY; state.ptrSm.init = true; }
   press = { line, x: e.clientX, y: e.clientY, moved: false, wasSelected: state.selected === line, pointerId: e.pointerId };
   try { hots[line].setPointerCapture(e.pointerId); } catch (_) {}
   if (state.selected === null) {
-    state.selected = line; Sound.tick(); updateHotspotClasses(); setHintForSelection(line);
+    state.selected = line; Sound.tick(); maybeFocusLine(line); updateHotspotClasses(); setHintForSelection(line);
   }
 }
 function onHotUp(line, e) {
@@ -1465,7 +1635,7 @@ function onHotUp(line, e) {
 function onSocketClick(line) {
   if (state.stage !== 'playing' || state.phase !== 'ringing') return;
   if (state.selected === null) {
-    state.selected = line; Sound.tick(); updateHotspotClasses(); setHintForSelection(line);
+    state.selected = line; Sound.tick(); maybeFocusLine(line); updateHotspotClasses(); setHintForSelection(line);
   } else if (state.selected === line) {
     state.selected = null; clearPreview(); Sound.tick(); updateHotspotClasses(); setHintRinging();
   } else {
@@ -1496,32 +1666,163 @@ window.addEventListener('keydown', (e) => {
   if (e.key >= '1' && e.key <= '4') { onSocketClick(LINE_ORDER[Number(e.key) - 1]); }
 });
 
-function showRingingUI(call) {
-  const L = LINES[call.from];
+/* --- v2 동시 울림 패널 (두 회선 · 긴급/보통 배지 · 대기 게이지 · 홀드/전환) --- */
+const dpRows = new Map();
+let dpKey = '';
+function syncDualPanel() {
+  const show = state.stage === 'playing' && state.phase === 'ringing' && state.pending.length >= 2;
+  ui.dualPanel.hidden = !show;
+  if (!show) { if (dpKey !== '') { ui.dualPanel.innerHTML = ''; dpRows.clear(); dpKey = ''; } return; }
+  const key = state.pending.map((p) => `${p.ci}:${p.held ? 1 : 0}:${p.ci === state.focus ? 1 : 0}`).join('|');
+  if (key === dpKey) return;
+  dpKey = key;
+  ui.dualPanel.innerHTML = state.pending.map((p) => {
+    const call = CALLS[p.ci], L = LINES[call.from];
+    const active = p.ci === state.focus;
+    const urg = p.held ? '<span class="dp-urg">보류 중</span>' : `<span class="dp-urg ${call.urgency}">${call.urgency === 'urgent' ? '긴급' : '보통'}</span>`;
+    return `<div class="dp-row${active ? ' active' : ''}${p.held ? ' held' : ''}" data-ci="${p.ci}">
+      <div class="dp-top">
+        <i class="dp-dot" style="background:${L.css};color:${L.css}"></i>
+        <b class="dp-name">${L.no} ${L.name}</b>${urg}
+        <span class="dp-sec"></span>
+        <button type="button" class="dp-btn" data-dp="hold">${p.held ? '다시 받기' : '홀드'}</button>
+        ${active ? '<span class="dp-here">보는 중</span>' : '<button type="button" class="dp-btn" data-dp="focus">전환</button>'}
+      </div>
+      <div class="dp-gauge" aria-label="${L.no} ${L.name} 대기 게이지"><i class="dp-fill"></i></div>
+    </div>`;
+  }).join('');
+  dpRows.clear();
+  ui.dualPanel.querySelectorAll('.dp-row').forEach((row) => {
+    const ci = Number(row.dataset.ci);
+    dpRows.set(ci, { row, fill: row.querySelector('.dp-fill'), sec: row.querySelector('.dp-sec') });
+  });
+  updateDualPanel();
+}
+function updateDualPanel() {
+  if (ui.dualPanel.hidden) return;
+  for (const [ci, ref] of dpRows) {
+    const p = pendingFor(ci); if (!p) continue;
+    const frac = p.total > 0 ? clamp(p.left / p.total, 0, 1) : 1;
+    ref.fill.style.width = (frac * 100).toFixed(1) + '%';
+    ref.fill.style.background = p.held ? '#b9c4ff' : (CALLS[p.ci].urgency === 'urgent' ? '#ff7a5c' : '#ffcf6b');
+    ref.sec.textContent = (Math.max(0, p.left) / 1000).toFixed(1) + '초';
+    ref.row.classList.toggle('low', frac < 0.25 && !p.held);
+  }
+}
+ui.dualPanel.addEventListener('click', (e) => {
+  const row = e.target.closest('.dp-row'); if (!row) return;
+  const ci = Number(row.dataset.ci);
+  const btn = e.target.closest('button[data-dp]');
+  if (btn && btn.dataset.dp === 'hold') { toggleHold(ci); return; }
+  focusCall(ci);
+});
+function focusCall(ci) {
+  if (state.stage !== 'playing' || state.phase !== 'ringing') return false;
+  if (!pendingFor(ci)) return false;
+  if (state.selected) { state.selected = null; state.dragging = false; clearPreview(); }
+  press = null;
+  state.focus = ci; Sound.tick();
+  showRingingUI();
+  return true;
+}
+function toggleHold(ci) {
+  if (state.stage !== 'playing' || state.phase !== 'ringing') return false;
+  const p = pendingFor(ci); if (!p || p.total <= 0) return false;
+  if (p.held) { p.held = false; Sound.tick(); }
+  else {
+    for (const q of state.pending) q.held = false;
+    p.held = true; state.attempts.holds++; Sound.holdTone();
+    if (state.focus === ci) { const other = state.pending.find((q) => q.ci !== ci); if (other) state.focus = other.ci; }
+  }
+  showRingingUI();
+  return true;
+}
+function expireCall(p) {
+  const call = CALLS[p.ci];
+  state.pending = state.pending.filter((q) => q !== p);
+  state.delays.push({ ci: p.ci, callId: call.id, from: call.from, reason: 'timeout' });
+  state.attempts.delays++;
+  state.recentDelay = { ci: p.ci, from: call.from };
+  Sound.dropTone();
+  if (state.selected === call.from) { state.selected = null; state.dragging = false; clearPreview(); press = null; }
+  if (state.focus === p.ci) state.focus = state.pending.length ? state.pending[0].ci : null;
+  if (!state.pending.length) { beginDawn(); return; }
+  showRingingUI();
+  updateHud();
+}
+
+/* 동시 울림: 두 회선이 1.15초 간격으로 번갈아 벨을 울린다 (한 회선이면 1.62초마다) */
+function tickRingSound(t) {
+  if (!Sound.ready) return;
+  const ringing = state.pending.filter((p) => !p.held).map((p) => CALLS[p.ci].from);
+  if (!ringing.length) return;
+  if (t < Sound.nextRingAt) return;
+  const line = ringing[state.ringIdx % ringing.length];
+  state.ringIdx++;
+  Sound.bell(LINES[line].bell, 0.80, 0.082);
+  state.ringOnAt[line] = t;
+  Sound.nextRingAt = t + (ringing.length > 1 ? 1150 : 1620);
+}
+
+function showDelayNote() {
+  if (state.delays.length) {
+    ui.delayNote.hidden = false;
+    ui.delayNote.textContent = '⚠ 지연 기록 — ' + state.delays.map((d) => `${LINES[d.from].no} ${LINES[d.from].name} 응답 끊김`).join(', ');
+  } else { ui.delayNote.hidden = true; ui.delayNote.textContent = ''; }
+}
+
+function showRingingUI() {
+  const p = pendingFor(state.focus) || state.pending[0];
+  if (!p) return;
+  state.focus = p.ci;
+  const call = CALLS[p.ci], L = LINES[call.from];
+  state.ringing = call.from;
+  state.callIndex = p.ci;
+  const urgent = call.urgency === 'urgent';
   ui.capDot.className = 'blink'; ui.capDot.style.color = L.css; ui.capDot.style.background = L.css;
   ui.capTitle.textContent = `발신 · ${L.no} ${L.name}`;
-  ui.capBadge.textContent = '전화가 울려요'; ui.capBadge.dataset.kind = 'ring';
+  ui.capBadge.textContent = urgent ? '긴급 전화' : '전화가 울려요'; ui.capBadge.dataset.kind = urgent ? 'urgent' : 'ring';
+  ui.capFold.hidden = true; ui.capFold.setAttribute('aria-pressed', 'false'); ui.capFold.textContent = '기록 접기';
+  captionCard.classList.remove('folded');
+  ui.miniLink.hidden = true; ui.miniLink.innerHTML = '';
   ui.capText.style.display = ''; ui.capText.innerHTML = `<span class="q">“</span>${esc(call.request)}<span class="q">”</span>`;
   ui.capExchange.style.display = 'none'; ui.capExchange.innerHTML = '';
   ui.clueCard.className = ''; ui.clueCard.textContent = '';
-  ui.capHint.style.display = ''; ui.capHint.textContent = '요청을 읽고, 이어 줄 소켓을 고르세요 — 정답이 아니어도 이야기는 이어집니다.';
   ui.capActions.className = ''; ui.capActions.innerHTML = ''; ui.capActions.dataset.ready = '0';
+  const dual = state.pending.length > 1;
+  ui.capHint.style.display = '';
+  ui.capHint.textContent = dual
+    ? '상황 단서와 메모장의 근거로 이어 줄 곳을 추리하세요. 다른 회선은 [전환]·[홀드]로 다뤄요.'
+    : '상황 단서와 메모장의 근거로 이어 줄 곳을 추리하세요 — 정답이 아니어도 이야기는 이어집니다.';
+  showDelayNote();
+  syncDualPanel();
   setHintRinging();
   updateHud();
+  updateHotspotClasses();
 }
 
 function showResultUI(res) {
   clearRevealTimers();
+  closeMemoMobile();
+  state.folded = false;
+  captionCard.classList.remove('folded');
   const fromL = LINES[res.from], toL = LINES[res.to];
   const dotCol = KIND_DOT[res.kind] || '#ffc857';
   ui.capDot.className = ''; ui.capDot.style.color = dotCol; ui.capDot.style.background = dotCol;
   ui.capTitle.textContent = `${fromL.no} ${fromL.name} → ${toL.no} ${toL.name}`;
   ui.capBadge.textContent = KIND_LABEL[res.kind]; ui.capBadge.dataset.kind = res.kind;
+  ui.capFold.hidden = false; ui.capFold.setAttribute('aria-pressed', 'false'); ui.capFold.textContent = '기록 접기';
+  ui.miniLink.hidden = false;
+  const resolved = state.connections.length + state.delays.length + 1;
+  const remainCalls = state.pending.length + (res.ci === 0 ? 2 : 0);
+  ui.miniLink.innerHTML = `<i style="background:${dotCol};color:${dotCol}"></i><span>${KIND_LABEL[res.kind]} · 처리 ${resolved}/3${state.delays.length ? ` · 지연 ${state.delays.length}` : ''}</span><span class="mk">${remainCalls ? `남은 통 ${remainCalls}` : '마지막 통'}</span>`;
   ui.capText.style.display = 'none'; ui.capText.innerHTML = '';
   ui.capHint.style.display = 'none'; ui.capHint.textContent = '';
   ui.capExchange.style.display = ''; ui.capExchange.innerHTML = '';
   ui.clueCard.className = ''; ui.clueCard.textContent = '';
   ui.capActions.className = ''; ui.capActions.innerHTML = ''; ui.capActions.dataset.ready = '0';
+  ui.dualPanel.hidden = true; ui.dualPanel.innerHTML = ''; dpKey = ''; dpRows.clear();
+  showDelayNote();
 
   const timers = state.revealTimers;
   const lineEls = res.exchange.map((ex) => {
@@ -1536,14 +1837,13 @@ function showResultUI(res) {
   lineEls.forEach((el) => { timers.push(setTimeout(() => el.classList.add('on'), t)); t += 680; });
   timers.push(setTimeout(() => narr.classList.add('on'), t)); t += 600;
   if (res.clue) { timers.push(setTimeout(() => { ui.clueCard.textContent = '✦ ' + res.clue; ui.clueCard.className = 'on'; }, t)); t += 620; }
-  const isLast = state.callIndex === CALLS.length - 1;
+  const noMore = state.pending.length === 0 && res.ci !== 0;
   let acts;
   if (res.kind === 'correct') {
-    acts = `<button type="button" class="btn sm" data-act="${isLast ? 'finish' : 'next'}">${isLast ? '새벽 맞이하기' : '다음 통 받기'}</button>`;
-  } else if (res.kind === 'twist') {
-    acts = `<button type="button" class="btn ghost sm" data-act="retry">다시 걸기</button><button type="button" class="btn sm" data-act="accept">이대로 두기 · 단서 챙기기</button>`;
+    acts = `<button type="button" class="btn sm" data-act="${noMore ? 'finish' : 'next'}">${noMore ? '새벽 맞이하기' : '다음 통 받기'}</button>`;
   } else {
-    acts = `<button type="button" class="btn ghost sm" data-act="retry">다시 걸기</button><button type="button" class="btn sm" data-act="accept">이대로 두기</button>`;
+    const keepLabel = res.kind === 'twist' ? '이대로 두기 · 단서 챙기기' : '이대로 두기';
+    acts = `<button type="button" class="btn ghost sm" data-act="retry">플러그 빼고 다시 걸기</button><button type="button" class="btn sm" data-act="accept">${keepLabel}</button>`;
   }
   ui.capActions.innerHTML = acts;
   timers.push(setTimeout(() => {
@@ -1552,49 +1852,61 @@ function showResultUI(res) {
   }, t + 100));
 }
 
-function startCall(i) {
+function startRound(round) {
   clearRevealTimers();
-  state.callIndex = i; state.phase = 'ringing'; syncPhase();
+  state.round = round; state.phase = 'ringing'; syncPhase();
   state.result = null; state.selected = null; state.dragging = false; state.hoverTarget = null; press = null;
-  const call = CALLS[i];
-  state.ringing = call.from;
-  state.clockTargetMin = call.clock;
-  Sound.nextRingAt = 0; ringVisualOnAt = -1e9;
   clearPreview();
-  showRingingUI(call);
-  updateHotspotClasses();
+  if (round === 0) {
+    state.pending = [{ ci: 0, total: 0, left: 0, held: false }];
+    state.focus = 0;
+    state.clockTargetMin = CALLS[0].clock;
+  } else {
+    state.pending = [1, 2].map((ci) => ({ ci, total: CALLS[ci].waitMs, left: CALLS[ci].waitMs, held: false }));
+    state.focus = 1; // 긴급한 등대 통화를 먼저 보여 준다
+    state.clockTargetMin = CALLS[1].clock;
+  }
+  state.ringIdx = 0; Sound.nextRingAt = 0;
+  LINE_ORDER.forEach((id) => { state.ringOnAt[id] = -1e9; });
+  showRingingUI();
+  updateHud();
 }
 
 function attemptConnect(a, b) {
   if (state.stage !== 'playing' || state.phase !== 'ringing') return { ok: false, reason: 'state' };
-  if (!a || !b || a === b) { state.attempts.self++; Sound.tick(); return { ok: false, reason: 'self' }; }
-  const ring = state.ringing;
-  if (a !== ring && b !== ring) {
+  if (!a || !b) return { ok: false, reason: 'none' };
+  if (a === b) { state.attempts.self++; Sound.invalid(); flashReject(a); return { ok: false, reason: 'self' }; }
+  let srcLine, tgtLine;
+  if (pendingLine(a)) { srcLine = a; tgtLine = b; }
+  else if (pendingLine(b)) { srcLine = b; tgtLine = a; }
+  else {
     state.attempts.invalid++;
-    Sound.invalid();
+    Sound.invalid(); flashReject(a); flashReject(b);
     state.selected = null; state.dragging = false; clearPreview(); updateHotspotClasses();
-    const L = LINES[ring];
-    setHint(`지금 울리는 회선은 ${L.no} ${L.name}예요 — 그 소켓에서 시작해 보세요.`);
+    const names = state.pending.map((p) => { const L = LINES[CALLS[p.ci].from]; return `${L.no} ${L.name}`; }).join('·');
+    setHint(`지금 울리는 회선은 ${names}예요 — 그 소켓에서 시작해 보세요.`);
     if (state.hintTimer) clearTimeout(state.hintTimer);
     state.hintTimer = setTimeout(() => { state.hintTimer = 0; if (state.stage === 'playing' && state.phase === 'ringing') setHintRinging(); }, 2600);
     return { ok: false, reason: 'not-ringing' };
   }
-  const to = a === ring ? b : a;
-  const call = CALLS[state.callIndex];
+  const pe = pendingLine(srcLine);
+  const ci = pe.ci, call = CALLS[ci];
   let kind, data;
-  if (to === call.expected) { kind = 'correct'; data = call.correct; }
-  else if (call.twist && to === call.twist.to) { kind = 'twist'; data = call.twist; }
-  else { kind = 'odd'; data = call.odd[to]; }
+  if (tgtLine === call.expected) { kind = 'correct'; data = call.correct; }
+  else if (call.twist && tgtLine === call.twist.to) { kind = 'twist'; data = call.twist; }
+  else { kind = 'odd'; data = call.odd[tgtLine]; }
   if (!data) return { ok: false, reason: 'no-data' };
   clearRevealTimers();
   state.selected = null; state.dragging = false; state.hoverTarget = null; press = null;
   clearPreview();
-  const rec = addCable(a, b, kind);
+  const rec = addCable(srcLine, tgtLine, kind);
+  state.pending = state.pending.filter((p) => p !== pe);
   state.phase = 'result'; syncPhase();
+  state.callIndex = ci;
   state.result = {
-    from: ring, to, a, b, kind, callId: call.id, cableId: rec.id,
+    ci, from: srcLine, to: tgtLine, a: srcLine, b: tgtLine, kind, callId: call.id, cableId: rec.id,
     exchange: data.exchange, story: data.story, clue: data.clue || null, clueId: data.clueId || null,
-    accepted: false, actionsReady: false,
+    accepted: false, actionsReady: false, corrected: state.correctionByCi[ci] || 0,
   };
   if (kind === 'correct') state.attempts.correct++;
   else if (kind === 'twist') state.attempts.twist++;
@@ -1605,20 +1917,27 @@ function attemptConnect(a, b) {
   else { Sound.staticBurst(0.3, 0.035); Sound.oddTone(); }
   showResultUI(state.result);
   updateHotspotClasses();
-  return { ok: true, kind, from: ring, to };
+  return { ok: true, kind, from: srcLine, to: tgtLine };
 }
 
 function acceptResult() {
   if (state.stage !== 'playing' || state.phase !== 'result' || !state.result) return false;
   clearRevealTimers();
   const r = state.result; r.accepted = true;
-  state.connections.push({ from: r.from, to: r.to, kind: r.kind, clueId: r.clueId || null });
+  state.connections.push({ ci: r.ci, from: r.from, to: r.to, kind: r.kind, clueId: r.clueId || null, corrected: state.correctionByCi[r.ci] || 0 });
   if (r.clue) state.clues.push({ id: r.clueId, text: r.clue });
   state.result = null;
   updateHud();
-  const next = state.callIndex + 1;
-  if (next >= CALLS.length) beginDawn();
-  else startCall(next);
+  if (state.pending.length > 0) {
+    state.phase = 'ringing'; syncPhase();
+    state.focus = state.pending[0].ci;
+    Sound.nextRingAt = 0; state.ringIdx = 0;
+    showRingingUI();
+  } else if (r.ci === 0) {
+    startRound(1); // 단독 1통을 마치면 두 회선이 동시에 울리는 구간으로
+  } else {
+    beginDawn();
+  }
   return true;
 }
 function retryResult() {
@@ -1627,12 +1946,35 @@ function retryResult() {
   const rec = permanentCables.find((c) => c.id === r.cableId);
   removeCable(rec);
   state.attempts.retries++;
+  state.corrections++;
+  state.correctionByCi[r.ci] = (state.correctionByCi[r.ci] || 0) + 1;
+  const call = CALLS[r.ci];
+  const total = call.waitMs || 0;
+  state.pending.push({ ci: r.ci, total, left: total, held: false });
+  state.pending.sort((x, y) => x.ci - y.ci);
   state.result = null;
   Sound.retract();
-  startCall(state.callIndex);
+  state.phase = 'ringing'; syncPhase();
+  state.focus = r.ci;
+  Sound.nextRingAt = 0; state.ringIdx = 0;
+  showRingingUI();
   return true;
 }
 
+function buildEndingLog() {
+  const rows = [];
+  for (let ci = 0; ci < CALLS.length; ci++) {
+    const call = CALLS[ci], fromL = LINES[call.from];
+    const c = state.connections.find((x) => x.ci === ci);
+    if (c) {
+      const col = '#' + new THREE.Color(CABLE_COLOR[c.kind]).getHexString();
+      rows.push(`<div class="logRow" data-ci="${ci}" data-kind="${c.kind}"><i style="background:${col};color:${col}"></i><span class="route">${ci + 1}통 · ${fromL.no} ${fromL.name} → ${LINES[c.to].no} ${LINES[c.to].name}</span>${c.corrected ? '<em class="fix">정정</em>' : ''}<span class="kind ${c.kind}">${KIND_LABEL[c.kind]}</span></div>`);
+    } else {
+      rows.push(`<div class="logRow" data-ci="${ci}" data-kind="delay"><i style="background:#ff7a5c;color:#ff7a5c"></i><span class="route">${ci + 1}통 · ${fromL.no} ${fromL.name} → 응답 없이 끊김</span><span class="kind delay">지연</span></div>`);
+    }
+  }
+  return rows.join('');
+}
 function showEndingUI(E) {
   ui.endingKicker.textContent = '새벽 5시 40분 · 교대 시간';
   ui.endingTitle.textContent = E.title;
@@ -1641,19 +1983,34 @@ function showEndingUI(E) {
     ui.endingClues.className = 'on';
     ui.endingClues.innerHTML = `<div class="t">오늘 밤 챙긴 단서 ${state.clues.length}</div>` + state.clues.map((c) => `<div>✦ ${esc(c.text)}</div>`).join('');
   } else { ui.endingClues.className = ''; ui.endingClues.innerHTML = ''; }
-  ui.endingLog.innerHTML = state.connections.map((c, i) => {
-    const col = '#' + new THREE.Color(CABLE_COLOR[c.kind]).getHexString();
-    return `<div class="logRow"><i style="background:${col};color:${col}"></i><span class="route">${i + 1}통 · ${LINES[c.from].no} ${LINES[c.from].name} → ${LINES[c.to].no} ${LINES[c.to].name}</span><span class="kind ${c.kind}">${KIND_LABEL[c.kind]}</span></div>`;
-  }).join('');
+  if (state.corrections > 0) {
+    ui.endingNote.className = 'on';
+    ui.endingNote.textContent = `↺ 정정 ${state.corrections}회 — 플러그를 빼고 다시 걸어 제자리를 찾았습니다.`;
+  } else { ui.endingNote.className = ''; ui.endingNote.textContent = ''; }
+  ui.endingLog.innerHTML = buildEndingLog();
 }
 
 function resetNight() {
   clearRevealTimers();
   clearAllCables(); clearPreview(); press = null;
   state.connections = []; state.clues = []; state.result = null; state.selected = null; state.dragging = false; state.hoverTarget = null;
+  state.pending = []; state.focus = null; state.delays = []; state.corrections = 0; state.correctionByCi = {}; state.recentDelay = null;
+  state.round = 0; state.ringIdx = 0;
+  LINE_ORDER.forEach((id) => {
+    state.ringPulse[id] = 0; state.ringOnAt[id] = -1e9;
+    clearTimeout(state.rejectTimers[id]); const b = hots[id]; if (b) b.classList.remove('reject');
+  });
+  state.lastReject = null;
+  state.folded = false; captionCard.classList.remove('folded');
   state.endingKey = null; state.endingBranch = null;
-  state.attempts = { invalid: 0, self: 0, retries: 0, correct: 0, twist: 0, odd: 0 };
+  state.attempts = { invalid: 0, self: 0, retries: 0, correct: 0, twist: 0, odd: 0, delays: 0, holds: 0 };
   state.dawnT = 0; state.clockMin = 137; state.clockTargetMin = 137; state.ringing = null;
+  state.ptrSm.init = false;
+  setMemoOpen(false);
+  ui.delayNote.hidden = true; ui.delayNote.textContent = '';
+  ui.miniLink.hidden = true; ui.miniLink.innerHTML = '';
+  ui.dualPanel.hidden = true; ui.dualPanel.innerHTML = ''; dpKey = ''; dpRows.clear();
+  ui.capFold.hidden = true;
   document.body.classList.remove('ending-in');
   applyDawn(0);
   updateHud();
@@ -1664,7 +2021,7 @@ function startGame() {
   Sound.init(); Sound.resume(); Sound.rainOn();
   resetNight();
   setStage('playing'); syncPhase();
-  startCall(0);
+  startRound(0);
   return true;
 }
 function beginDawn() {
@@ -1672,6 +2029,8 @@ function beginDawn() {
   clearPreview();
   state.phase = 'transit'; syncPhase();
   state.ringing = null; state.selected = null; state.dragging = false; state.hoverTarget = null; press = null;
+  state.pending = []; state.focus = null;
+  ui.dualPanel.hidden = true;
   setStage('dawn');
   state.dawnStart = nowMs(); state.dawnT = 0;
   state.clockTargetMin = 340;
@@ -1679,7 +2038,7 @@ function beginDawn() {
   updateHud();
 }
 function finishDawn() {
-  const key = computeEndingKey(state.connections);
+  const key = computeEndingKey(state.connections, state.delays);
   state.endingKey = key;
   const E = ENDINGS[key];
   state.endingBranch = E.branch;
@@ -1690,9 +2049,9 @@ function finishDawn() {
 function replayNight() {
   if (state.stage !== 'ending') return false;
   resetNight();
-  setStage('playing');
+  setStage('playing'); syncPhase();
   Sound.rainOn();
-  startCall(0);
+  startRound(0);
   return true;
 }
 function toggleMute() {
@@ -1713,6 +2072,14 @@ ui.capActions.addEventListener('click', (e) => {
   const act = btn.dataset.act;
   if (act === 'retry') retryResult();
   else acceptResult();
+});
+ui.capFold.addEventListener('click', () => {
+  if (state.phase !== 'result') return;
+  state.folded = !state.folded;
+  captionCard.classList.toggle('folded', state.folded);
+  ui.capFold.setAttribute('aria-pressed', state.folded ? 'true' : 'false');
+  ui.capFold.textContent = state.folded ? '기록 펼치기' : '기록 접기';
+  Sound.tick();
 });
 
 /* =====================================================================
@@ -1767,27 +2134,35 @@ function applyDawn(t) {
 }
 
 function updateLamps(dt, tSec) {
-  const ringId = (state.stage === 'playing' && state.phase === 'ringing') ? state.ringing : null;
+  const inRing = state.stage === 'playing' && state.phase === 'ringing';
+  const ringId = inRing ? state.ringing : null;
   const pair = (state.stage === 'playing' && state.phase === 'result' && state.result) ? [state.result.from, state.result.to] : [];
-  const pulse = state.ringPulse;
+  let lightLine = null, lightPulse = 0;
+  for (const p of state.pending) {
+    if (inRing && !p.held) { const id = CALLS[p.ci].from, pu = state.ringPulse[id]; if (pu > lightPulse) { lightPulse = pu; lightLine = id; } }
+  }
   for (const id of LINE_ORDER) {
     const ref = lampRefs[id];
+    const pend = inRing ? state.pending.find((p) => CALLS[p.ci].from === id) : null;
+    const pulse = state.ringPulse[id];
     let em = 0.11, halo = 0.14;
     if (state.stage === 'playing') {
-      if (ringId === id) { em = 0.3 + 2.6 * pulse * (0.86 + 0.14 * Math.sin(tSec * 46)); halo = 0.14 + 1.05 * pulse; }
+      if (pend && !pend.held) { em = 0.3 + 2.6 * pulse * (0.86 + 0.14 * Math.sin(tSec * 46)); halo = 0.14 + 1.05 * pulse; }
+      else if (pend && pend.held) { em = 0.55; halo = 0.32; }
       else if (pair.includes(id)) { em = 0.85; halo = 0.42; }
       else if (state.connections.some((c) => c.from === id || c.to === id)) { em = 0.3; halo = 0.24; }
     }
     ref.glassMat.emissiveIntensity = damp(ref.glassMat.emissiveIntensity, em, 16, dt);
     ref.halo.material.opacity = damp(ref.halo.material.opacity, halo, 16, dt);
-    const hs = 0.56 + (ringId === id ? 0.26 * pulse : 0.03 * (1 + Math.sin(tSec * 1.7 + ref.localLamp.x)));
+    const hs = 0.56 + ((pend && !pend.held) ? 0.26 * pulse : 0.03 * (1 + Math.sin(tSec * 1.7 + ref.localLamp.x)));
     ref.halo.scale.set(hs + 0.07, hs + 0.07, 1);
   }
-  if (ringId) {
-    const wp = sockets[ringId].lampWorld;
+  if (inRing && !lightLine && ringId) { lightLine = ringId; lightPulse = Math.max(0.15, state.ringPulse[ringId] || 0); }
+  if (lightLine) {
+    const wp = sockets[lightLine].lampWorld;
     ringLight.position.copy(wp).addScaledVector(panelNormal, 0.26);
-    ringLight.color.setHex(LINES[ringId].lamp);
-    ringLight.intensity = damp(ringLight.intensity, 0.4 + 3.4 * pulse, 20, dt);
+    ringLight.color.setHex(LINES[lightLine].lamp);
+    ringLight.intensity = damp(ringLight.intensity, 0.4 + 3.4 * lightPulse, 20, dt);
   } else {
     ringLight.intensity = damp(ringLight.intensity, 0, 12, dt);
   }
@@ -1868,16 +2243,45 @@ function frameCamera() {
    13. QA / INSPECTION SNAPSHOT
    ===================================================================== */
 function snapshot() {
+  const memoRect = ui.memo.getBoundingClientRect();
+  const memoVisible = getComputedStyle(ui.memo).display !== 'none' && memoRect.width > 0;
+  const dpVisible = !ui.dualPanel.hidden;
   return {
-    stage: state.stage, phase: state.phase, callIndex: state.callIndex, ringing: state.ringing,
+    stage: state.stage, phase: state.phase, callIndex: state.callIndex, round: state.round, ringing: state.ringing,
+    pending: state.pending.map((p) => ({ ci: p.ci, from: CALLS[p.ci].from, urgency: CALLS[p.ci].urgency, total: p.total, left: +p.left.toFixed(0), held: p.held })),
+    focus: state.focus, ringingLines: state.pending.map((p) => CALLS[p.ci].from),
+    delays: state.delays.map((d) => ({ ...d })), corrections: state.corrections, correctionByCi: { ...state.correctionByCi },
     selected: state.selected, dragging: state.dragging, hoverTarget: state.hoverTarget,
-    result: state.result ? { from: state.result.from, to: state.result.to, kind: state.result.kind, clue: state.result.clue, accepted: state.result.accepted, actionsReady: state.result.actionsReady } : null,
+    result: state.result ? { ci: state.result.ci, from: state.result.from, to: state.result.to, kind: state.result.kind, clue: state.result.clue, accepted: state.result.accepted, actionsReady: state.result.actionsReady, corrected: state.result.corrected } : null,
     connections: state.connections.map((c) => ({ ...c })), clues: state.clues.map((c) => ({ ...c })),
     cables: permanentCables.map((c) => ({ id: c.id, a: c.a, b: c.b, kind: c.kind })),
     previewActive: preview.active,
     endingKey: state.endingKey, endingBranch: state.endingBranch,
     dawnT: +state.dawnT.toFixed(3), clockMin: +state.clockMin.toFixed(1),
-    muted: state.muted, ringPulse: +state.ringPulse.toFixed(2), attempts: { ...state.attempts },
+    muted: state.muted,
+    ringPulse: { pier: +state.ringPulse.pier.toFixed(2), bakery: +state.ringPulse.bakery.toFixed(2), lighthouse: +state.ringPulse.lighthouse.toFixed(2), station: +state.ringPulse.station.toFixed(2) },
+    attempts: { ...state.attempts },
+    spring: { tauMs: state.springTauMs, x: Math.round(state.ptrSm.x), y: Math.round(state.ptrSm.y), init: state.ptrSm.init, lagPx: Math.round(Math.hypot(state.lastPointer.x - state.ptrSm.x, state.lastPointer.y - state.ptrSm.y)) },
+    dual: {
+      visible: dpVisible,
+      rows: Array.from(ui.dualPanel.querySelectorAll('.dp-row')).map((r) => ({
+        ci: Number(r.dataset.ci), cls: r.className,
+        name: (r.querySelector('.dp-name') || {}).textContent || '',
+        urg: (r.querySelector('.dp-urg') || {}).textContent || '',
+        sec: (r.querySelector('.dp-sec') || {}).textContent || '',
+        fillW: r.querySelector('.dp-fill') ? r.querySelector('.dp-fill').style.width : '',
+        buttons: Array.from(r.querySelectorAll('button')).map((b) => b.textContent.trim()),
+      })),
+    },
+    memo: {
+      visible: memoVisible, open: state.memoOpen, rows: ui.memoBody.querySelectorAll('.memo-row').length, text: ui.memoBody.textContent,
+      rect: { left: Math.round(memoRect.left), top: Math.round(memoRect.top), right: Math.round(memoRect.right), bottom: Math.round(memoRect.bottom), h: Math.round(memoRect.height) },
+    },
+    folded: state.folded, foldVisible: !ui.capFold.hidden, foldLabel: ui.capFold.textContent,
+    miniLink: ui.miniLink.hidden ? '' : ui.miniLink.textContent,
+    delayNote: ui.delayNote.hidden ? '' : ui.delayNote.textContent,
+    lastReject: state.lastReject ? { line: state.lastReject.line, ageMs: Math.round(nowMs() - state.lastReject.at) } : null,
+    rejectClasses: LINE_ORDER.filter((id) => hots[id].classList.contains('reject')),
     caption: {
       title: ui.capTitle.textContent, badge: ui.capBadge.textContent, kind: ui.capBadge.dataset.kind,
       text: ui.capText.textContent, textVisible: ui.capText.style.display !== 'none',
@@ -1888,8 +2292,10 @@ function snapshot() {
     },
     hint: ui.hintText.textContent,
     ending: {
-      title: ui.endingTitle.textContent, story: ui.endingStory.textContent, clues: ui.endingClues.textContent,
-      log: Array.from(ui.endingLog.querySelectorAll('.logRow')).map((r) => r.textContent), visible: document.body.dataset.stage === 'ending',
+      title: ui.endingTitle.textContent, story: ui.endingStory.textContent, clues: ui.endingClues.textContent, note: ui.endingNote.textContent,
+      log: Array.from(ui.endingLog.querySelectorAll('.logRow')).map((r) => r.textContent),
+      logKinds: Array.from(ui.endingLog.querySelectorAll('.logRow')).map((r) => r.dataset.kind),
+      visible: document.body.dataset.stage === 'ending',
     },
     layout: {
       w: window.innerWidth, h: window.innerHeight, column: document.body.classList.contains('layout-column'),
@@ -1934,12 +2340,20 @@ function animate() {
   } else if (state.stage === 'ending') {
     applyDawn(1);
   } else {
-    if (state.stage === 'playing' && state.phase === 'ringing' && state.ringing && Sound.ready) {
-      if (Sound.scheduleRing(state.ringing)) ringVisualOnAt = t;
+    if (state.stage === 'playing' && state.phase === 'ringing') {
+      if (state.pending.length) tickRingSound(t);
+      // 대기 게이지: 실제 경과 시간(ms) 기준으로 감소 — 보류(홀드) 중에는 0.35배로 천천히
+      const wallMs = Math.min(250, Math.max(0, raw));
+      for (const p of state.pending) { if (p.total > 0) p.left -= wallMs * (p.held ? 0.35 : 1); }
+      const expired = state.pending.filter((p) => p.total > 0 && p.left <= 0);
+      for (const p of expired) { if (state.stage !== 'playing' || state.phase !== 'ringing') break; expireCall(p); }
     }
-    const since = (t - ringVisualOnAt) / 1000;
-    const tgt = (state.stage === 'playing' && state.phase === 'ringing' && state.ringing && since >= 0 && since < 0.80) ? 1 : 0;
-    state.ringPulse = damp(state.ringPulse, tgt, tgt ? 26 : 18, dt);
+    for (const id of LINE_ORDER) {
+      const pend = (state.stage === 'playing' && state.phase === 'ringing') ? state.pending.find((p) => CALLS[p.ci].from === id) : null;
+      const since = (t - state.ringOnAt[id]) / 1000;
+      const on = !!(pend && !pend.held && since >= 0 && since < 0.80);
+      state.ringPulse[id] = damp(state.ringPulse[id], on ? 1 : 0, on ? 26 : 18, dt);
+    }
     updateLamps(dt, tSec);
   }
 
@@ -1953,8 +2367,10 @@ function animate() {
   camera.updateMatrixWorld();
   projectSockets();
   if (state.stage === 'playing') {
+    updateSpring(raw);
     updatePreviewFrame();
     updateHotspotClasses();
+    updateDualPanel();
   } else if (preview.active) hidePreview();
 
   for (const c of permanentCables) {
@@ -1978,10 +2394,12 @@ window.addEventListener('error', (e) => {
 window.__operator = {
   ready: false,
   THREE, renderer, scene, camera, world, sockets, hots, lampRefs, Sound, camRig,
-  state, LINES, CALLS, ENDINGS, LINE_ORDER, SOCKET_X, KIND_LABEL, CABLE_COLOR,
+  state, LINES, CALLS, ENDINGS, MEMO, MEMO_NOTE, LINE_ORDER, SOCKET_X, KIND_LABEL, CABLE_COLOR,
+  constants: { SPRING_TAU_MS: 70, BELL_BAND_MIN, BELL_BAND_MAX, BELL_Q, REJECT_MS: 240, HOLD_DRAIN_RATE: 0.35 },
   api: {
     start: startGame, connect: attemptConnect, accept: acceptResult, retry: retryResult, replay: replayNight,
     toggleMute, clickSocket: onSocketClick, computeEndingKey, applyDawn, frameCamera,
+    focusCall, toggleHold, setMemoOpen, toggleFold: () => { if (state.phase === 'result') ui.capFold.click(); },
   },
   snapshot,
 };
