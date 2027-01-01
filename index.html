@@ -1374,6 +1374,14 @@ const propsReady = (async () => {
     await loadProp(def);
   }));
   propStatus.settled = true;
+  // 크레딧 문구는 실제로 로드된 소품 수에 맞춘다 (GLB 3종 로드 시 CC BY 4.0 표기, 폴백 시 프리미티브 표기)
+  const creditEl = document.getElementById('credit');
+  if (creditEl) {
+    const loadedN = PROP_DEFS.filter((d) => propEntries[d.id].status === 'loaded').length;
+    creditEl.textContent = loadedN === PROP_DEFS.length
+      ? '교환대 프리미티브 + Meshy 6 Lite 소품 3종(CC BY 4.0) · three.js r170 local · Web Audio 자체 합성'
+      : `프리미티브 diorama (Box·Cylinder·Sphere·Tube) · three.js r170 local · Web Audio 자체 합성 · Meshy 소품 ${loadedN}/3`;
+  }
   return propStatus.snapshot();
 })();
 
