@@ -1,0 +1,1999 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"/>
+<meta name="theme-color" content="#070b14"/>
+<title>교환수 — The Night Operator · 1978년 비 오는 밤의 수동 교환실</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1424'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffb65c'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%232a1a08'/%3E%3C/svg%3E"/>
+<style>
+  :root{
+    --cream:#f3e7cf; --cream-soft:rgba(243,231,207,.76); --amber:#ffb65c; --amber-hi:#ffd28f; --amber-deep:#8a4f1c;
+    --card-a:rgba(35,27,20,.94); --card-b:rgba(15,12,10,.96); --line:rgba(255,196,124,.26);
+    --safe-top:env(safe-area-inset-top, 0px); --safe-bottom:env(safe-area-inset-bottom, 0px);
+    --serif:"Noto Serif CJK KR","Noto Serif KR","AppleMyungjo","Batang",Georgia,serif;
+    --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+    --side-w:330px;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; height:100%; overflow:hidden; background:#070b14; font-family:var(--sans); color:var(--cream); -webkit-tap-highlight-color:transparent; }
+  body{ -webkit-user-select:none; user-select:none; }
+  #stage{ position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; outline:none; }
+  #vignette{ position:fixed; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 48%, transparent 48%, rgba(2,4,10,.6) 100%); transition:opacity 2.5s ease; }
+  .layout-column #vignette{ background:radial-gradient(ellipse at 36% 48%, transparent 46%, rgba(2,4,10,.55) 100%); }
+  body[data-stage="dawn"] #vignette, body[data-stage="ending"] #vignette{ opacity:.3; }
+
+  /* ---------- top bar ---------- */
+  #topbar{ position:fixed; top:0; left:0; right:0; z-index:30; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:calc(var(--safe-top) + 11px) 13px 0; pointer-events:none; }
+  #topbar > *{ pointer-events:auto; }
+  .brand{ display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:800; letter-spacing:.12em; color:rgba(243,231,207,.9); text-shadow:0 1px 4px rgba(0,0,0,.65); }
+  .brand i{ width:14px; height:14px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffe2ae, #e08a3a 58%, #7a3d10); box-shadow:0 0 10px rgba(255,170,80,.85); display:inline-block; flex:0 0 auto; }
+  .brandSub{ font-weight:600; letter-spacing:.04em; opacity:.72; }
+  .topRight{ display:flex; align-items:center; gap:8px; }
+  #hud{ display:none; align-items:center; gap:4px; font-size:11.5px; font-weight:800; color:#ffe1b0; background:rgba(18,14,11,.72); border:1px solid var(--line); padding:6px 11px; border-radius:999px; white-space:nowrap; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+  body[data-stage="playing"] #hud{ display:inline-flex; }
+  #hud b{ color:#fff3df; }
+  #hud .sep{ opacity:.4; }
+  #soundBtn{ display:flex; align-items:center; gap:6px; border:0; cursor:pointer; padding:8px 12px 8px 10px; border-radius:999px; background:rgba(243,231,207,.93); color:#2a2118; font-family:var(--sans); font-size:12px; font-weight:800; box-shadow:0 2px 10px rgba(0,0,0,.4); }
+  #soundBtn svg{ width:15px; height:15px; display:block; }
+  #soundBtn .slash{ display:none; }
+  #soundBtn[aria-pressed="true"] .waves{ display:none; }
+  #soundBtn[aria-pressed="true"] .slash{ display:block; }
+  @media (max-width:520px){ .brandSub{ display:none; } }
+
+  /* ---------- buttons ---------- */
+  .btn{ appearance:none; border:0; cursor:pointer; font-family:var(--sans); font-weight:800; letter-spacing:-.01em; color:#2a1a08; background:linear-gradient(180deg,#f7c06c 0%, #e8973a 100%); padding:13px 22px; font-size:15.5px; border-radius:8px; box-shadow:0 4px 0 var(--amber-deep), 0 10px 22px rgba(0,0,0,.4); transition:transform .12s ease, box-shadow .12s ease, filter .2s; }
+  .btn:hover{ filter:brightness(1.06); }
+  .btn:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--amber-deep), 0 6px 14px rgba(0,0,0,.35); }
+  .btn:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+  .btn.ghost{ background:rgba(243,231,207,.09); color:#ffe6c2; border:1.5px solid rgba(255,206,140,.5); box-shadow:0 4px 0 rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.3); }
+  .btn.sm{ padding:10px 15px; font-size:13.5px; border-radius:7px; }
+
+  /* ---------- caption card ---------- */
+  #caption{ position:fixed; z-index:22; left:50%; top:calc(var(--safe-top) + 50px); transform:translateX(-50%); width:min(93vw, 500px); pointer-events:none; opacity:0; transition:opacity .3s ease; }
+  body[data-stage="playing"] #caption{ opacity:1; }
+  body[data-stage="playing"][data-phase="transit"] #caption{ opacity:0; }
+  #caption .card{ pointer-events:auto; background:linear-gradient(180deg, var(--card-a), var(--card-b)); border:1px solid var(--line); border-radius:13px; box-shadow:0 14px 36px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,224,180,.1); padding:11px 14px 12px; max-height:calc(100vh - 230px); overflow-y:auto; }
+  body[data-phase="transit"] #caption .card{ pointer-events:none; }
+  .cap-top{ display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; color:var(--cream-soft); min-height:20px; }
+  #capDot{ width:9px; height:9px; border-radius:50%; background:#ffc857; box-shadow:0 0 10px currentColor; flex:0 0 auto; color:#ffc857; }
+  #capDot.blink{ animation:dotBlink 1.62s steps(1, end) infinite; }
+  @keyframes dotBlink{ 0%,54%{ opacity:1; } 55%,100%{ opacity:.16; } }
+  #capBadge{ margin-left:auto; flex:0 0 auto; font-size:10.5px; font-weight:800; letter-spacing:.03em; padding:3px 8px; border-radius:999px; background:rgba(255,190,110,.16); color:#ffd79c; border:1px solid rgba(255,190,110,.32); white-space:nowrap; }
+  #capBadge[data-kind="correct"]{ background:rgba(255,205,120,.18); color:#ffe4ae; border-color:rgba(255,205,120,.5); }
+  #capBadge[data-kind="twist"]{ background:rgba(255,120,88,.2); color:#ffc0b0; border-color:rgba(255,130,100,.55); }
+  #capBadge[data-kind="odd"]{ background:rgba(190,200,255,.14); color:#dfe4ff; border-color:rgba(190,200,255,.36); }
+  #capText{ margin:7px 0 0; font-family:var(--serif); font-weight:700; font-size:clamp(15px, 3.9vw, 17.5px); line-height:1.55; letter-spacing:-.01em; word-break:keep-all; color:#fff2dc; }
+  #capText .q{ color:#ffd9a2; }
+  #capHint{ margin:7px 0 0; font-size:11.5px; line-height:1.5; color:rgba(243,231,207,.62); font-weight:600; word-break:keep-all; }
+  #capExchange{ margin-top:1px; }
+  .ex{ display:flex; gap:8px; margin-top:8px; opacity:0; transform:translateY(5px); transition:opacity .4s ease, transform .4s ease; }
+  .ex.on{ opacity:1; transform:none; }
+  .ex .who{ flex:0 0 auto; min-width:36px; font-weight:800; font-size:12.5px; line-height:1.6; padding-top:1px; }
+  .ex .say{ font-size:14px; line-height:1.56; color:#f6edd9; word-break:keep-all; }
+  .ex.narr{ display:block; margin-top:10px; padding-top:9px; border-top:1px dashed rgba(255,205,140,.25); font-family:var(--serif); font-size:13px; line-height:1.62; color:#d6c4a4; word-break:keep-all; }
+  .ex.narr b{ display:inline-block; margin-right:6px; font-family:var(--sans); font-size:10.5px; font-weight:800; color:#ffb65c; letter-spacing:.05em; }
+  #clueCard{ display:none; margin-top:9px; padding:8px 10px; border-radius:9px; background:rgba(255,170,90,.13); border:1px solid rgba(255,180,100,.45); font-size:12.5px; font-weight:700; line-height:1.52; color:#ffdcab; word-break:keep-all; }
+  #clueCard.on{ display:block; animation:popIn .45s ease; }
+  @keyframes popIn{ from{ opacity:0; transform:scale(.96); } to{ opacity:1; transform:none; } }
+  #capActions{ display:none; gap:8px; margin-top:11px; flex-wrap:wrap; }
+  #capActions.on{ display:flex; animation:popIn .35s ease; }
+  #capActions .btn{ flex:1 1 auto; }
+  @media (max-width:400px){ .ex .say{ font-size:13.5px; } }
+
+  /* on phones the result card docks to the bottom so the patched panel & cables stay visible above it */
+  body:not(.layout-column)[data-phase="result"] #caption{ top:auto; bottom:calc(var(--safe-bottom) + 46px); }
+  body:not(.layout-column)[data-phase="result"] #dock{ opacity:0; }
+  /* ---------- column layout (landscape desktop/tablet): scene left, card right ---------- */
+  .layout-column #caption{ left:auto; right:14px; top:66px; transform:none; width:var(--side-w); }
+  .layout-column #caption .card{ max-height:calc(100vh - 90px); }
+
+  /* ---------- socket hotspots ---------- */
+  #hotspots{ position:fixed; inset:0; z-index:14; pointer-events:none; display:none; }
+  body[data-stage="playing"][data-phase="ringing"] #hotspots{ display:block; }
+  .hot{ position:absolute; left:0; top:0; width:58px; height:58px; margin:-29px 0 0 -29px; padding:0; border:0; background:transparent; border-radius:50%; pointer-events:auto; cursor:pointer; touch-action:none; outline:none; }
+  .hot .ring{ position:absolute; inset:8px; border-radius:50%; border:1.5px dashed rgba(243,231,207,.45); opacity:.65; transition:border-color .2s, opacity .2s, transform .2s, background .2s; }
+  .hot:hover .ring, .hot:focus-visible .ring{ border-color:#ffe0ad; opacity:1; }
+  .hot:focus-visible .ring{ outline:2px solid #fff; outline-offset:3px; }
+  .hot.ringing .ring{ border:2px solid var(--lc, #ffc857); border-style:solid; opacity:1; animation:hotPulse 1.62s ease-out infinite; }
+  @keyframes hotPulse{ 0%{ box-shadow:0 0 0 0 rgba(255,205,110,.55); transform:scale(1); } 55%{ box-shadow:0 0 0 14px rgba(255,205,110,0); transform:scale(1.05); } 56%,100%{ box-shadow:0 0 0 0 rgba(255,205,110,0); transform:scale(1); } }
+  .hot.selected .ring{ border:2px solid #ffd48a; border-style:solid; background:rgba(255,200,110,.16); opacity:1; animation:hotHold 1.3s ease-in-out infinite; }
+  @keyframes hotHold{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+  .hot.target .ring{ border:2.5px solid #b9f0a2; border-style:solid; background:rgba(170,240,140,.18); transform:scale(1.14); opacity:1; }
+  .hot .pip{ position:absolute; left:50%; top:-25px; transform:translateX(-50%); white-space:nowrap; font-size:10.5px; font-weight:800; letter-spacing:.02em; background:var(--lc, #ffc857); color:#1b1208; padding:3px 8px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.45); opacity:0; transition:opacity .2s; pointer-events:none; }
+  .hot.ringing .pip, .hot.selected .pip, .hot.target .pip{ opacity:1; }
+  .hot.selected .pip{ background:#ffd48a; }
+  .hot.target .pip{ background:#b9f0a2; }
+
+  /* ---------- bottom hint ---------- */
+  #dock{ position:fixed; left:0; right:0; bottom:0; z-index:18; padding:0 14px calc(var(--safe-bottom) + 14px); pointer-events:none; display:flex; justify-content:center; }
+  body:not([data-stage="playing"]) #dock{ display:none; }
+  .layout-column #dock{ padding-right:calc(var(--side-w) + 28px); }
+  #hintText{ max-width:min(92vw, 560px); font-size:12.5px; font-weight:600; line-height:1.5; color:rgba(243,231,207,.92); text-shadow:0 1px 4px rgba(0,0,0,.75); text-align:center; word-break:keep-all; min-height:18px; }
+
+  /* ---------- intro ---------- */
+  #intro{ position:fixed; inset:0; z-index:40; display:none; }
+  body[data-stage="intro"] #intro{ display:flex; align-items:center; justify-content:center; padding:calc(var(--safe-top) + 18px) 16px calc(var(--safe-bottom) + 16px); }
+  #intro .veil{ position:absolute; inset:0; background:radial-gradient(ellipse at 50% 42%, rgba(5,8,16,.5) 0%, rgba(5,8,16,.68) 58%, rgba(3,5,11,.9) 100%); }
+  body.layout-column[data-stage="intro"] #intro{ align-items:flex-start; justify-content:flex-end; padding:66px 14px 0 0; }
+  body.layout-column #intro .veil{ background:linear-gradient(90deg, rgba(4,7,14,0) 0%, rgba(4,7,14,0) 58%, rgba(4,7,14,.5) 82%, rgba(4,7,14,.72) 100%); }
+  .introCard{ position:relative; width:min(94vw, 440px); text-align:center; color:var(--cream); background:linear-gradient(180deg, var(--card-a), var(--card-b)); border:1px solid var(--line); border-radius:16px; padding:18px 20px 15px; box-shadow:0 18px 50px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,224,180,.1); }
+  .layout-column .introCard{ width:var(--side-w); text-align:left; margin:0; }
+  .kicker{ font-size:10px; font-weight:800; letter-spacing:.16em; color:#ffb65c; }
+  .introCard h1{ margin:7px 0 0; font-family:var(--serif); font-weight:900; font-size:clamp(44px, 12vw, 58px); letter-spacing:.12em; line-height:1.06; color:#fff6e6; text-shadow:0 0 30px rgba(255,168,84,.45), 0 2px 0 rgba(0,0,0,.35); }
+  .layout-column .introCard h1{ font-size:54px; }
+  .introCard h1 small{ display:block; font-family:var(--sans); font-size:10px; font-weight:700; letter-spacing:.3em; color:rgba(246,220,180,.78); margin-top:6px; }
+  .rule{ display:inline-block; margin:12px auto 0; padding:8px 14px; background:rgba(243,231,207,.94); color:#241c14; font-family:var(--serif); font-weight:700; font-size:clamp(13.5px, 3.7vw, 15.5px); letter-spacing:-.01em; border-radius:4px; box-shadow:0 4px 14px rgba(0,0,0,.35); word-break:keep-all; }
+  .layout-column .rule{ display:block; text-align:center; }
+  .desc{ margin:10px 0 0; font-size:13.5px; line-height:1.7; color:rgba(243,231,207,.9); word-break:keep-all; }
+  .desc b{ color:#ffd79a; font-weight:800; }
+  #startBtn{ margin-top:14px; width:100%; }
+  .note{ margin:11px 0 0; font-size:11.5px; line-height:1.6; color:rgba(243,231,207,.6); word-break:keep-all; }
+  .note b{ color:#ffd28f; }
+
+  /* ---------- ending ---------- */
+  #ending{ position:fixed; inset:0; z-index:35; display:none; pointer-events:none; }
+  body[data-stage="ending"] #ending{ display:block; }
+  #ending .veil{ position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(10,7,14,0) 0%, rgba(10,7,14,.1) 40%, rgba(10,7,14,.72) 100%); }
+  .endingCard{ position:absolute; left:50%; bottom:calc(var(--safe-bottom) + 14px); transform:translateX(-50%) translateY(8px); width:min(94vw, 560px); max-height:62vh; overflow-y:auto; pointer-events:auto; opacity:0; transition:opacity .7s ease, transform .7s ease; background:linear-gradient(180deg, var(--card-a), var(--card-b)); border:1px solid var(--line); border-radius:16px; box-shadow:0 18px 50px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,224,180,.1); padding:16px 18px 16px; color:var(--cream); }
+  body.ending-in .endingCard{ opacity:1; transform:translateX(-50%) translateY(0); }
+  .layout-column #ending .veil{ display:none; }
+  .layout-column .endingCard{ left:auto; right:14px; top:66px; bottom:auto; transform:translateY(12px); width:var(--side-w); max-height:calc(100vh - 90px); }
+  body.layout-column.ending-in .endingCard{ transform:none; }
+  #endingKicker{ font-size:10.5px; font-weight:800; letter-spacing:.16em; color:#ffb65c; }
+  #endingTitle{ margin:6px 0 0; font-family:var(--serif); font-weight:900; font-size:clamp(22px, 5.4vw, 27px); letter-spacing:-.01em; color:#fff3df; line-height:1.25; word-break:keep-all; }
+  #endingStory{ margin:9px 0 0; font-family:var(--serif); font-size:13.5px; line-height:1.7; color:#e9dac2; word-break:keep-all; }
+  #endingStory p{ margin:0 0 8px; }
+  #endingStory p:last-child{ margin-bottom:0; }
+  #endingClues{ display:none; margin-top:11px; padding:9px 11px; border-radius:10px; background:rgba(255,170,90,.12); border:1px solid rgba(255,180,100,.4); font-size:12.5px; font-weight:700; color:#ffdcab; line-height:1.55; word-break:keep-all; }
+  #endingClues.on{ display:block; }
+  #endingClues .t{ font-size:10px; letter-spacing:.09em; color:#ffb65c; font-weight:800; margin-bottom:3px; }
+  #endingClues div + div{ margin-top:4px; }
+  #endingLog{ margin-top:11px; display:flex; flex-direction:column; gap:6px; }
+  .logRow{ display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:#efe2cc; background:rgba(255,255,255,.035); border:1px solid rgba(255,210,150,.14); border-radius:9px; padding:6px 9px; }
+  .logRow i{ width:9px; height:9px; border-radius:50%; flex:0 0 auto; box-shadow:0 0 8px currentColor; }
+  .logRow .route{ flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .logRow .kind{ flex:0 0 auto; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px; }
+  .kind.correct{ background:rgba(255,210,130,.18); color:#ffe2a8; border:1px solid rgba(255,210,130,.45); }
+  .kind.twist{ background:rgba(255,120,88,.2); color:#ffc0b0; border:1px solid rgba(255,130,100,.5); }
+  .kind.odd{ background:rgba(190,200,255,.14); color:#dfe4ff; border:1px solid rgba(190,200,255,.36); }
+  #replayBtn{ margin-top:13px; width:100%; }
+
+  /* ---------- credit / loading ---------- */
+  #credit{ position:fixed; left:10px; bottom:4px; z-index:12; font-size:9px; letter-spacing:.02em; color:rgba(240,230,214,.5); pointer-events:none; white-space:nowrap; }
+  @media (max-width: 680px){ #credit{ display:none; } }
+  body[data-stage="intro"] #credit, body[data-stage="ending"] #credit{ opacity:.55; }
+  #loading{ position:fixed; inset:0; z-index:60; background:#060a13; display:flex; flex-direction:column; gap:14px; align-items:center; justify-content:center; color:var(--cream); transition:opacity .5s ease, visibility .5s; }
+  body:not([data-stage="loading"]) #loading{ opacity:0; visibility:hidden; pointer-events:none; }
+  .loadLamp{ width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffe2ae, #e8973a 60%, #7a3d10); box-shadow:0 0 24px rgba(255,170,80,.75); animation:lampPulse 1.2s ease-in-out infinite; }
+  @keyframes lampPulse{ 0%,100%{ transform:scale(.85); opacity:.6; } 50%{ transform:scale(1.1); opacity:1; } }
+  #loading p{ margin:0; font-family:var(--serif); font-size:14.5px; letter-spacing:.06em; }
+  #loading.error p{ color:#ffb0a0; }
+
+  @media (prefers-reduced-motion: reduce){
+    .hot.ringing .ring, .hot.selected .ring, .loadLamp, #capDot.blink{ animation:none; }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body data-stage="loading" data-phase="idle">
+
+<canvas id="stage" aria-label="1978년 비 오는 밤, 수동 교환실 디오라마 — 네 회선 교환대와 비 내리는 창문"></canvas>
+<div id="vignette"></div>
+
+<header id="topbar">
+  <div class="brand"><i></i>교환수 <span class="brandSub">· 1978 교환실</span></div>
+  <div class="topRight">
+    <div id="hud" aria-live="polite">교환 <b id="hudConn">0</b>/3 <span class="sep">·</span> 단서 <b id="hudClue">0</b></div>
+    <button id="soundBtn" type="button" aria-pressed="false" aria-label="소리 켜짐 — 누르면 소리 끄기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/>
+        <g class="waves"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></g>
+        <g class="slash"><path d="M15.5 9.5l5 5"/><path d="M20.5 9.5l-5 5"/></g>
+      </svg>
+      <span id="soundLabel">소리 켜짐</span>
+    </button>
+  </div>
+</header>
+
+<div id="hotspots" aria-label="교환대 소켓"></div>
+
+<section id="caption" aria-live="polite">
+  <div class="card">
+    <div class="cap-top">
+      <span id="capDot" aria-hidden="true"></span>
+      <span id="capTitle">발신 · 1 부두</span>
+      <span id="capBadge" data-kind="ring">울리는 중</span>
+    </div>
+    <p id="capText"></p>
+    <div id="capExchange"></div>
+    <div id="clueCard"></div>
+    <div id="capHint"></div>
+    <div id="capActions"></div>
+  </div>
+</section>
+
+<div id="dock"><div id="hintText"></div></div>
+
+<section id="intro">
+  <div class="veil"></div>
+  <div class="introCard">
+    <div class="kicker">Z-AXIS AWARDS 2027 · 2호작 프리미티브 프로토타입</div>
+    <h1>교환수<small>THE NIGHT OPERATOR</small></h1>
+    <div class="rule">울리는 전화를, 맞는 곳으로 이어 주세요</div>
+    <p class="desc">1978년, 비 오는 밤의 수동 교환실. 세 통의 전화가 울립니다. 자막 요청을 읽고 <b>발신 소켓에서 대상 소켓으로</b> 패치 케이블을 꽂으세요. <b>틀려도 괜찮습니다</b> — 엉뚱한 연결에서도 뜻밖의 단서가 나옵니다.</p>
+    <button id="startBtn" class="btn" type="button">교환대 앞에 앉기</button>
+    <p class="note">소리는 전부 자체 합성 (아날로그 벨 · 딸깍 · 은은한 빗소리)<br><b>M</b> 음소거 · 소리가 없어도 자막만으로 끝까지 진행돼요</p>
+  </div>
+</section>
+
+<section id="ending" aria-live="polite">
+  <div class="veil"></div>
+  <div class="endingCard">
+    <div id="endingKicker">새벽 5시 40분 · 교대 시간</div>
+    <h2 id="endingTitle"></h2>
+    <div id="endingStory"></div>
+    <div id="endingClues"></div>
+    <div id="endingLog"></div>
+    <button id="replayBtn" class="btn" type="button">다시 하기</button>
+  </div>
+</section>
+
+<div id="credit">Primitive diorama (Box·Cylinder·Sphere·Tube) · three.js r170 local · Web Audio 자체 합성 · Meshy 0회</div>
+
+<div id="loading"><div class="loadLamp"></div><p>교환대에 불을 켜는 중…</p></div>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* =====================================================================
+   교환수 — The Night Operator (primitive diorama prototype, 1978 수동 교환실)
+   ---------------------------------------------------------------------
+   3D: BoxGeometry · CylinderGeometry · SphereGeometry · TubeGeometry 만 사용
+       (외부 모델·텍스처 0, 이름표·하늘·시계판은 런타임 canvas 텍스처)
+   Audio: Web Audio API 자체 합성 (외부 음원 0) — 아날로그 벨, 플러그 딸깍,
+          회선 지지직, 맑은 통화 차임, 새벽 교대 벨, 은은한 빗소리
+   Flow: intro → playing(3통: ringing → 케이블 연결 → 정연결/오반전/엉뚱) → dawn → ending → 다시 하기
+   ===================================================================== */
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const damp = (cur, tgt, l, dt) => lerp(cur, tgt, 1 - Math.exp(-l * dt));
+const nowMs = () => performance.now();
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const KF = '"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const SF = '"Noto Serif CJK KR","Noto Serif KR","AppleMyungjo","Batang",Georgia,serif';
+
+/* =====================================================================
+   1. DATA — 네 회선, 세 통의 전화, 엔딩
+   ===================================================================== */
+const LINES = {
+  pier:       { id:'pier',       no:1, name:'부두', en:'PIER',       lamp:0xff7b4d, css:'#ff8f62', bell:[1130, 1390] },
+  bakery:     { id:'bakery',     no:2, name:'빵집', en:'BAKERY',     lamp:0xffc44f, css:'#ffca5c', bell:[1270, 1560] },
+  lighthouse: { id:'lighthouse', no:3, name:'등대', en:'LIGHTHOUSE', lamp:0xffe39a, css:'#ffe6a6', bell:[1420, 1740] },
+  station:    { id:'station',    no:4, name:'역전', en:'STATION',    lamp:0xff6a5e, css:'#ff8072', bell:[1010, 1240] },
+};
+const LINE_ORDER = ['pier', 'bakery', 'lighthouse', 'station'];
+const SOCKET_X = { pier:-1.44, bakery:-0.48, lighthouse:0.48, station:1.44 };
+const KIND_LABEL = { correct:'정연결', twist:'반전 단서', odd:'엉뚱한 연결' };
+const CABLE_COLOR = { correct:0xd9bd88, twist:0xc65a41, odd:0xc9a23f };
+const PREVIEW_COLOR = 0xf0b457;
+
+const CALLS = [
+  {
+    id:'c1', from:'pier', expected:'lighthouse', clock:137,
+    request:'여보세요, 부두인데요. 안개가 너무 짙어서 막배가 못 들어와요. 등대 불빛이 꼭 필요해요.',
+    correct:{
+      exchange:[
+        { who:'pier', text:'등대지기님, 안개가 너무 짙어요. 막배가 앞을 못 봐요.' },
+        { who:'lighthouse', text:'걱정 마세요. 지금 바로 불빛을 부두 쪽으로 돌릴게요.' },
+      ],
+      story:'02시 41분 — 등대 불빛이 안개를 뚫자, 막배가 천천히 부두로 미끄러져 들어왔다.',
+    },
+    twist:{
+      to:'bakery', clueId:'flour',
+      clue:'새벽 부두의 뜻밖의 단서 — 「창고에 잠든 밀가루 자루 두 포대」',
+      exchange:[
+        { who:'pier', text:'막배가 안개에 묶였어요! 오늘 새벽 빵은 어떻게 하죠?' },
+        { who:'bakery', text:'아이고, 그럼 밀가루가 안 오네요… 잠깐! 어젯밤 등대지기님이 부두 창고에 밀가루 자루를 내려놨다던데요?' },
+        { who:'pier', text:'맞다, 창고에 두 자루 있어요. 새벽 썰물 때 꺼내면 되겠네요.' },
+      ],
+      story:'02시 47분 — 잘못 이어진 선 하나가, 오늘 새벽 빵의 재료를 살려 냈다.',
+    },
+    odd:{
+      station:{
+        exchange:[
+          { who:'pier', text:'역전이요? 기차는 아직 안 왔는데…' },
+          { who:'station', text:'야간 당직 기관사입니다. 부두 쪽 짐이 있으면 새벽 기차에 실어 보내죠. 메모해 둘게요.' },
+        ],
+        story:'02시 53분 — 부두의 짐이 새벽 기차에 실릴지도 모른다는 소문이 조용히 돌았다.',
+      },
+    },
+  },
+  {
+    id:'c2', from:'lighthouse', expected:'pier', clock:178,
+    request:'여보세요, 등대예요. 오늘 밤 안개가 유난히 짙어요. 불빛이 흐려서… 부두 쪽에 꼭 전해 주세요.',
+    correct:{
+      exchange:[
+        { who:'lighthouse', text:'부두예요? 안개가 짙어 불빛이 잘 안 보일 거예요. 배들은 천천히 들어오세요.' },
+        { who:'pier', text:'알겠습니다! 지금 막배에 신호 보낼게요. 고맙습니다, 등대지기님.' },
+      ],
+      story:'03시 52분 — 등대와 부두 사이, 오늘 밤 첫 번째 약속이 오갔다.',
+    },
+    twist:{
+      to:'station', clueId:'train',
+      clue:'막차 지연·협력 단서 — 「막차 20분 연기, 부두와 서로 기다려 주기」',
+      exchange:[
+        { who:'lighthouse', text:'등대 불빛이 흐린데, 막차 기관사한테 먼저 전해 줘야겠어요.' },
+        { who:'station', text:'기관사입니다. 마침 잘됐네요 — 안개 때문에 막차는 20분 늦춰 출발하려던 참이었어요. 부두로 가는 손님들이 아직 안개 속이거든요.' },
+        { who:'lighthouse', text:'그럼 서로 기다려 주는 거네요. 불빛은 새벽 5시에 가장 밝아집니다.' },
+      ],
+      story:'03시 58분 — 서로 다른 두 불빛이, 같은 시각을 약속했다.',
+    },
+    odd:{
+      bakery:{
+        exchange:[
+          { who:'lighthouse', text:'빵집이요? 새벽에 불이 켜져 있네요.' },
+          { who:'bakery', text:'등대 불빛이 창에 비쳐서 오븐 온도를 맞추고 있었어요. 덕분에 빵이 잘 부풀어요.' },
+        ],
+        story:'03시 22분 — 등대 불빛이 빵집 창에 닿았다. 아무도 시키지 않은 일이었다.',
+      },
+    },
+  },
+  {
+    id:'c3', from:'bakery', expected:'station', clock:246,
+    request:'빵집이에요! 갓 구운 새벽 빵이 한 트레이 나왔어요. 막차 기관사님께 전해 주세요.',
+    correct:{
+      exchange:[
+        { who:'bakery', text:'기관사님, 갓 구운 새벽 빵 다 나왔어요. 오늘은 유난히 부풀었네요.' },
+        { who:'station', text:'고맙습니다! 막차 출발 전에 플랫폼에서 제가 받아 두죠.' },
+      ],
+      story:'04시 52분 — 빵 냄새가 플랫폼까지 퍼지자, 막차 손님들이 하나둘 웃기 시작했다.',
+    },
+    twist:null,
+    odd:{
+      pier:{
+        exchange:[
+          { who:'bakery', text:'부두예요? 갓 구운 빵 냄새가 안개를 타고 갔나 봐요.' },
+          { who:'pier', text:'여기 배 위에서 다 맡았습니다. 다음엔 빵 좀 부두로 보내 주세요.' },
+        ],
+        story:'04시 34분 — 부두와 빵집 사이, 오늘 밤 두 번째 약속이 생겼다.',
+      },
+      lighthouse:{
+        exchange:[
+          { who:'bakery', text:'등대지기님, 아직 안 주무세요?' },
+          { who:'lighthouse', text:'불을 지켜야죠. 창에 비친 빵 냄새에 배가 고파지네요.' },
+        ],
+        story:'04시 36분 — 등대지기가 자정 이후 처음으로 웃었다.',
+      },
+    },
+  },
+];
+
+const ENDINGS = {
+  A: { branch:'A', label:'정연결 위주', title:'고요한 교대',
+    story:[
+      '등대 불빛이 막배를 부두로 이끌었고, 갓 구운 빵은 막차에 실렸다. 세 통 모두 부른 곳과 맞는 곳으로 이어졌다. 아무것도 늦지 않고, 아무도 다치지 않은 밤.',
+      '교환대의 램프가 하나씩 잠이 든다. 수첩에는 한 줄만 적혀 있다. “오늘 밤, 무사고.”',
+    ] },
+  Btwist: { branch:'B', label:'반전 단서 포함', title:'뜻밖의 단서가 남은 교대',
+    story:[
+      '교환수는 한 번, 부른 곳과 다른 곳으로 선을 이어 줬다. 보통이라면 틀린 연결. 그런데 그 선을 따라 마을이 한 뼘 더 가까워졌다. 창밖이 주황빛으로 물들고, 비가 그친다.',
+      '수첩에는 이렇게 적혀 있다. “틀린 선이 아니었다. 아직 이름이 없던 인연이었다.”',
+    ] },
+  Bodd: { branch:'B', label:'엉뚱한 연결 포함', title:'엉뚱하지만 다정한 교대',
+    story:[
+      '반듯한 연결 사이로 엉뚱한 선이 섞였다. 수화기 너머 낯선 두 사람이 잠깐 웃었고, 그 웃음이 밤의 기록에 남았다. 새벽 마을은 그 정도 장난쯤 가뿐히 안아 준다.',
+      '수첩에는 이렇게 적혀 있다. “다음엔 어디로 이어질까.”',
+    ] },
+  C: { branch:'C', label:'모두 의외의 조합', title:'아무도 예상 못 한 교대',
+    story:[
+      '세 통 모두, 요청과 다른 곳으로 이어졌다. 그런데 이상하다 — 아무도 화내지 않는다. 부두는 창고에서 밀가루를 찾았고, 막차는 손님을 기다려 줬고, 빵집은 등대지기와 웃었다. 오히려 새벽 마을이 한결 다정해졌다.',
+      '수첩에는 이렇게 적혀 있다. “오늘 밤, 선 하나하나가 예정에 없던 인연이 되었다.”',
+    ] },
+};
+function computeEndingKey(conns){
+  const nC = conns.filter(c => c.kind === 'correct').length;
+  const nT = conns.filter(c => c.kind === 'twist').length;
+  if (nC === 3) return 'A';
+  if (nC === 0) return 'C';
+  if (nT > 0) return 'Btwist';
+  return 'Bodd';
+}
+
+/* =====================================================================
+   2. STATE
+   ===================================================================== */
+const dpr0 = window.devicePixelRatio || 1;
+const state = {
+  stage: 'loading', phase: 'idle',
+  callIndex: 0, ringing: null,
+  selected: null, dragging: false, hoverTarget: null,
+  result: null,
+  connections: [], clues: [],
+  muted: false, dawnT: 0, dawnStart: 0, ringPulse: 0,
+  clockMin: 137, clockTargetMin: 137,
+  endingKey: null, endingBranch: null,
+  attempts: { invalid:0, self:0, retries:0, correct:0, twist:0, odd:0 },
+  perf: { frames:0, ema:16, cap: Math.min(dpr0, 1.5), minCap: dpr0 > 1 ? 0.8 : 1.0, lowered:false, lastT: nowMs(), resizeAt: 0 },
+  lastPointer: { x: -1, y: -1, active: false },
+  revealTimers: [], hintTimer: 0,
+};
+let ringVisualOnAt = -1e9;
+
+/* =====================================================================
+   3. RENDERER · CAMERA · LIGHTS
+   ===================================================================== */
+const canvas = $('#stage');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (err) {
+  const l = $('#loading'); l.classList.add('error'); l.querySelector('p').textContent = '이 브라우저에서는 WebGL을 켤 수 없어요: ' + err.message;
+  throw err;
+}
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+
+const scene = new THREE.Scene();
+const BG_NIGHT = new THREE.Color(0x070b14);
+const BG_DAWN = new THREE.Color(0x2a2238);
+const FOG_NIGHT = new THREE.Color(0x070b14);
+const FOG_DAWN = new THREE.Color(0x2a2238);
+scene.background = BG_NIGHT.clone();
+scene.fog = new THREE.Fog(FOG_NIGHT.clone(), 8.5, 22);
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60);
+const camRig = { pos: new THREE.Vector3(0, 2.05, 5.7), target: new THREE.Vector3(0, 1.47, 0.05), dx: 0, pxPerUnit: 180 };
+
+const hemi = new THREE.HemisphereLight(0x7d94cc, 0x4a3526, 2.0);
+scene.add(hemi);
+const warmFill = new THREE.PointLight(0xffb45c, 34.0, 14, 2);
+warmFill.position.set(0.3, 2.3, 2.0);
+scene.add(warmFill);
+const ceilingFill = new THREE.PointLight(0x8a9fd4, 70.0, 18, 2);
+ceilingFill.position.set(0.2, 3.2, 2.6);
+scene.add(ceilingFill);
+const windowCool = new THREE.PointLight(0x3d63b8, 14.0, 10, 2);
+windowCool.position.set(0, 2.55, -1.15);
+scene.add(windowCool);
+let lampLight = null;        // set when desk lamp is built
+let ringLight = null;        // pulsing lamp light for the ringing line
+const dawnLight = new THREE.DirectionalLight(0xffb27a, 0.0);
+dawnLight.position.set(0.5, 2.9, -3.0);
+dawnLight.target.position.set(0.1, 1.0, 0.9);
+scene.add(dawnLight); scene.add(dawnLight.target);
+
+/* =====================================================================
+   4. TEXTURE HELPERS (runtime canvas — no external images)
+   ===================================================================== */
+function canvasTex(w, h, draw, opts = {}) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); draw(g, w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 2;
+  if (opts.repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(opts.repeat[0], opts.repeat[1]); }
+  return t;
+}
+function rng(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+
+const TEX = {};
+TEX.halo = canvasTex(128, 128, (g, w, h) => {
+  const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.22, 'rgba(255,255,255,.62)');
+  gr.addColorStop(0.55, 'rgba(255,255,255,.16)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+TEX.radialBlack = canvasTex(128, 128, (g, w, h) => {
+  const gr = g.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
+  gr.addColorStop(0, 'rgba(0,0,0,.92)'); gr.addColorStop(0.55, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+TEX.warmPool = canvasTex(128, 128, (g, w, h) => {
+  const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2);
+  gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(0.4, 'rgba(255,255,255,.32)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+
+TEX.wood = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#75492a'; g.fillRect(0, 0, w, h);
+  const r = rng(11);
+  for (let i = 0; i < 90; i++) {
+    const x = r() * w, a = r() * 0.1;
+    g.strokeStyle = r() > 0.5 ? `rgba(30,16,8,${a})` : `rgba(140,92,52,${a * 0.8})`;
+    g.lineWidth = 1 + r() * 2; g.beginPath();
+    g.moveTo(x, 0); g.bezierCurveTo(x + (r() - 0.5) * 14, h * 0.33, x + (r() - 0.5) * 14, h * 0.66, x, h); g.stroke();
+  }
+});
+TEX.floor = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#4d3725'; g.fillRect(0, 0, w, h);
+  const r = rng(23); const rows = 8, rh = h / rows;
+  for (let i = 0; i < rows; i++) {
+    const v = r() * 14 - 7;
+    g.fillStyle = `rgb(${92 + v},${66 + v * 0.7},${46 + v * 0.5})`;
+    g.fillRect(0, i * rh + 2, w, rh - 4);
+    const off = (i % 2) * (w / 4) + r() * 30;
+    g.fillStyle = 'rgba(24,14,8,.8)';
+    g.fillRect(0, i * rh, w, 2.5);
+    for (let k = 0; k < 2; k++) g.fillRect((off + k * (w / 2)) % w, i * rh, 2.5, rh);
+    for (let k = 0; k < 26; k++) {
+      const x = r() * w, y = i * rh + 4 + r() * (rh - 8);
+      g.strokeStyle = r() > 0.5 ? 'rgba(22,13,7,.28)' : 'rgba(120,84,50,.2)';
+      g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 24 + r() * 70, y + (r() - 0.5) * 3); g.stroke();
+    }
+  }
+}, { repeat: [2.4, 2.0] });
+TEX.panel = canvasTex(512, 256, (g, w, h) => {
+  g.fillStyle = '#4f583b'; g.fillRect(0, 0, w, h);
+  const r = rng(31);
+  const vg = g.createLinearGradient(0, 0, 0, h);
+  vg.addColorStop(0, 'rgba(0,0,0,.22)'); vg.addColorStop(0.5, 'rgba(255,255,255,.04)'); vg.addColorStop(1, 'rgba(0,0,0,.26)');
+  g.fillStyle = vg; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 70; i++) {
+    const x = r() * w, y = r() * h, l = 8 + r() * 46, a = r() * 0.12;
+    g.strokeStyle = r() > 0.45 ? `rgba(20,24,12,${a})` : `rgba(180,186,140,${a * 0.8})`;
+    g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y + (r() - 0.5) * 4); g.stroke();
+  }
+  for (let i = 0; i < 120; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.16})`; g.fillRect(r() * w, r() * h, 2, 2); }
+});
+
+function makeNameplateTex(line) {
+  const L = LINES[line];
+  return canvasTex(384, 120, (g, w, h) => {
+    const bg = g.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#e6d9b8'); bg.addColorStop(0.55, '#d5c49c'); bg.addColorStop(1, '#bda97e');
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#3a2b16'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);
+    g.strokeStyle = 'rgba(58,43,22,.45)'; g.lineWidth = 2; g.strokeRect(14, 14, w - 28, h - 28);
+    g.fillStyle = '#2a1f10'; g.beginPath(); g.arc(62, h / 2, 34, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#f3e2ba'; g.font = `800 40px ${SF}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(String(L.no), 62, h / 2 + 2);
+    g.fillStyle = '#20170d'; g.font = `900 64px ${KF}`;
+    g.fillText(L.name, 230, h / 2 + 4);
+    g.fillStyle = 'rgba(32,23,13,.52)'; g.font = `700 15px ${KF}`;
+    g.fillText(L.en, 230, h - 24);
+  });
+}
+TEX.plaque = canvasTex(512, 64, (g, w, h) => {
+  const bg = g.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#8a6c3a'); bg.addColorStop(0.5, '#6f5528'); bg.addColorStop(1, '#4e3a1a');
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(20,14,4,.7)'; g.lineWidth = 4; g.strokeRect(2, 2, w - 4, h - 4);
+  g.fillStyle = '#f2dfb2'; g.font = `700 28px ${SF}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('야간 교환실 · 수동 교환대 4회선', w / 2, h / 2 + 1);
+});
+TEX.rules = canvasTex(320, 420, (g, w, h) => {
+  g.fillStyle = '#d6c5a2'; g.fillRect(0, 0, w, h);
+  const r = rng(5); for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(90,70,40,${r() * 0.06})`; g.fillRect(r() * w, r() * h, 2, 2); }
+  g.strokeStyle = '#4b3520'; g.lineWidth = 10; g.strokeRect(6, 6, w - 12, h - 12);
+  g.fillStyle = '#6b2b1a'; g.font = `900 38px ${SF}`; g.textAlign = 'center'; g.fillText('교환수 수칙', w / 2, 84);
+  g.strokeStyle = 'rgba(75,53,32,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(36, 108); g.lineTo(w - 36, 108); g.stroke();
+  g.fillStyle = '#2a2016'; g.font = `700 23px ${SF}`; g.textAlign = 'left';
+  g.fillText('1. 울리는 회선부터 받는다', 30, 176);
+  g.fillText('2. 틀려도 끊지 않는다', 30, 238);
+  g.fillText('3. 새벽 다섯 시, 교대한다', 30, 300);
+  g.fillStyle = 'rgba(42,32,22,.55)'; g.font = `italic 16px ${SF}`; g.textAlign = 'center';
+  g.fillText('— 교환실 벽 —', w / 2, 372);
+});
+TEX.clock = canvasTex(256, 256, (g, w, h) => {
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = '#e7dcc2'; g.beginPath(); g.arc(128, 128, 122, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#3a2c1a'; g.lineWidth = 8; g.beginPath(); g.arc(128, 128, 118, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = '#2a2016';
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6; g.save(); g.translate(128, 128); g.rotate(a);
+    g.fillRect(-2.5, -110, 5, i % 3 === 0 ? 20 : 11); g.restore();
+  }
+  g.font = `800 34px ${SF}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  [['12', 128, 48], ['3', 208, 128], ['6', 128, 208], ['9', 48, 128]].forEach(([t, x, y]) => g.fillText(t, x, y));
+  g.fillStyle = 'rgba(90,74,52,.7)'; g.font = `700 13px ${KF}`; g.fillText('교환실', 128, 168); g.fillText('1978', 128, 188);
+});
+
+TEX.skyNight = canvasTex(512, 320, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, '#030712'); gr.addColorStop(0.34, '#07142a'); gr.addColorStop(0.62, '#0e2344'); gr.addColorStop(0.84, '#1b3c68'); gr.addColorStop(1, '#2b4f78');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const mg = g.createRadialGradient(w * 0.73, h * 0.2, 2, w * 0.73, h * 0.2, 120);
+  mg.addColorStop(0, 'rgba(215,228,255,.85)'); mg.addColorStop(0.14, 'rgba(170,196,255,.32)'); mg.addColorStop(1, 'rgba(120,160,255,0)');
+  g.fillStyle = mg; g.fillRect(0, 0, w, h);
+  g.beginPath(); g.arc(w * 0.73, h * 0.2, 13, 0, Math.PI * 2); g.fillStyle = 'rgba(236,242,255,.95)'; g.fill();
+  const r = rng(7);
+  for (let i = 0; i < 90; i++) { const x = r() * w, y = r() * h * 0.7, rr = r() * 1.2 + 0.3, a = r() * 0.6 + 0.2; g.fillStyle = `rgba(230,238,255,${a})`; g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.fill(); }
+  for (let i = 0; i < 12; i++) { const y = h * (0.16 + r() * 0.4), x = r() * w, ww = 110 + r() * 170, hh = 7 + r() * 14; g.fillStyle = `rgba(8,16,36,${0.22 + r() * 0.22})`; g.beginPath(); g.ellipse(x, y, ww, hh, 0, 0, Math.PI * 2); g.fill(); }
+});
+TEX.skyDawn = canvasTex(512, 320, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, '#1c2957'); gr.addColorStop(0.28, '#4a4a86'); gr.addColorStop(0.52, '#9c6b92'); gr.addColorStop(0.7, '#e08f70'); gr.addColorStop(0.86, '#ffc690'); gr.addColorStop(1, '#ffe9c8');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const sx = w * 0.58, sy = h * 0.72;
+  const sg = g.createRadialGradient(sx, sy, 4, sx, sy, 170);
+  sg.addColorStop(0, 'rgba(255,246,218,.98)'); sg.addColorStop(0.16, 'rgba(255,214,150,.62)'); sg.addColorStop(0.5, 'rgba(255,170,110,.22)'); sg.addColorStop(1, 'rgba(255,150,100,0)');
+  g.fillStyle = sg; g.fillRect(0, 0, w, h);
+  g.beginPath(); g.arc(sx, sy, 20, 0, Math.PI * 2); g.fillStyle = '#fff8e3'; g.fill();
+  const r = rng(19);
+  for (let i = 0; i < 14; i++) {
+    const y = h * (0.3 + r() * 0.5), x = r() * w, ww = 90 + r() * 170, hh = 5 + r() * 10;
+    g.fillStyle = y > h * 0.55 ? `rgba(255,214,180,${0.18 + r() * 0.2})` : `rgba(70,60,110,${0.2 + r() * 0.18})`;
+    g.beginPath(); g.ellipse(x, y, ww, hh, 0, 0, Math.PI * 2); g.fill();
+  }
+});
+
+/* =====================================================================
+   5. MATERIALS & MESH HELPERS
+   ===================================================================== */
+const M = {
+  walnut: new THREE.MeshStandardMaterial({ map: TEX.wood, color: 0xe2c19c, roughness: 0.78, metalness: 0.04 }),
+  walnutDark: new THREE.MeshStandardMaterial({ color: 0x4b301c, roughness: 0.8, metalness: 0.05 }),
+  walnutEdge: new THREE.MeshStandardMaterial({ color: 0x3d2716, roughness: 0.82 }),
+  panelOlive: new THREE.MeshStandardMaterial({ map: TEX.panel, color: 0xc9cfb4, roughness: 0.7, metalness: 0.2 }),
+  brass: new THREE.MeshStandardMaterial({ color: 0xb28c4c, roughness: 0.34, metalness: 0.78 }),
+  brassDark: new THREE.MeshStandardMaterial({ color: 0x6e5732, roughness: 0.42, metalness: 0.7 }),
+  blackHole: new THREE.MeshStandardMaterial({ color: 0x090807, roughness: 0.55, metalness: 0.2 }),
+  wall: new THREE.MeshStandardMaterial({ color: 0x5d6664, roughness: 0.95 }),
+  floor: new THREE.MeshStandardMaterial({ map: TEX.floor, color: 0xeedcc4, roughness: 0.86, metalness: 0.03 }),
+  frameWood: new THREE.MeshStandardMaterial({ color: 0x3b2a1b, roughness: 0.78 }),
+  bakelite: new THREE.MeshStandardMaterial({ color: 0x2c2823, roughness: 0.34, metalness: 0.22 }),
+  bakeliteHi: new THREE.MeshStandardMaterial({ color: 0x3a342e, roughness: 0.28, metalness: 0.22 }),
+  cream: new THREE.MeshStandardMaterial({ color: 0xcbb89a, roughness: 0.7 }),
+  paper: new THREE.MeshStandardMaterial({ color: 0xe2d6ba, roughness: 0.85 }),
+  cord: new THREE.MeshStandardMaterial({ color: 0xd9bd88, roughness: 0.62, metalness: 0.05 }),
+  plug: new THREE.MeshStandardMaterial({ color: 0x241f1b, roughness: 0.42, metalness: 0.25 }),
+};
+function box(w, h, d, mat, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return m;
+}
+function cyl(rt, rb, h, mat, x = 0, y = 0, z = 0, seg = 16) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.position.set(x, y, z); return m;
+}
+function sph(r, mat, x = 0, y = 0, z = 0, seg = 16) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, seg, Math.max(8, seg - 4)), mat); m.position.set(x, y, z); return m;
+}
+function makeHalo(color, x, y, z, scale = 0.6, opacity = 0.3) {
+  const sm = new THREE.SpriteMaterial({ map: TEX.halo, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false });
+  const s = new THREE.Sprite(sm); s.position.set(x, y, z); s.scale.set(scale, scale, 1); return s;
+}
+
+/* =====================================================================
+   6. WORLD — 1978 비 오는 밤 수동 교환실 디오라마
+   ===================================================================== */
+const world = new THREE.Group(); scene.add(world);
+const duskGroup = new THREE.Group(); scene.add(duskGroup); // everything behind the wall (window view)
+const dawnLerp = [];   // { mat, night:Color, dawn:Color }
+function regLerp(mat, nightHex, dawnHex) { dawnLerp.push({ mat, night: new THREE.Color(nightHex), dawn: new THREE.Color(dawnHex) }); return mat; }
+
+/* ---------- 6.1 room shell ---------- */
+const floorMesh = box(9.2, 0.14, 7.0, M.floor, 0, -0.07, 0.35);
+world.add(floorMesh);
+// rug under the chair
+world.add(cyl(1.5, 1.5, 0.018, new THREE.MeshStandardMaterial({ color: 0x3a221d, roughness: 0.96 }), -0.95, 0.009, 1.42, 40));
+world.add(cyl(1.08, 1.08, 0.022, new THREE.MeshStandardMaterial({ color: 0x4a2b24, roughness: 0.96 }), -0.95, 0.011, 1.42, 40));
+// soft floor shadow under the desk (radial dark alpha)
+const shadowMat = new THREE.MeshBasicMaterial({ map: TEX.radialBlack, transparent: true, opacity: 0.72, depthWrite: false, toneMapped: false });
+const deskShadow = box(6.4, 0.004, 3.4, shadowMat, 0, 0.006, 0.55);
+world.add(deskShadow);
+world.add(box(1.7, 0.004, 1.7, shadowMat, -1.52, 0.0055, 1.18)); // chair shadow
+world.add(box(1.2, 0.004, 0.9, shadowMat.clone(), 0, 0.006, -1.2)); // shadow at desk foot on floor near wall
+
+// back wall with window opening (x ±1.55, y 1.585..3.15), wall plane z=-1.75 thickness .16
+const WALL_Z = -1.75;
+const wallParts = [
+  box(2.55, 3.5, 0.16, M.wall, -2.825, 1.75, WALL_Z),
+  box(2.55, 3.5, 0.16, M.wall, 2.825, 1.75, WALL_Z),
+  box(3.10, 1.585, 0.16, M.wall, 0, 0.7925, WALL_Z),
+  box(3.10, 0.35, 0.16, M.wall, 0, 3.325, WALL_Z),
+];
+wallParts.forEach(m => world.add(m));
+// wall wainscot rail + baseboard
+world.add(box(8.2, 0.07, 0.05, M.walnutDark, 0, 1.08, -1.66));
+world.add(box(8.2, 0.15, 0.06, M.walnutEdge, 0, 0.075, -1.655));
+// wainscot panel insets (subtle raised boxes left & right of window)
+world.add(box(2.2, 0.78, 0.03, new THREE.MeshStandardMaterial({ color: 0x242b2c, roughness: 0.9 }), -2.82, 0.6, -1.662));
+world.add(box(2.2, 0.78, 0.03, new THREE.MeshStandardMaterial({ color: 0x242b2c, roughness: 0.9 }), 2.82, 0.6, -1.662));
+
+// window frame
+world.add(box(3.46, 0.11, 0.26, M.frameWood, 0, 1.53, -1.62));   // sill
+world.add(box(3.44, 0.14, 0.16, M.frameWood, 0, 3.22, -1.68));   // top trim
+world.add(box(0.15, 1.74, 0.16, M.frameWood, -1.62, 2.365, -1.68));
+world.add(box(0.15, 1.74, 0.16, M.frameWood, 1.62, 2.365, -1.68));
+world.add(box(0.07, 1.58, 0.09, M.frameWood, 0, 2.365, -1.70));
+world.add(box(3.10, 0.065, 0.09, M.frameWood, 0, 2.37, -1.70));
+
+/* ---------- 6.2 window view: sky, town, sea, lighthouse, rain ---------- */
+const skyNightMat = new THREE.MeshBasicMaterial({ map: TEX.skyNight, fog: false, toneMapped: false });
+duskGroup.add(box(5.4, 2.9, 0.02, skyNightMat, 0, 2.45, -3.3));
+const skyDawnMat = new THREE.MeshBasicMaterial({ map: TEX.skyDawn, transparent: true, opacity: 0, fog: false, toneMapped: false, depthWrite: false });
+duskGroup.add(box(5.4, 2.9, 0.02, skyDawnMat, 0, 2.45, -3.285));
+
+const seaMat = regLerp(new THREE.MeshBasicMaterial({ color: 0x0c1f3e, fog: false, toneMapped: false }), 0x0c1f3e, 0xd2967f);
+duskGroup.add(box(4.2, 0.5, 1.3, seaMat, 0, 1.38, -2.55));
+const glintMat = regLerp(new THREE.MeshBasicMaterial({ color: 0x3f6fb0, fog: false, toneMapped: false, transparent: true, opacity: 0.55 }), 0x3f6fb0, 0xffd3a2);
+[[-1.3, 1.632, -2.7, 0.5], [-0.5, 1.632, -2.55, 0.7], [0.2, 1.632, -2.72, 0.45], [0.75, 1.632, -2.5, 0.6], [1.3, 1.632, -2.68, 0.4], [-0.95, 1.632, -2.4, 0.32]]
+  .forEach(([x, y, z, w]) => duskGroup.add(box(w, 0.006, 0.035, glintMat, x, y, z)));
+
+// town silhouette
+const townMat = regLerp(new THREE.MeshBasicMaterial({ color: 0x0a1428, fog: false, toneMapped: false }), 0x0a1428, 0x5b3c5c);
+const townWinMat = regLerp(new THREE.MeshBasicMaterial({ color: 0xffcf7a, fog: false, toneMapped: false }), 0xffcf7a, 0x8d6b72);
+const town = new THREE.Group(); duskGroup.add(town);
+const blds = [[-1.50, 0.22, 0.30], [-1.24, 0.20, 0.46], [-0.96, 0.24, 0.34], [-0.62, 0.18, 0.52], [-0.30, 0.26, 0.38], [0.02, 0.22, 0.62], [0.32, 0.26, 0.44], [0.66, 0.20, 0.34], [0.94, 0.24, 0.56], [1.24, 0.22, 0.40], [1.50, 0.24, 0.30]];
+const tr = rng(41);
+blds.forEach(([x, w, h], bi) => {
+  const z = -2.54 - (bi % 3) * 0.05;
+  town.add(box(w, h, 0.14, townMat, x, 1.63 + h / 2, z));
+  const n = 1 + Math.floor(tr() * 3);
+  for (let k = 0; k < n; k++) {
+    const wx = x + (tr() - 0.5) * (w - 0.07), wy = 1.63 + 0.08 + tr() * (h - 0.16);
+    town.add(box(0.028, 0.045, 0.012, townWinMat, wx, wy, z + 0.075));
+  }
+});
+// hill + lighthouse silhouette (left)
+const hillMat = townMat;
+town.add(box(0.36, 0.14, 0.24, hillMat, -1.56, 1.70, -2.5));
+const lightTowerMat = regLerp(new THREE.MeshBasicMaterial({ color: 0x131f36, fog: false, toneMapped: false }), 0x131f36, 0x6a4a60);
+town.add(cyl(0.045, 0.07, 0.42, lightTowerMat, -1.56, 1.98, -2.5, 12));
+town.add(cyl(0.062, 0.062, 0.025, lightTowerMat, -1.56, 2.205, -2.5, 12));
+const lanternMat = regLerp(new THREE.MeshBasicMaterial({ color: 0xffe9a8, fog: false, toneMapped: false }), 0xffe9a8, 0xffd6b8);
+town.add(sph(0.048, lanternMat, -1.56, 2.26, -2.5, 12));
+town.add(cyl(0.006, 0.05, 0.06, lightTowerMat, -1.56, 2.33, -2.5, 10));
+const lhHaloMat = new THREE.SpriteMaterial({ map: TEX.halo, color: 0xffe6a8, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false });
+const lhHalo = new THREE.Sprite(lhHaloMat); lhHalo.position.set(-1.56, 2.26, -2.46); lhHalo.scale.set(0.46, 0.46, 1); town.add(lhHalo);
+const lhBeam = new THREE.Group(); lhBeam.position.set(-1.56, 2.26, -2.5); duskGroup.add(lhBeam);
+const beamMat = new THREE.MeshBasicMaterial({ color: 0xffe4a8, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false });
+{
+  const b1 = box(0.9, 0.03, 0.03, beamMat, 0.47, 0, 0); b1.rotation.z = 0.1;
+  const b2 = box(0.9, 0.03, 0.03, beamMat, -0.47, 0, 0); b2.rotation.z = -0.1;
+  lhBeam.add(b1); lhBeam.add(b2);
+}
+
+// sun glow sprite (dawn inside the window)
+const sunMat = new THREE.SpriteMaterial({ map: TEX.halo, color: 0xffd9a0, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false });
+const sunSprite = new THREE.Sprite(sunMat); sunSprite.position.set(0.42, 1.95, -3.19); sunSprite.scale.set(2.6, 2.2, 1); duskGroup.add(sunSprite);
+
+// rain streaks (InstancedMesh, one draw call)
+const RAIN_N = 76;
+const rainMat = new THREE.MeshBasicMaterial({ color: 0xcfe0ff, transparent: true, opacity: 0.3, depthWrite: false, toneMapped: false, fog: false });
+const rainMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.01, 0.24, 0.01), rainMat, RAIN_N);
+rainMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+duskGroup.add(rainMesh);
+const rainDrops = [];
+{
+  const rr = rng(77);
+  for (let i = 0; i < RAIN_N; i++) {
+    rainDrops.push({ x: -2.0 + rr() * 4.0, y: 1.42 + rr() * 2.0, z: -2.95 + rr() * 1.1, sp: 2.1 + rr() * 1.3, sc: 0.7 + rr() * 0.7 });
+  }
+}
+const _rm = new THREE.Object3D();
+let rainVisible = true;
+function updateRain(dt) {
+  if (!rainVisible) return;
+  for (let i = 0; i < RAIN_N; i++) {
+    const d = rainDrops[i];
+    d.y -= d.sp * dt; d.x -= 0.22 * dt;
+    if (d.y < 1.42) { d.y += 1.95; d.x += 0.42; }
+    if (d.x < -2.0) d.x += 4.0;
+    _rm.position.set(d.x, d.y, d.z);
+    _rm.rotation.z = 0.1;
+    _rm.scale.set(1, d.sc, 1);
+    _rm.updateMatrix();
+    rainMesh.setMatrixAt(i, _rm.matrix);
+  }
+  rainMesh.instanceMatrix.needsUpdate = true;
+}
+
+/* ---------- 6.3 the switchboard (교환대) ---------- */
+const deskGroup = new THREE.Group(); world.add(deskGroup);
+const deskBody = box(4.6, 1.02, 1.32, M.walnut, 0, 0.51, 0.10);
+deskGroup.add(deskBody);
+deskGroup.add(box(4.74, 0.07, 1.44, M.walnutDark, 0, 1.055, 0.10));        // top slab (top y=1.09)
+deskGroup.add(box(4.62, 0.05, 0.05, M.walnutEdge, 0, 0.985, 0.765));       // front lip
+// drawers (3 columns)
+[-1.55, 0, 1.55].forEach((x) => {
+  deskGroup.add(box(1.34, 0.2, 0.035, M.walnutDark, x, 0.70, 0.765));
+  deskGroup.add(sph(0.032, M.brass, x, 0.70, 0.80, 12));
+  deskGroup.add(box(1.40, 0.46, 0.035, new THREE.MeshStandardMaterial({ color: 0x4a3020, roughness: 0.8 }), x, 0.28, 0.765));
+  deskGroup.add(box(0.16, 0.03, 0.03, M.brassDark, x, 0.28, 0.80));
+});
+// brass maker's plaque on the front center rail
+{
+  const plaqueFront = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.105, 0.02), [M.brassDark, M.brassDark, M.brassDark, M.brassDark, new THREE.MeshBasicMaterial({ map: TEX.plaque, toneMapped: false }), M.brassDark]);
+  plaqueFront.position.set(0, 0.885, 0.79); deskGroup.add(plaqueFront);
+}
+
+// sloped olive switchboard panel
+const panel = new THREE.Group();
+panel.position.set(0, 1.496, 0.149);
+panel.rotation.x = -0.60;
+deskGroup.add(panel);
+panel.add(box(4.34, 0.96, 0.07, M.panelOlive, 0, 0, -0.035));
+// brass trim strips & corner screws
+panel.add(box(4.40, 0.04, 0.095, M.brassDark, 0, 0.492, -0.02));
+panel.add(box(4.40, 0.04, 0.095, M.brassDark, 0, -0.492, -0.02));
+panel.add(box(0.04, 1.0, 0.095, M.brassDark, -2.19, 0, -0.02));
+panel.add(box(0.04, 1.0, 0.095, M.brassDark, 2.19, 0, -0.02));
+[[-2.06, 0.42], [2.06, 0.42], [-2.06, -0.42], [2.06, -0.42]].forEach(([x, y]) => {
+  const s = cyl(0.022, 0.022, 0.03, M.brass, x, y, 0.012, 10); s.rotation.x = Math.PI / 2; panel.add(s);
+});
+// top plaque
+{
+  const pm = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.115, 0.02), [M.brassDark, M.brassDark, M.brassDark, M.brassDark, new THREE.MeshBasicMaterial({ map: TEX.plaque, toneMapped: false }), M.brassDark]);
+  pm.position.set(0, 0.415, 0.012); panel.add(pm);
+}
+
+// sockets & lamps (one per line)
+const sockets = {};
+const lampRefs = {};
+const plugGeo = {
+  collar: new THREE.CylinderGeometry(0.036, 0.043, 0.09, 14).rotateX(Math.PI / 2),
+  tip: new THREE.CylinderGeometry(0.018, 0.022, 0.055, 12).rotateX(Math.PI / 2),
+  cap: new THREE.SphereGeometry(0.04, 12, 8),
+};
+const socketPlugCount = { pier: 0, bakery: 0, lighthouse: 0, station: 0 };
+
+function makePlug(mat) {
+  const g = new THREE.Group();
+  const collar = new THREE.Mesh(plugGeo.collar, mat); collar.position.z = 0;
+  const tip = new THREE.Mesh(plugGeo.tip, mat); tip.position.z = -0.045;
+  const cap = new THREE.Mesh(plugGeo.cap, mat); cap.position.z = -0.055;
+  const collarRing = new THREE.Mesh(new THREE.CylinderGeometry(0.043, 0.043, 0.016, 14).rotateX(Math.PI / 2), M.brass);
+  collarRing.position.z = 0.032;
+  g.add(collar); g.add(tip); g.add(cap); g.add(collarRing);
+  return g;
+}
+
+LINE_ORDER.forEach((id) => {
+  const L = LINES[id], sx = SOCKET_X[id];
+  // bezel + hole + contact pin
+  const bezel = cyl(0.155, 0.17, 0.055, M.brass, sx, -0.12, 0.026, 26); bezel.rotation.x = Math.PI / 2; panel.add(bezel);
+  const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.098, 0.098, 0.05, 20).rotateX(Math.PI / 2), M.blackHole); hole.position.set(sx, -0.12, 0.036); panel.add(hole);
+  const pin = sph(0.024, M.brass, sx, -0.12, 0.058, 10); panel.add(pin);
+  // nameplate
+  const nameTex = makeNameplateTex(id);
+  const plateMats = [M.brassDark, M.brassDark, M.brassDark, M.brassDark, new THREE.MeshBasicMaterial({ map: nameTex, toneMapped: false }), M.brassDark];
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.205, 0.024), plateMats); plate.position.set(sx, -0.36, 0.02); panel.add(plate);
+  // lamp fixture + glass dome
+  const base = cyl(0.085, 0.102, 0.05, M.brassDark, sx, 0.30, 0.025, 18); base.rotation.x = Math.PI / 2; panel.add(base);
+  const glassMat = new THREE.MeshStandardMaterial({ color: L.lamp, emissive: L.lamp, emissiveIntensity: 0.14, roughness: 0.22, metalness: 0.05 });
+  const dome = sph(0.095, glassMat, sx, 0.30, 0.10, 18); panel.add(dome);
+  const halo = makeHalo(L.lamp, sx, 0.30, 0.115, 0.62, 0.18); panel.add(halo);
+  lampRefs[id] = { glassMat, halo, baseColor: new THREE.Color(L.lamp), localLamp: new THREE.Vector3(sx, 0.30, 0.14) };
+
+  sockets[id] = { id, no: L.no, name: L.name, localX: sx, plugs: [], screen: { x: -999, y: -999 }, mouth: new THREE.Vector3(), normal: new THREE.Vector3(), right: new THREE.Vector3() };
+});
+
+// compute world-space socket anchors (after panel transforms settle)
+panel.updateMatrixWorld(true);
+LINE_ORDER.forEach((id) => {
+  const s = sockets[id];
+  s.mouth.copy(new THREE.Vector3(SOCKET_X[id], -0.12, 0.05)).applyMatrix4(panel.matrixWorld);
+  s.normal.copy(new THREE.Vector3(0, 0, 1)).transformDirection(panel.matrixWorld).normalize();
+  s.right.copy(new THREE.Vector3(1, 0, 0)).transformDirection(panel.matrixWorld).normalize();
+  s.lampWorld = lampRefs[id].localLamp.clone().applyMatrix4(panel.matrixWorld);
+  s.lampNormal = s.normal.clone();
+});
+const panelNormal = sockets.pier.normal.clone();
+const panelRight = sockets.pier.right.clone();
+const panelCenter = new THREE.Vector3(0, 1.42, 0.26);
+
+// ringing point light (pulsing lamp glow on the panel)
+ringLight = new THREE.PointLight(0xffc857, 0.0, 4.5, 2);
+ringLight.position.copy(sockets.pier.mouth).addScaledVector(panelNormal, 0.28);
+scene.add(ringLight);
+
+// warm lamp pool on the desk surface (fake bounce)
+const poolMat = new THREE.MeshBasicMaterial({ map: TEX.warmPool, color: 0xffb45c, transparent: true, opacity: 0.26, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false });
+const poolMesh = box(1.9, 0.004, 1.2, poolMat, 1.7, 1.0935, 0.5);
+world.add(poolMesh);
+
+/* ---------- 6.4 rotary dial telephone ---------- */
+const phone = new THREE.Group();
+phone.position.set(-1.88, 1.091, 0.66);
+phone.rotation.y = 0.46;
+world.add(phone);
+phone.add(box(0.54, 0.065, 0.30, M.bakelite, 0, 0.0325, 0));
+phone.add(box(0.42, 0.08, 0.22, M.bakeliteHi, 0, 0.10, -0.015));
+{
+  const dial = new THREE.Group(); dial.position.set(0, 0.112, 0.105); dial.rotation.x = -0.85; phone.add(dial);
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.03, 28).rotateX(Math.PI / 2), M.bakelite); plate.position.z = 0.012; dial.add(plate);
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.102, 0.102, 0.014, 28).rotateX(Math.PI / 2), M.bakeliteHi); ring.position.z = 0.03; dial.add(ring);
+  for (let i = 0; i < 10; i++) {
+    const a = -1.25 + i * (Math.PI * 2 / 10);
+    const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.016, 10).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x050505 }));
+    hole.position.set(Math.cos(a) * 0.064, Math.sin(a) * 0.064, 0.037); dial.add(hole);
+  }
+  const label = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.02, 16).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xd8ccb0 })); label.position.z = 0.036; dial.add(label);
+  const stop = box(0.022, 0.05, 0.03, M.brass, Math.cos(-0.55) * 0.088, Math.sin(-0.55) * 0.088, 0.048); dial.add(stop);
+}
+phone.add(box(0.035, 0.05, 0.06, M.bakelite, -0.185, 0.162, -0.055));
+phone.add(box(0.035, 0.05, 0.06, M.bakelite, 0.185, 0.162, -0.055));
+{
+  const handset = new THREE.Group(); handset.position.set(0, 0.205, -0.055); phone.add(handset);
+  const handleCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.17, 0.012, 0), new THREE.Vector3(-0.09, 0.055, 0), new THREE.Vector3(0, 0.068, 0),
+    new THREE.Vector3(0.09, 0.055, 0), new THREE.Vector3(0.17, 0.012, 0),
+  ]);
+  handset.add(new THREE.Mesh(new THREE.TubeGeometry(handleCurve, 20, 0.03, 10), M.bakeliteHi));
+  const ear = cyl(0.082, 0.07, 0.055, M.bakeliteHi, -0.195, 0.0, 0, 20); handset.add(ear);
+  handset.add(cyl(0.086, 0.086, 0.014, M.bakelite, -0.195, -0.03, 0, 20));
+  const mouth = cyl(0.092, 0.072, 0.062, M.bakeliteHi, 0.195, -0.004, 0, 20); handset.add(mouth);
+  handset.add(cyl(0.096, 0.096, 0.014, M.bakelite, 0.195, -0.036, 0, 20));
+}
+// coiled cord (helix tube)
+class CoilCurve extends THREE.Curve {
+  constructor(a, b, radius = 0.03, turns = 9) {
+    super(); this.a = a; this.b = b; this.radius = radius; this.turns = turns;
+    this.axis = new THREE.Vector3().subVectors(b, a); this.len = this.axis.length(); this.dir = this.axis.clone().normalize();
+    this.u = new THREE.Vector3(0, 1, 0).cross(this.dir); if (this.u.lengthSq() < 1e-5) this.u.set(1, 0, 0); this.u.normalize();
+    this.v = new THREE.Vector3().crossVectors(this.dir, this.u).normalize();
+  }
+  getPoint(t, target = new THREE.Vector3()) {
+    const ang = t * this.turns * Math.PI * 2;
+    const p = new THREE.Vector3().copy(this.a).addScaledVector(this.dir, t * this.len);
+    p.addScaledVector(this.u, Math.cos(ang) * this.radius).addScaledVector(this.v, Math.sin(ang) * this.radius);
+    return target.copy(p);
+  }
+}
+{
+  const a = new THREE.Vector3(0.27, 0.05, -0.08), b = new THREE.Vector3(0.66, 0.014, -0.06);
+  phone.add(new THREE.Mesh(new THREE.TubeGeometry(new CoilCurve(a, b, 0.026, 11), 140, 0.012, 6), M.bakelite));
+}
+
+/* ---------- 6.5 warm desk lamp ---------- */
+const lampGroup = new THREE.Group();
+lampGroup.position.set(2.04, 1.091, 0.54);
+world.add(lampGroup);
+lampGroup.add(cyl(0.15, 0.175, 0.048, M.brassDark, 0, 0.024, 0, 24));
+{
+  const stemCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 0.045, 0), new THREE.Vector3(0.01, 0.26, 0.01), new THREE.Vector3(-0.04, 0.47, 0.02),
+    new THREE.Vector3(-0.12, 0.60, 0.02), new THREE.Vector3(-0.20, 0.62, 0.03),
+  ]);
+  lampGroup.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 30, 0.017, 10), M.brassDark));
+}
+const lampShade = new THREE.Group();
+lampShade.position.set(-0.21, 0.615, 0.03);
+lampShade.rotation.set(-0.25, 0, -0.38);
+lampGroup.add(lampShade);
+const shadeMat = new THREE.MeshStandardMaterial({ color: 0x6f5530, roughness: 0.45, metalness: 0.5, emissive: 0x3a2408, emissiveIntensity: 0.55, side: THREE.DoubleSide });
+lampShade.add(new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.215, 0.23, 24, 1, true), shadeMat));
+const bulbMat = new THREE.MeshStandardMaterial({ color: 0xffe6b8, emissive: 0xffd28a, emissiveIntensity: 2.6, roughness: 0.3 });
+lampShade.add(sph(0.07, bulbMat, 0, -0.04, 0, 16));
+const lampHalo = makeHalo(0xffc27a, 0, -0.05, 0, 1.25, 0.55);
+lampShade.add(lampHalo);
+lampLight = new THREE.PointLight(0xffb45c, 5.4, 9, 2);
+lampLight.position.set(0, -0.08, 0);
+lampShade.add(lampLight);
+// soft additive light cone beneath the shade
+const coneMat = new THREE.MeshBasicMaterial({ color: 0xffb45c, transparent: true, opacity: 0.07, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false, fog: false });
+const lampCone = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.5, 0.5, 24, 1, true), coneMat);
+lampCone.position.set(0, -0.38, 0);
+lampShade.add(lampCone);
+
+/* ---------- 6.6 swivel chair ---------- */
+const chair = new THREE.Group();
+chair.position.set(-1.52, 0, 1.18);
+chair.rotation.y = 0.62;
+world.add(chair);
+for (let i = 0; i < 5; i++) {
+  const a = i * (Math.PI * 2 / 5) + 0.3;
+  const leg = box(0.055, 0.045, 0.36, M.walnutDark, Math.sin(a) * 0.17, 0.075, Math.cos(a) * 0.17);
+  leg.rotation.y = a; chair.add(leg);
+  chair.add(sph(0.035, M.bakelite, Math.sin(a) * 0.33, 0.035, Math.cos(a) * 0.33, 10));
+}
+chair.add(cyl(0.042, 0.05, 0.38, M.brassDark, 0, 0.26, 0, 14));
+chair.add(cyl(0.065, 0.065, 0.045, M.brass, 0, 0.462, 0, 16));
+chair.add(cyl(0.30, 0.26, 0.075, new THREE.MeshStandardMaterial({ color: 0x6a4526, roughness: 0.7 }), 0, 0.525, 0, 28));
+chair.add(cyl(0.27, 0.27, 0.045, new THREE.MeshStandardMaterial({ color: 0x7c4e2c, roughness: 0.72 }), 0, 0.582, 0, 28));
+[-0.13, 0.13].forEach((x) => { const sp = cyl(0.02, 0.02, 0.42, M.walnutDark, x, 0.80, -0.29, 10); sp.rotation.x = 0.12; chair.add(sp); });
+const rail = box(0.46, 0.17, 0.04, M.walnutDark, 0, 0.97, -0.335); rail.rotation.x = 0.12; chair.add(rail);
+const midRail = box(0.40, 0.06, 0.03, M.walnutDark, 0, 0.80, -0.298); midRail.rotation.x = 0.12; chair.add(midRail);
+
+/* ---------- 6.7 wall clock · rule board ---------- */
+const clockGroup = new THREE.Group();
+clockGroup.position.set(-2.55, 2.52, -1.63);
+world.add(clockGroup);
+{
+  const body = cyl(0.27, 0.27, 0.07, M.walnutDark, 0, 0, 0, 32); body.rotation.x = Math.PI / 2; clockGroup.add(body);
+  const rim = cyl(0.245, 0.245, 0.03, M.brassDark, 0, 0, 0.03, 32); rim.rotation.x = Math.PI / 2; clockGroup.add(rim);
+  const face = new THREE.Mesh(new THREE.CylinderGeometry(0.225, 0.225, 0.012, 32).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ map: TEX.clock, transparent: true, toneMapped: false }));
+  face.position.z = 0.046; clockGroup.add(face);
+}
+const clockHour = new THREE.Group(); clockHour.position.z = 0.056; clockGroup.add(clockHour);
+const clockMin = new THREE.Group(); clockMin.position.z = 0.062; clockGroup.add(clockMin);
+clockHour.add(box(0.022, 0.115, 0.01, M.bakelite, 0, 0.05, 0));
+clockMin.add(box(0.016, 0.17, 0.01, M.bakelite, 0, 0.075, 0));
+{
+  const cap = sph(0.02, M.brass, 0, 0, 0.068, 10); clockGroup.add(cap);
+  // rule board on the right wall
+  const boardMats = [M.frameWood, M.frameWood, M.frameWood, M.frameWood, new THREE.MeshBasicMaterial({ map: TEX.rules, toneMapped: false }), M.frameWood];
+  const board = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.68, 0.035), boardMats);
+  board.position.set(2.55, 2.34, -1.64); world.add(board);
+}
+
+/* ---------- 6.8 notebook · pencil · mug on the desk ---------- */
+{
+  const nb = new THREE.Group(); nb.position.set(0.32, 1.092, 0.60); nb.rotation.y = -0.28; world.add(nb);
+  nb.add(box(0.54, 0.008, 0.36, M.walnutEdge, 0, 0.004, 0));
+  nb.add(box(0.25, 0.016, 0.32, M.paper, -0.128, 0.016, 0));
+  const rightPage = box(0.25, 0.016, 0.32, new THREE.MeshStandardMaterial({ color: 0xece1c8, roughness: 0.85 }), 0.128, 0.017, 0);
+  nb.add(rightPage);
+  const pencil = cyl(0.008, 0.008, 0.21, new THREE.MeshStandardMaterial({ color: 0xd0a13c, roughness: 0.5 }), 0.30, 0.034, 0.07, 8);
+  pencil.rotation.set(0, 0.5, Math.PI / 2); nb.add(pencil);
+}
+{
+  const mug = new THREE.Group(); mug.position.set(1.02, 1.091, 0.63); world.add(mug);
+  mug.add(cyl(0.062, 0.054, 0.105, M.cream, 0, 0.0525, 0, 20));
+  mug.add(cyl(0.052, 0.052, 0.008, new THREE.MeshStandardMaterial({ color: 0x24140c, roughness: 0.4 }), 0, 0.099, 0, 20));
+  const hc = new THREE.CatmullRomCurve3([new THREE.Vector3(0.06, 0.075, 0), new THREE.Vector3(0.108, 0.066, 0), new THREE.Vector3(0.112, 0.03, 0), new THREE.Vector3(0.06, 0.024, 0)]);
+  mug.add(new THREE.Mesh(new THREE.TubeGeometry(hc, 14, 0.011, 6), M.cream));
+}
+// soft contact shadows on the desk under phone & mug
+world.add(box(0.9, 0.003, 0.6, shadowMat.clone(), -1.88, 1.0925, 0.66));
+world.add(box(0.4, 0.003, 0.3, shadowMat.clone(), 1.05, 1.0925, 0.62));
+
+/* =====================================================================
+   7. CABLE SYSTEM (3D patch cables — TubeGeometry + plugs)
+   ===================================================================== */
+const cableGroup = new THREE.Group(); scene.add(cableGroup);
+let cableSeq = 0;
+
+function cableCurve(a, na, b, nb, sag = 0.42) {
+  const A = a.clone().addScaledVector(na, 0.03);
+  const B = b.clone().addScaledVector(nb, 0.03);
+  const A1 = A.clone().addScaledVector(na, 0.27);
+  const B1 = B.clone().addScaledVector(nb, 0.27);
+  const dist = A.distanceTo(B);
+  const mid = A1.clone().add(B1).multiplyScalar(0.5);
+  mid.z += 0.26 + dist * 0.12;
+  mid.y -= sag * (0.5 + dist * 0.28);
+  const c1 = A1.clone().lerp(mid, 0.5); c1.y -= sag * 0.26; c1.z += 0.1;
+  const c2 = B1.clone().lerp(mid, 0.5); c2.y -= sag * 0.26; c2.z += 0.1;
+  return new THREE.CatmullRomCurve3([A, A1, c1, mid, c2, B1, B], false, 'catmullrom', 0.5);
+}
+function previewCurve(a, na, p) {
+  const A = a.clone().addScaledVector(na, 0.03);
+  const A1 = A.clone().addScaledVector(na, 0.27);
+  const dir = new THREE.Vector3().subVectors(p, A1);
+  const mid = A1.clone().addScaledVector(dir, 0.5);
+  mid.y -= 0.26; mid.z += 0.16;
+  return new THREE.CatmullRomCurve3([A, A1, mid, p], false, 'catmullrom', 0.5);
+}
+function orientPlug(plug, normal) {
+  plug.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
+}
+function plugWorldPos(sock) {
+  const n = socketPlugCount[sock.id];
+  const base = sock.mouth.clone().addScaledVector(sock.normal, 0.045);
+  if (n > 0) base.addScaledVector(sock.right, 0.072 * n);
+  return base;
+}
+
+function addCable(aId, bId, kind) {
+  const sa = sockets[aId], sb = sockets[bId];
+  const mat = new THREE.MeshStandardMaterial({ color: CABLE_COLOR[kind] || CABLE_COLOR.odd, roughness: 0.62, metalness: 0.05 });
+  const curve = cableCurve(sa.mouth, sa.normal, sb.mouth, sb.normal);
+  const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 34, 0.021, 8, false), mat);
+  cableGroup.add(mesh);
+  const plugA = makePlug(M.plug); orientPlug(plugA, sa.normal); plugA.position.copy(plugWorldPos(sa)); cableGroup.add(plugA);
+  const plugB = makePlug(M.plug); orientPlug(plugB, sb.normal); plugB.position.copy(plugWorldPos(sb)); cableGroup.add(plugB);
+  socketPlugCount[aId]++; socketPlugCount[bId]++;
+  const rec = { id: ++cableSeq, a: aId, b: bId, kind, mesh, plugA, plugB, mat, born: nowMs() };
+  permanentCables.push(rec);
+  return rec;
+}
+const permanentCables = [];
+function removeCable(rec) {
+  if (!rec) return;
+  cableGroup.remove(rec.mesh); rec.mesh.geometry.dispose(); rec.mat.dispose();
+  cableGroup.remove(rec.plugA); cableGroup.remove(rec.plugB);
+  socketPlugCount[rec.a] = Math.max(0, socketPlugCount[rec.a] - 1);
+  socketPlugCount[rec.b] = Math.max(0, socketPlugCount[rec.b] - 1);
+  const i = permanentCables.indexOf(rec); if (i >= 0) permanentCables.splice(i, 1);
+}
+function clearAllCables() {
+  while (permanentCables.length) removeCable(permanentCables[permanentCables.length - 1]);
+  cableSeq = 0;
+  LINE_ORDER.forEach(id => { socketPlugCount[id] = 0; });
+}
+
+// preview ("in hand") cable — one reused object
+const preview = { mesh: null, plugA: null, plugB: null, active: false, lastKey: '', mat: null };
+function ensurePreview() {
+  if (preview.mesh) return;
+  preview.mat = new THREE.MeshStandardMaterial({ color: PREVIEW_COLOR, roughness: 0.55, metalness: 0.08, emissive: 0x6a3d08, emissiveIntensity: 0.35 });
+  preview.mesh = new THREE.Mesh(new THREE.BufferGeometry(), preview.mat);
+  preview.mesh.frustumCulled = false;
+  preview.plugA = makePlug(M.plug); preview.plugB = makePlug(M.plug);
+  preview.plugB.children[0].material = M.plug;
+  cableGroup.add(preview.mesh); cableGroup.add(preview.plugA); cableGroup.add(preview.plugB);
+}
+function hidePreview() { preview.active = false; preview.lastKey = ''; if (preview.mesh) { preview.mesh.visible = false; preview.plugA.visible = false; preview.plugB.visible = false; } }
+function showPreviewGeometry(srcId, p, snapId) {
+  ensurePreview();
+  const s = sockets[srcId];
+  preview.active = true;
+  preview.mesh.visible = true; preview.plugA.visible = true; preview.plugB.visible = true;
+  const aPos = plugWorldPos(s);
+  orientPlug(preview.plugA, s.normal); preview.plugA.position.copy(aPos);
+  let bPos, bNormal = s.normal;
+  if (snapId && snapId !== srcId) {
+    const t = sockets[snapId];
+    bPos = plugWorldPos(t).addScaledVector(t.normal, 0.125);
+    bNormal = t.normal;
+  } else {
+    bPos = p.clone(); bNormal = s.normal;
+  }
+  orientPlug(preview.plugB, bNormal); preview.plugB.position.copy(bPos);
+  const curve = previewCurve(s.mouth, s.normal, bPos);
+  preview.mesh.geometry.dispose();
+  preview.mesh.geometry = new THREE.TubeGeometry(curve, 26, 0.021, 8, false);
+}
+function clearPreview() { hidePreview(); }
+
+/* =====================================================================
+   8. AUDIO — Web Audio 자체 합성 (외부 음원 0)
+   graph: sources → bus → highpass(60Hz) → compressor → master → destination
+          + rain bed: pink noise → lowpass 430 → highpass 75 → fade → out(0.085) → bus
+   ===================================================================== */
+const Sound = (() => {
+  let ctx = null, bus = null, hp = null, comp = null, master = null, noiseBuf = null;
+  let rainFade = null, rainOut = null, rainLfo = null, rainLfoGain = null, rainSrc = null;
+  const info = { ready: false, muted: false, nextRingAt: 0 };
+
+  function makeNoise(sec) {
+    const len = Math.floor(ctx.sampleRate * sec);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, s = 1234567;
+    for (let i = 0; i < len; i++) {
+      s = (s * 1664525 + 1013904223) >>> 0; const w = (s / 4294967296) * 2 - 1;
+      b0 = 0.99765 * b0 + w * 0.0990460; b1 = 0.96300 * b1 + w * 0.2965164; b2 = 0.57000 * b2 + w * 1.0526913;
+      d[i] = b0 + b1 + b2 + w * 0.1848;
+    }
+    let pk = 0; for (let i = 0; i < len; i++) { const a = Math.abs(d[i]); if (a > pk) pk = a; }
+    const k = pk > 0 ? 0.8 / pk : 1; for (let i = 0; i < len; i++) d[i] *= k;
+    return buf;
+  }
+
+  function init() {
+    if (ctx) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+    bus = ctx.createGain(); bus.gain.value = 1;
+    hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 60; hp.Q.value = 0.7;
+    comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -10; comp.knee.value = 8; comp.ratio.value = 12; comp.attack.value = 0.004; comp.release.value = 0.18;
+    master = ctx.createGain(); master.gain.value = info.muted ? 0 : 0.9;
+    bus.connect(hp); hp.connect(comp); comp.connect(master); master.connect(ctx.destination);
+    noiseBuf = makeNoise(2.0);
+    // rain bed
+    rainSrc = ctx.createBufferSource(); rainSrc.buffer = noiseBuf; rainSrc.loop = true;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 430; lp.Q.value = 0.5;
+    const hpf = ctx.createBiquadFilter(); hpf.type = 'highpass'; hpf.frequency.value = 75; hpf.Q.value = 0.6;
+    rainFade = ctx.createGain(); rainFade.gain.value = 0.0;
+    rainOut = ctx.createGain(); rainOut.gain.value = 0.085;
+    rainSrc.connect(lp); lp.connect(hpf); hpf.connect(rainFade); rainFade.connect(rainOut); rainOut.connect(bus);
+    rainSrc.start();
+    rainLfo = ctx.createOscillator(); rainLfo.frequency.value = 0.11;
+    rainLfoGain = ctx.createGain(); rainLfoGain.gain.value = 0.018;
+    rainLfo.connect(rainLfoGain); rainLfoGain.connect(rainOut.gain); rainLfo.start();
+    info.ready = true;
+    return true;
+  }
+  function resume() { if (ctx && ctx.state === 'suspended') { ctx.resume().catch(() => {}); } }
+  function time() { return ctx ? ctx.currentTime : 0; }
+
+  /* --- SFX building blocks --- */
+  function softNote(t, freq, { dur = 0.9, gain = 0.09, type = 'sine' } = {}) {
+    if (!ctx) return;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    g.connect(bus);
+    [[1, 1], [2.005, 0.2], [3.01, 0.06]].forEach(([m, a]) => {
+      const o = ctx.createOscillator(); o.type = type; o.frequency.value = freq * m;
+      const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+  // 아날로그 전화 벨: 두 금속성 캐리어 + 21.5Hz 기계식 해머 게이팅
+  function bell(pitches, dur = 0.8, gain = 0.082) {
+    if (!ctx) return;
+    const t = ctx.currentTime + 0.02;
+    const g = ctx.createGain(); g.gain.value = 0.0001; g.connect(bus);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(gain, t + 0.012); g.gain.setValueAtTime(gain, t + dur - 0.06); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    const am = ctx.createGain(); am.gain.value = 0.55; am.connect(g);
+    const lfo = ctx.createOscillator(); lfo.type = 'square'; lfo.frequency.value = 21.5;
+    const lg = ctx.createGain(); lg.gain.value = 0.45; lfo.connect(lg); lg.connect(am.gain); lfo.start(t); lfo.stop(t + dur + 0.05);
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = ((pitches[0] + pitches[1]) / 2) * 1.15; bp.Q.value = 1.1; bp.connect(am);
+    pitches.forEach((f) => {
+      const o1 = ctx.createOscillator(); o1.type = 'triangle'; o1.frequency.value = f; o1.connect(bp); o1.start(t); o1.stop(t + dur + 0.05);
+      const o2 = ctx.createOscillator(); o2.type = 'sawtooth'; o2.frequency.value = f * 2.76;
+      const g2 = ctx.createGain(); g2.gain.value = 0.3; o2.connect(g2); g2.connect(bp); o2.start(t); o2.stop(t + dur + 0.05);
+    });
+    const o3 = ctx.createOscillator(); o3.type = 'sine'; o3.frequency.value = pitches[1] * 2.02;
+    const g3 = ctx.createGain(); g3.gain.value = 0.16; o3.connect(g3); g3.connect(bp); o3.start(t); o3.stop(t + dur + 0.05);
+  }
+  function click(t, strong = 1) {
+    if (!ctx) return;
+    const src = ctx.createBufferSource(); src.buffer = noiseBuf;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 1.4;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05 * strong, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+    src.connect(bp); bp.connect(g); g.connect(bus); src.start(t, Math.random() * 1.5, 0.07);
+    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(85, t + 0.06);
+    const og = ctx.createGain(); og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.1 * strong, t + 0.006); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+    o.connect(og); og.connect(bus); o.start(t); o.stop(t + 0.14);
+  }
+  // 플러그 '딸깍' — 팁 접촉 클릭 + 몸통 안착
+  function plugIn() { if (!ctx) return; const t = ctx.currentTime + 0.01; click(t, 0.7); click(t + 0.048, 1.15); }
+  function staticBurst(dur = 0.32, gain = 0.05) {
+    if (!ctx) return; const t = ctx.currentTime + 0.04;
+    const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2000; bp.Q.value = 0.9;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(gain, t + 0.02); g.gain.setValueAtTime(gain, t + dur * 0.7); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    src.connect(bp); bp.connect(g); g.connect(bus); src.start(t); src.stop(t + dur + 0.05);
+  }
+  // 정연결: 맑은 통화 연결 차임 (E5 → B5 → E6)
+  function chime() { if (!ctx) return; const t = ctx.currentTime + 0.16; softNote(t, 659.25, { dur: 0.8, gain: 0.075 }); softNote(t + 0.14, 987.77, { dur: 1.05, gain: 0.068 }); softNote(t + 0.28, 1318.5, { dur: 1.2, gain: 0.042 }); }
+  // 반전 오연결: 고개 갸웃하는 3음 모티프 + 반짝
+  function twistTone() { if (!ctx) return; const t = ctx.currentTime + 0.2; softNote(t, 392.0, { dur: 0.5, gain: 0.066, type: 'triangle' }); softNote(t + 0.13, 523.25, { dur: 0.55, gain: 0.062, type: 'triangle' }); softNote(t + 0.26, 659.25, { dur: 0.95, gain: 0.068 }); softNote(t + 0.42, 1318.5, { dur: 0.5, gain: 0.026 }); }
+  // 엉뚱한 연결: 낮고 부드러운 부저 두 번
+  function oddTone() {
+    if (!ctx) return; const t0 = ctx.currentTime + 0.18;
+    [0, 0.17].forEach((dt, i) => {
+      const t = t0 + dt; const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = i ? 185 : 220;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 640;
+      const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.055, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+      o.connect(lp); lp.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.18);
+    });
+  }
+  // 새벽 교대 벨: 느린 3음 (A3 → C#4 → E4)
+  function dawnBell() { if (!ctx) return; const t = ctx.currentTime + 0.35; [220.0, 277.18, 329.63].forEach((f, i) => softNote(t + i * 0.62, f, { dur: 2.6, gain: 0.08 })); }
+  function retract() {
+    if (!ctx) return; const t = ctx.currentTime + 0.01;
+    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(430, t); o.frequency.exponentialRampToValueAtTime(150, t + 0.14);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.2); click(t + 0.02, 0.45);
+  }
+  function tick() { if (!ctx) return; softNote(ctx.currentTime + 0.005, 1320, { dur: 0.06, gain: 0.03 }); }
+  function invalid() {
+    if (!ctx) return; const t0 = ctx.currentTime + 0.01;
+    [0, 0.11].forEach((dt) => {
+      const t = t0 + dt; const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = 155;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 480;
+      const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.04, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
+      o.connect(lp); lp.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.12);
+    });
+  }
+  /* --- beds & controls --- */
+  function rainOn() { if (!ctx) return; const t = ctx.currentTime; rainFade.gain.cancelScheduledValues(t); rainFade.gain.setTargetAtTime(1.0, t, 0.9); rainOut.gain.setTargetAtTime(0.085, t, 0.5); rainLfoGain.gain.setTargetAtTime(0.018, t, 0.5); }
+  function rainToDawn() { if (!ctx) return; const t = ctx.currentTime; rainFade.gain.cancelScheduledValues(t); rainFade.gain.setTargetAtTime(0.0001, t, 1.2); }
+  function dawnBegin() { if (!ctx) return; rainToDawn(); dawnBell(); }
+  function setMuted(m) { info.muted = !!m; if (!ctx) return; const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(info.muted ? 0.0001 : 0.9, t, 0.05); }
+  function scheduleRing(ringLine) {
+    if (!ctx || !ringLine) return false;
+    const t = ctx.currentTime;
+    if (t >= info.nextRingAt) {
+      bell(LINES[ringLine].bell, 0.80, 0.082);
+      info.nextRingAt = t + 1.62;
+      return true;
+    }
+    return false;
+  }
+  function describe() {
+    return {
+      ready: info.ready, ctxState: ctx ? ctx.state : 'none', sampleRate: ctx ? ctx.sampleRate : 0,
+      highpass: hp ? +hp.frequency.value.toFixed(1) : 0, compThreshold: comp ? comp.threshold.value : 0, compRatio: comp ? comp.ratio.value : 0,
+      masterGain: master ? +master.gain.value.toFixed(3) : 0, muted: info.muted, rainFade: rainFade ? +rainFade.gain.value.toFixed(3) : 0,
+      chain: 'sources→bus→highpass(60Hz)→compressor→master→destination',
+    };
+  }
+  return {
+    init, resume, time, bell, plugIn, staticBurst, chime, twistTone, oddTone, dawnBell, retract, tick, invalid,
+    rainOn, rainToDawn, dawnBegin, setMuted, scheduleRing, describe,
+    get ready() { return info.ready; },
+    get ctx() { return ctx; },
+    get masterOut() { return master; },
+    get nextRingAt() { return info.nextRingAt; },
+    set nextRingAt(v) { info.nextRingAt = v; },
+  };
+})();
+
+/* =====================================================================
+   9. UI refs & helpers
+   ===================================================================== */
+const ui = {
+  capDot: $('#capDot'), capTitle: $('#capTitle'), capBadge: $('#capBadge'), capText: $('#capText'),
+  capExchange: $('#capExchange'), clueCard: $('#clueCard'), capHint: $('#capHint'), capActions: $('#capActions'),
+  hintText: $('#hintText'), hudConn: $('#hudConn'), hudClue: $('#hudClue'),
+  soundBtn: $('#soundBtn'), soundLabel: $('#soundLabel'),
+  endingTitle: $('#endingTitle'), endingKicker: $('#endingKicker'), endingStory: $('#endingStory'), endingClues: $('#endingClues'), endingLog: $('#endingLog'),
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const KIND_DOT = { correct: '#ffcf7d', twist: '#ff876e', odd: '#c3ccff', ring: '#ffc857' };
+
+function setStage(s) { state.stage = s; document.body.dataset.stage = s; }
+function syncPhase() { document.body.dataset.phase = state.phase; }
+function updateHud() { ui.hudConn.textContent = String(state.connections.length); ui.hudClue.textContent = String(state.clues.length); }
+function setHint(text) { ui.hintText.textContent = text; }
+function setHintRinging() { const L = LINES[state.ringing]; if (L) setHint(`${L.no} ${L.name} 소켓을 누르고 이어 줄 소켓을 누르세요 — 끌어서 놓아도 돼요`); }
+function setHintForSelection(line, dragging) {
+  const L = LINES[line]; if (!L) return;
+  if (dragging) setHint('손을 떼면 그 소켓에 꽂혀요');
+  else setHint(`플러그를 들었어요 (${L.no} ${L.name}) — 이어 줄 소켓을 누르거나 끌어다 놓으세요 · Esc 취소`);
+}
+function setHintResult(kind) {
+  if (kind === 'correct') setHint('맑게 이어졌어요 — 다음 통을 받거나 새벽을 맞이하세요');
+  else setHint('요청과 달라도 괜찮아요 — 다시 걸거나, 이대로 두고 이야기를 이어 갈 수 있어요');
+}
+function clearRevealTimers() { state.revealTimers.forEach(clearTimeout); state.revealTimers = []; if (state.hintTimer) { clearTimeout(state.hintTimer); state.hintTimer = 0; } }
+
+/* =====================================================================
+   10. HOTSPOTS (socket tap/click/drag targets aligned to 3D sockets)
+   ===================================================================== */
+const hotspotsEl = $('#hotspots');
+const hots = {};
+LINE_ORDER.forEach((id) => {
+  const L = LINES[id];
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'hot'; b.id = 'hot-' + id; b.dataset.line = id;
+  b.setAttribute('aria-label', `${L.no} ${L.name} 소켓`);
+  b.style.setProperty('--lc', L.css);
+  b.innerHTML = '<span class="ring"></span><span class="pip"></span>';
+  hotspotsEl.appendChild(b);
+  hots[id] = b;
+  b.addEventListener('pointerdown', (e) => onHotDown(id, e));
+  b.addEventListener('pointerup', (e) => onHotUp(id, e));
+  b.addEventListener('lostpointercapture', () => { if (press) { press = null; state.dragging = false; } });
+  b.addEventListener('click', (e) => { if (e.detail === 0) onSocketClick(id); });
+});
+
+let press = null;
+const _pv = new THREE.Vector3();
+function projectSockets() {
+  const W = window.innerWidth, H = window.innerHeight;
+  for (const id of LINE_ORDER) {
+    const s = sockets[id];
+    _pv.copy(s.mouth).addScaledVector(s.normal, 0.04).project(camera);
+    s.screen.x = (_pv.x * 0.5 + 0.5) * W; s.screen.y = (-_pv.y * 0.5 + 0.5) * H;
+    s.visible = _pv.z < 1 && _pv.x > -1.15 && _pv.x < 1.15 && _pv.y > -1.15 && _pv.y < 1.15;
+    const b = hots[id]; b.style.left = s.screen.x.toFixed(1) + 'px'; b.style.top = s.screen.y.toFixed(1) + 'px';
+  }
+}
+function nearestSocketScreen(x, y, maxDist) {
+  let best = null, bd = maxDist;
+  for (const id of LINE_ORDER) {
+    const s = sockets[id];
+    const d = Math.hypot(s.screen.x - x, s.screen.y - y);
+    if (d < bd) { bd = d; best = s; }
+  }
+  return best;
+}
+function updateHotspotClasses() {
+  for (const id of LINE_ORDER) {
+    const b = hots[id]; const pip = b.querySelector('.pip');
+    const ringing = state.stage === 'playing' && state.phase === 'ringing' && state.ringing === id;
+    const selected = state.selected === id && state.stage === 'playing' && state.phase === 'ringing';
+    const target = state.hoverTarget === id && state.selected && state.hoverTarget !== state.selected && state.stage === 'playing' && state.phase === 'ringing';
+    b.classList.toggle('ringing', ringing && !selected);
+    b.classList.toggle('selected', !!selected);
+    b.classList.toggle('target', !!target);
+    pip.textContent = target ? '연결!' : selected ? (state.dragging ? '여기 놓기' : '여기로 꽂기') : ringing ? '울려요' : '';
+  }
+}
+
+const raycaster = new THREE.Raycaster();
+const _ndc = new THREE.Vector2();
+const panelPlane = new THREE.Plane().setFromNormalAndCoplanarPoint(panelNormal, panelCenter.clone().addScaledVector(panelNormal, 0.16));
+function pointerToPanel(cx, cy) {
+  const rect = canvas.getBoundingClientRect();
+  _ndc.set(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1);
+  raycaster.setFromCamera(_ndc, camera);
+  const out = new THREE.Vector3();
+  if (!raycaster.ray.intersectPlane(panelPlane, out)) return null;
+  out.x = clamp(out.x, -2.1, 2.1); out.y = clamp(out.y, 0.8, 2.08); out.z = clamp(out.z, -0.6, 1.25);
+  return out;
+}
+
+/* =====================================================================
+   11. GAME FLOW
+   ===================================================================== */
+function updatePreviewFrame() {
+  if (!state.selected || state.stage !== 'playing' || state.phase !== 'ringing') {
+    if (preview.active) hidePreview();
+    if (state.hoverTarget) state.hoverTarget = null;
+    return;
+  }
+  const src = state.selected;
+  const lp = state.lastPointer;
+  let snap = null;
+  if (lp.active) {
+    const cand = nearestSocketScreen(lp.x, lp.y, state.dragging ? 58 : 42);
+    if (cand && cand.id !== src) snap = cand.id;
+  }
+  state.hoverTarget = snap;
+  let p;
+  if (snap) { const t = sockets[snap]; p = t.mouth.clone().addScaledVector(t.normal, 0.125); }
+  else {
+    p = (lp.active ? pointerToPanel(lp.x, lp.y) : null) || null;
+    const s = sockets[src];
+    if (!p || p.distanceTo(s.mouth) < 0.18) { p = s.mouth.clone().addScaledVector(s.normal, 0.3).addScaledVector(s.right, -0.06); p.y -= 0.05; }
+  }
+  const key = `${src}|${snap || ''}|${p.x.toFixed(3)},${p.y.toFixed(3)},${p.z.toFixed(3)}`;
+  if (key === preview.lastKey && preview.active) return;
+  preview.lastKey = key;
+  showPreviewGeometry(src, p, snap);
+}
+
+function onHotDown(line, e) {
+  if (state.stage !== 'playing' || state.phase !== 'ringing') return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  e.preventDefault();
+  state.lastPointer.x = e.clientX; state.lastPointer.y = e.clientY; state.lastPointer.active = true;
+  press = { line, x: e.clientX, y: e.clientY, moved: false, wasSelected: state.selected === line, pointerId: e.pointerId };
+  try { hots[line].setPointerCapture(e.pointerId); } catch (_) {}
+  if (state.selected === null) {
+    state.selected = line; Sound.tick(); updateHotspotClasses(); setHintForSelection(line);
+  }
+}
+function onHotUp(line, e) {
+  if (!press) return;
+  const p = press; press = null;
+  state.lastPointer.x = e.clientX; state.lastPointer.y = e.clientY;
+  try { hots[line].releasePointerCapture(p.pointerId); } catch (_) {}
+  if (state.stage !== 'playing' || state.phase !== 'ringing') { state.selected = null; state.dragging = false; clearPreview(); updateHotspotClasses(); return; }
+  if (p.moved && state.dragging) {
+    state.dragging = false;
+    const src = state.selected;
+    const tgt = nearestSocketScreen(e.clientX, e.clientY, 58);
+    if (src && tgt && tgt.id !== src) attemptConnect(src, tgt.id);
+    else { updateHotspotClasses(); setHintForSelection(state.selected); }
+  } else {
+    if (p.wasSelected) {
+      state.selected = null; clearPreview(); Sound.tick(); updateHotspotClasses(); setHintRinging();
+    } else if (state.selected !== null && state.selected !== line) {
+      attemptConnect(state.selected, line);
+    } else {
+      updateHotspotClasses(); setHintForSelection(state.selected);
+    }
+  }
+}
+function onSocketClick(line) {
+  if (state.stage !== 'playing' || state.phase !== 'ringing') return;
+  if (state.selected === null) {
+    state.selected = line; Sound.tick(); updateHotspotClasses(); setHintForSelection(line);
+  } else if (state.selected === line) {
+    state.selected = null; clearPreview(); Sound.tick(); updateHotspotClasses(); setHintRinging();
+  } else {
+    attemptConnect(state.selected, line);
+  }
+}
+window.addEventListener('pointermove', (e) => {
+  state.lastPointer.x = e.clientX; state.lastPointer.y = e.clientY; state.lastPointer.active = true;
+  if (press && e.pointerId === press.pointerId) {
+    if (!press.moved && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 8) {
+      press.moved = true; state.dragging = true; updateHotspotClasses(); setHintForSelection(state.selected, true);
+    }
+  }
+});
+window.addEventListener('pointercancel', () => { press = null; state.dragging = false; updateHotspotClasses(); });
+canvas.addEventListener('pointerdown', (e) => {
+  state.lastPointer.x = e.clientX; state.lastPointer.y = e.clientY; state.lastPointer.active = true;
+  if (state.stage === 'playing' && state.phase === 'ringing' && state.selected) {
+    state.selected = null; state.dragging = false; clearPreview(); updateHotspotClasses(); setHintRinging();
+  }
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'm' || e.key === 'M') { e.preventDefault(); toggleMute(); return; }
+  if (e.key === 'Escape') {
+    if (state.selected) { state.selected = null; state.dragging = false; clearPreview(); updateHotspotClasses(); if (state.stage === 'playing' && state.phase === 'ringing') setHintRinging(); }
+    return;
+  }
+  if (e.key >= '1' && e.key <= '4') { onSocketClick(LINE_ORDER[Number(e.key) - 1]); }
+});
+
+function showRingingUI(call) {
+  const L = LINES[call.from];
+  ui.capDot.className = 'blink'; ui.capDot.style.color = L.css; ui.capDot.style.background = L.css;
+  ui.capTitle.textContent = `발신 · ${L.no} ${L.name}`;
+  ui.capBadge.textContent = '전화가 울려요'; ui.capBadge.dataset.kind = 'ring';
+  ui.capText.style.display = ''; ui.capText.innerHTML = `<span class="q">“</span>${esc(call.request)}<span class="q">”</span>`;
+  ui.capExchange.style.display = 'none'; ui.capExchange.innerHTML = '';
+  ui.clueCard.className = ''; ui.clueCard.textContent = '';
+  ui.capHint.style.display = ''; ui.capHint.textContent = '요청을 읽고, 이어 줄 소켓을 고르세요 — 정답이 아니어도 이야기는 이어집니다.';
+  ui.capActions.className = ''; ui.capActions.innerHTML = ''; ui.capActions.dataset.ready = '0';
+  setHintRinging();
+  updateHud();
+}
+
+function showResultUI(res) {
+  clearRevealTimers();
+  const fromL = LINES[res.from], toL = LINES[res.to];
+  const dotCol = KIND_DOT[res.kind] || '#ffc857';
+  ui.capDot.className = ''; ui.capDot.style.color = dotCol; ui.capDot.style.background = dotCol;
+  ui.capTitle.textContent = `${fromL.no} ${fromL.name} → ${toL.no} ${toL.name}`;
+  ui.capBadge.textContent = KIND_LABEL[res.kind]; ui.capBadge.dataset.kind = res.kind;
+  ui.capText.style.display = 'none'; ui.capText.innerHTML = '';
+  ui.capHint.style.display = 'none'; ui.capHint.textContent = '';
+  ui.capExchange.style.display = ''; ui.capExchange.innerHTML = '';
+  ui.clueCard.className = ''; ui.clueCard.textContent = '';
+  ui.capActions.className = ''; ui.capActions.innerHTML = ''; ui.capActions.dataset.ready = '0';
+
+  const timers = state.revealTimers;
+  const lineEls = res.exchange.map((ex) => {
+    const div = document.createElement('div'); div.className = 'ex';
+    div.innerHTML = `<span class="who" style="color:${LINES[ex.who].css}">${esc(LINES[ex.who].name)}</span><span class="say">${esc(ex.text)}</span>`;
+    ui.capExchange.appendChild(div); return div;
+  });
+  const narr = document.createElement('div'); narr.className = 'ex narr';
+  narr.innerHTML = `<b>밤의 기록</b>${esc(res.story)}`;
+  ui.capExchange.appendChild(narr);
+  let t = 150;
+  lineEls.forEach((el) => { timers.push(setTimeout(() => el.classList.add('on'), t)); t += 680; });
+  timers.push(setTimeout(() => narr.classList.add('on'), t)); t += 600;
+  if (res.clue) { timers.push(setTimeout(() => { ui.clueCard.textContent = '✦ ' + res.clue; ui.clueCard.className = 'on'; }, t)); t += 620; }
+  const isLast = state.callIndex === CALLS.length - 1;
+  let acts;
+  if (res.kind === 'correct') {
+    acts = `<button type="button" class="btn sm" data-act="${isLast ? 'finish' : 'next'}">${isLast ? '새벽 맞이하기' : '다음 통 받기'}</button>`;
+  } else if (res.kind === 'twist') {
+    acts = `<button type="button" class="btn ghost sm" data-act="retry">다시 걸기</button><button type="button" class="btn sm" data-act="accept">이대로 두기 · 단서 챙기기</button>`;
+  } else {
+    acts = `<button type="button" class="btn ghost sm" data-act="retry">다시 걸기</button><button type="button" class="btn sm" data-act="accept">이대로 두기</button>`;
+  }
+  ui.capActions.innerHTML = acts;
+  timers.push(setTimeout(() => {
+    ui.capActions.className = 'on'; ui.capActions.dataset.ready = '1'; setHintResult(res.kind);
+    if (state.result) state.result.actionsReady = true;
+  }, t + 100));
+}
+
+function startCall(i) {
+  clearRevealTimers();
+  state.callIndex = i; state.phase = 'ringing'; syncPhase();
+  state.result = null; state.selected = null; state.dragging = false; state.hoverTarget = null; press = null;
+  const call = CALLS[i];
+  state.ringing = call.from;
+  state.clockTargetMin = call.clock;
+  Sound.nextRingAt = 0; ringVisualOnAt = -1e9;
+  clearPreview();
+  showRingingUI(call);
+  updateHotspotClasses();
+}
+
+function attemptConnect(a, b) {
+  if (state.stage !== 'playing' || state.phase !== 'ringing') return { ok: false, reason: 'state' };
+  if (!a || !b || a === b) { state.attempts.self++; Sound.tick(); return { ok: false, reason: 'self' }; }
+  const ring = state.ringing;
+  if (a !== ring && b !== ring) {
+    state.attempts.invalid++;
+    Sound.invalid();
+    state.selected = null; state.dragging = false; clearPreview(); updateHotspotClasses();
+    const L = LINES[ring];
+    setHint(`지금 울리는 회선은 ${L.no} ${L.name}예요 — 그 소켓에서 시작해 보세요.`);
+    if (state.hintTimer) clearTimeout(state.hintTimer);
+    state.hintTimer = setTimeout(() => { state.hintTimer = 0; if (state.stage === 'playing' && state.phase === 'ringing') setHintRinging(); }, 2600);
+    return { ok: false, reason: 'not-ringing' };
+  }
+  const to = a === ring ? b : a;
+  const call = CALLS[state.callIndex];
+  let kind, data;
+  if (to === call.expected) { kind = 'correct'; data = call.correct; }
+  else if (call.twist && to === call.twist.to) { kind = 'twist'; data = call.twist; }
+  else { kind = 'odd'; data = call.odd[to]; }
+  if (!data) return { ok: false, reason: 'no-data' };
+  clearRevealTimers();
+  state.selected = null; state.dragging = false; state.hoverTarget = null; press = null;
+  clearPreview();
+  const rec = addCable(a, b, kind);
+  state.phase = 'result'; syncPhase();
+  state.result = {
+    from: ring, to, a, b, kind, callId: call.id, cableId: rec.id,
+    exchange: data.exchange, story: data.story, clue: data.clue || null, clueId: data.clueId || null,
+    accepted: false, actionsReady: false,
+  };
+  if (kind === 'correct') state.attempts.correct++;
+  else if (kind === 'twist') state.attempts.twist++;
+  else state.attempts.odd++;
+  Sound.plugIn();
+  if (kind === 'correct') Sound.chime();
+  else if (kind === 'twist') { Sound.staticBurst(0.28, 0.03); Sound.twistTone(); }
+  else { Sound.staticBurst(0.3, 0.035); Sound.oddTone(); }
+  showResultUI(state.result);
+  updateHotspotClasses();
+  return { ok: true, kind, from: ring, to };
+}
+
+function acceptResult() {
+  if (state.stage !== 'playing' || state.phase !== 'result' || !state.result) return false;
+  clearRevealTimers();
+  const r = state.result; r.accepted = true;
+  state.connections.push({ from: r.from, to: r.to, kind: r.kind, clueId: r.clueId || null });
+  if (r.clue) state.clues.push({ id: r.clueId, text: r.clue });
+  state.result = null;
+  updateHud();
+  const next = state.callIndex + 1;
+  if (next >= CALLS.length) beginDawn();
+  else startCall(next);
+  return true;
+}
+function retryResult() {
+  if (state.stage !== 'playing' || state.phase !== 'result' || !state.result) return false;
+  const r = state.result;
+  const rec = permanentCables.find((c) => c.id === r.cableId);
+  removeCable(rec);
+  state.attempts.retries++;
+  state.result = null;
+  Sound.retract();
+  startCall(state.callIndex);
+  return true;
+}
+
+function showEndingUI(E) {
+  ui.endingKicker.textContent = '새벽 5시 40분 · 교대 시간';
+  ui.endingTitle.textContent = E.title;
+  ui.endingStory.innerHTML = E.story.map((p) => `<p>${esc(p)}</p>`).join('');
+  if (state.clues.length) {
+    ui.endingClues.className = 'on';
+    ui.endingClues.innerHTML = `<div class="t">오늘 밤 챙긴 단서 ${state.clues.length}</div>` + state.clues.map((c) => `<div>✦ ${esc(c.text)}</div>`).join('');
+  } else { ui.endingClues.className = ''; ui.endingClues.innerHTML = ''; }
+  ui.endingLog.innerHTML = state.connections.map((c, i) => {
+    const col = '#' + new THREE.Color(CABLE_COLOR[c.kind]).getHexString();
+    return `<div class="logRow"><i style="background:${col};color:${col}"></i><span class="route">${i + 1}통 · ${LINES[c.from].no} ${LINES[c.from].name} → ${LINES[c.to].no} ${LINES[c.to].name}</span><span class="kind ${c.kind}">${KIND_LABEL[c.kind]}</span></div>`;
+  }).join('');
+}
+
+function resetNight() {
+  clearRevealTimers();
+  clearAllCables(); clearPreview(); press = null;
+  state.connections = []; state.clues = []; state.result = null; state.selected = null; state.dragging = false; state.hoverTarget = null;
+  state.endingKey = null; state.endingBranch = null;
+  state.attempts = { invalid: 0, self: 0, retries: 0, correct: 0, twist: 0, odd: 0 };
+  state.dawnT = 0; state.clockMin = 137; state.clockTargetMin = 137; state.ringing = null;
+  document.body.classList.remove('ending-in');
+  applyDawn(0);
+  updateHud();
+}
+
+function startGame() {
+  if (state.stage !== 'intro') return false;
+  Sound.init(); Sound.resume(); Sound.rainOn();
+  resetNight();
+  setStage('playing'); syncPhase();
+  startCall(0);
+  return true;
+}
+function beginDawn() {
+  clearRevealTimers();
+  clearPreview();
+  state.phase = 'transit'; syncPhase();
+  state.ringing = null; state.selected = null; state.dragging = false; state.hoverTarget = null; press = null;
+  setStage('dawn');
+  state.dawnStart = nowMs(); state.dawnT = 0;
+  state.clockTargetMin = 340;
+  Sound.dawnBegin();
+  updateHud();
+}
+function finishDawn() {
+  const key = computeEndingKey(state.connections);
+  state.endingKey = key;
+  const E = ENDINGS[key];
+  state.endingBranch = E.branch;
+  showEndingUI(E);
+  setStage('ending');
+  requestAnimationFrame(() => document.body.classList.add('ending-in'));
+}
+function replayNight() {
+  if (state.stage !== 'ending') return false;
+  resetNight();
+  setStage('playing');
+  Sound.rainOn();
+  startCall(0);
+  return true;
+}
+function toggleMute() {
+  state.muted = !state.muted;
+  if (!state.muted && !Sound.ready) { Sound.init(); Sound.resume(); }
+  Sound.setMuted(state.muted);
+  ui.soundBtn.setAttribute('aria-pressed', state.muted ? 'true' : 'false');
+  ui.soundBtn.setAttribute('aria-label', state.muted ? '소리 꺼짐 — 누르면 소리 켜기' : '소리 켜짐 — 누르면 소리 끄기');
+  ui.soundLabel.textContent = state.muted ? '소리 꺼짐' : '소리 켜짐';
+}
+
+/* --- UI button wiring --- */
+$('#startBtn').addEventListener('click', () => { startGame(); });
+$('#replayBtn').addEventListener('click', () => { replayNight(); });
+ui.soundBtn.addEventListener('click', () => { toggleMute(); });
+ui.capActions.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-act]'); if (!btn) return;
+  const act = btn.dataset.act;
+  if (act === 'retry') retryResult();
+  else acceptResult();
+});
+
+/* =====================================================================
+   12. DAWN · LAMPS · CLOCK · CAMERA · LOOP
+   ===================================================================== */
+const camCur = new THREE.Vector3();
+const COL = {
+  hemiN: new THREE.Color(0x7d94cc), hemiD: new THREE.Color(0xffd2ac),
+  groundN: new THREE.Color(0x4a3526), groundD: new THREE.Color(0x8a5f44),
+  hemiD2: new THREE.Color(0xffd2ac), glassDusk: new THREE.Color(0x4b4038),
+  ceilN: new THREE.Color(0x8a9fd4), ceilD: new THREE.Color(0xffcfa6),
+};
+
+function applyDawn(t) {
+  state.dawnT = t;
+  const k = smoothstep(0, 1, t);
+  skyDawnMat.opacity = smoothstep(0.02, 0.82, t);
+  scene.background.copy(BG_NIGHT).lerp(BG_DAWN, k);
+  scene.fog.color.copy(FOG_NIGHT).lerp(FOG_DAWN, k);
+  hemi.color.copy(COL.hemiN).lerp(COL.hemiD, k);
+  hemi.groundColor.copy(COL.groundN).lerp(COL.groundD, k);
+  hemi.intensity = lerp(2.0, 3.0, k);
+  windowCool.intensity = lerp(14.0, 0.35, k);
+  warmFill.intensity = lerp(34.0, 5.0, k);
+  ceilingFill.intensity = lerp(70.0, 26.0, k);
+  ceilingFill.color.copy(COL.ceilN).lerp(COL.ceilD, k);
+  dawnLight.intensity = k * 3.4;
+  sunMat.opacity = smoothstep(0.1, 0.9, t);
+  const rainOp = 0.3 * (1 - smoothstep(0.05, 0.72, t));
+  rainMat.opacity = rainOp;
+  rainVisible = rainOp > 0.012;
+  rainMesh.visible = rainVisible;
+  beamMat.opacity = 0.2 * (1 - k);
+  lhBeam.visible = beamMat.opacity > 0.01;
+  lhHaloMat.opacity = 0.5 * (1 - 0.75 * k);
+  for (let i = 0; i < dawnLerp.length; i++) { const e = dawnLerp[i]; e.mat.color.copy(e.night).lerp(e.dawn, k); }
+  if (lampLight) {
+    lampLight.intensity = lerp(5.4, 0.9, k);
+    bulbMat.emissiveIntensity = lerp(2.6, 0.5, k);
+    lampHalo.material.opacity = lerp(0.55, 0.14, k);
+  }
+  poolMat.opacity = lerp(0.26, 0.06, k);
+  coneMat.opacity = lerp(0.07, 0.006, k);
+  for (const id of LINE_ORDER) {
+    const ref = lampRefs[id];
+    ref.glassMat.emissiveIntensity = lerp(0.24, 0.01, k);
+    ref.glassMat.color.copy(ref.baseColor).lerp(COL.glassDusk, k);
+    ref.halo.material.opacity = lerp(0.2, 0.015, k);
+    ref.halo.scale.set(0.58, 0.58, 1);
+  }
+  ringLight.intensity = 0;
+}
+
+function updateLamps(dt, tSec) {
+  const ringId = (state.stage === 'playing' && state.phase === 'ringing') ? state.ringing : null;
+  const pair = (state.stage === 'playing' && state.phase === 'result' && state.result) ? [state.result.from, state.result.to] : [];
+  const pulse = state.ringPulse;
+  for (const id of LINE_ORDER) {
+    const ref = lampRefs[id];
+    let em = 0.11, halo = 0.14;
+    if (state.stage === 'playing') {
+      if (ringId === id) { em = 0.3 + 2.6 * pulse * (0.86 + 0.14 * Math.sin(tSec * 46)); halo = 0.14 + 1.05 * pulse; }
+      else if (pair.includes(id)) { em = 0.85; halo = 0.42; }
+      else if (state.connections.some((c) => c.from === id || c.to === id)) { em = 0.3; halo = 0.24; }
+    }
+    ref.glassMat.emissiveIntensity = damp(ref.glassMat.emissiveIntensity, em, 16, dt);
+    ref.halo.material.opacity = damp(ref.halo.material.opacity, halo, 16, dt);
+    const hs = 0.56 + (ringId === id ? 0.26 * pulse : 0.03 * (1 + Math.sin(tSec * 1.7 + ref.localLamp.x)));
+    ref.halo.scale.set(hs + 0.07, hs + 0.07, 1);
+  }
+  if (ringId) {
+    const wp = sockets[ringId].lampWorld;
+    ringLight.position.copy(wp).addScaledVector(panelNormal, 0.26);
+    ringLight.color.setHex(LINES[ringId].lamp);
+    ringLight.intensity = damp(ringLight.intensity, 0.4 + 3.4 * pulse, 20, dt);
+  } else {
+    ringLight.intensity = damp(ringLight.intensity, 0, 12, dt);
+  }
+  if (lampLight) {
+    const f = 1 + 0.03 * Math.sin(tSec * 7.3) + 0.014 * Math.sin(tSec * 13.1);
+    lampLight.intensity = 5.4 * f;
+    bulbMat.emissiveIntensity = 2.6 * (0.97 + 0.03 * f);
+    lampHalo.material.opacity = 0.52 + 0.05 * Math.sin(tSec * 5.1);
+  }
+}
+
+function updateClock(dt) {
+  state.clockMin = damp(state.clockMin, state.clockTargetMin, 1.6, dt);
+  const m = state.clockMin;
+  const hr = ((m / 60) % 12 + 12) % 12;
+  const mn = ((m % 60) + 60) % 60;
+  clockHour.rotation.z = -(((hr + mn / 60) / 12) * Math.PI * 2);
+  clockMin.rotation.z = -((mn / 60) * Math.PI * 2);
+}
+
+function updateCamera(dt, tSec) {
+  let px = 0, py = 0;
+  if (state.lastPointer.active && (state.stage === 'playing' || state.stage === 'intro') && !REDUCED) {
+    const nx = clamp((state.lastPointer.x / window.innerWidth - 0.5) * 2, -1, 1);
+    const ny = clamp((state.lastPointer.y / window.innerHeight - 0.5) * 2, -1, 1);
+    px = nx * 0.10; py = ny * 0.045;
+  }
+  const swayX = REDUCED ? 0 : Math.sin(tSec * 0.23) * 0.03;
+  const swayY = REDUCED ? 0 : Math.sin(tSec * 0.31 + 1.2) * 0.016;
+  camCur.x = damp(camCur.x, camRig.pos.x + camRig.dx + px + swayX, 2.4, dt);
+  camCur.y = damp(camCur.y, camRig.pos.y + py + swayY, 2.4, dt);
+  camCur.z = damp(camCur.z, camRig.pos.z, 2.4, dt);
+  camera.position.copy(camCur);
+  camera.lookAt(camRig.target.x + camRig.dx, camRig.target.y, camRig.target.z);
+}
+
+function applySize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, state.perf.cap));
+  renderer.setSize(w, h, false);
+}
+
+function frameCamera() {
+  const W = window.innerWidth, H = window.innerHeight;
+  const aspect = W / H;
+  const columnMode = W >= 880 && aspect >= 1.05;
+  document.body.classList.toggle('layout-column', columnMode);
+  let sideW = 0, availW = W;
+  if (columnMode) {
+    sideW = clamp(W * 0.30, 348, 410);
+    availW = W - sideW;
+    document.documentElement.style.setProperty('--side-w', Math.round(sideW - 32) + 'px');
+  } else {
+    document.documentElement.style.setProperty('--side-w', Math.round(Math.min(W - 28, 420)) + 'px');
+  }
+  const fov = 40; camera.fov = fov;
+  const t = Math.tan(fov * Math.PI / 360);
+  const aspectAvail = availW / H;
+  const halfW = columnMode ? 2.54 : 1.94;
+  const dW = halfW / (t * aspectAvail);
+  const dH = 1.82 / t;
+  const d = Math.max(dW, dH) + 0.2;
+  const phi = columnMode ? 0.10 : 0.06;
+  const ty = 1.47;
+  camRig.target.set(0, ty, 0.05);
+  camRig.pos.set(0, ty + d * Math.sin(phi), 0.05 + d * Math.cos(phi));
+  camRig.pxPerUnit = H / (2 * d * t);
+  camRig.dx = columnMode ? (sideW / 2) / camRig.pxPerUnit : 0;
+  camera.aspect = aspect;
+  camera.updateProjectionMatrix();
+  camCur.copy(camRig.pos);
+  camera.position.copy(camCur);
+  camera.lookAt(camRig.target.x + camRig.dx, camRig.target.y, camRig.target.z);
+  applySize();
+}
+
+/* =====================================================================
+   13. QA / INSPECTION SNAPSHOT
+   ===================================================================== */
+function snapshot() {
+  return {
+    stage: state.stage, phase: state.phase, callIndex: state.callIndex, ringing: state.ringing,
+    selected: state.selected, dragging: state.dragging, hoverTarget: state.hoverTarget,
+    result: state.result ? { from: state.result.from, to: state.result.to, kind: state.result.kind, clue: state.result.clue, accepted: state.result.accepted, actionsReady: state.result.actionsReady } : null,
+    connections: state.connections.map((c) => ({ ...c })), clues: state.clues.map((c) => ({ ...c })),
+    cables: permanentCables.map((c) => ({ id: c.id, a: c.a, b: c.b, kind: c.kind })),
+    previewActive: preview.active,
+    endingKey: state.endingKey, endingBranch: state.endingBranch,
+    dawnT: +state.dawnT.toFixed(3), clockMin: +state.clockMin.toFixed(1),
+    muted: state.muted, ringPulse: +state.ringPulse.toFixed(2), attempts: { ...state.attempts },
+    caption: {
+      title: ui.capTitle.textContent, badge: ui.capBadge.textContent, kind: ui.capBadge.dataset.kind,
+      text: ui.capText.textContent, textVisible: ui.capText.style.display !== 'none',
+      exchange: Array.from(ui.capExchange.querySelectorAll('.ex')).map((e) => ({ text: e.textContent, on: e.classList.contains('on') })),
+      clue: ui.clueCard.textContent, clueOn: ui.clueCard.classList.contains('on'),
+      actionsReady: ui.capActions.dataset.ready === '1',
+      actions: ui.capActions.dataset.ready === '1' ? Array.from(ui.capActions.querySelectorAll('button')).map((b) => ({ act: b.dataset.act, text: b.textContent.trim() })) : [],
+    },
+    hint: ui.hintText.textContent,
+    ending: {
+      title: ui.endingTitle.textContent, story: ui.endingStory.textContent, clues: ui.endingClues.textContent,
+      log: Array.from(ui.endingLog.querySelectorAll('.logRow')).map((r) => r.textContent), visible: document.body.dataset.stage === 'ending',
+    },
+    layout: {
+      w: window.innerWidth, h: window.innerHeight, column: document.body.classList.contains('layout-column'),
+      scrollW: document.documentElement.scrollWidth, scrollH: document.documentElement.scrollHeight,
+      bodyScrollW: document.body.scrollWidth, bodyScrollH: document.body.scrollHeight,
+    },
+    hotspots: LINE_ORDER.map((id) => {
+      const b = hots[id]; const r = b.getBoundingClientRect();
+      return { id, x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), w: Math.round(r.width), h: Math.round(r.height), cls: b.className, pip: b.querySelector('.pip').textContent, inView: r.left >= 0 && r.top >= 0 && r.right <= window.innerWidth && r.bottom <= window.innerHeight };
+    }),
+    perf: {
+      frames: state.perf.frames, ema: +state.perf.ema.toFixed(1), cap: +state.perf.cap.toFixed(2), lowered: state.perf.lowered,
+      dpr: window.devicePixelRatio, pixelRatio: renderer.getPixelRatio(), calls: renderer.info.render.calls, tris: renderer.info.render.triangles,
+    },
+    audio: Sound.describe(),
+  };
+}
+
+/* =====================================================================
+   14. MAIN LOOP
+   ===================================================================== */
+let tSec = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  const t = nowMs();
+  const raw = t - state.perf.lastT; state.perf.lastT = t;
+  const dt = Math.min(0.1, Math.max(0.001, raw / 1000));
+  tSec += dt;
+  state.perf.frames++;
+  state.perf.ema = state.perf.ema * 0.92 + Math.min(raw, 300) * 0.08;
+  if (state.perf.frames > 50 && state.perf.frames % 40 === 0 && state.perf.ema > 56 && state.perf.cap > state.perf.minCap + 0.001) {
+    state.perf.cap = Math.max(state.perf.minCap, state.perf.cap - 0.2);
+    state.perf.lowered = true;
+    applySize();
+  }
+  if (state.stage === 'loading' && state.perf.frames >= 3) { setStage('intro'); syncPhase(); }
+
+  if (state.stage === 'dawn') {
+    const tD = clamp((t - state.dawnStart) / 4600, 0, 1);
+    applyDawn(tD);
+    if (tD >= 1) finishDawn();
+  } else if (state.stage === 'ending') {
+    applyDawn(1);
+  } else {
+    if (state.stage === 'playing' && state.phase === 'ringing' && state.ringing && Sound.ready) {
+      if (Sound.scheduleRing(state.ringing)) ringVisualOnAt = t;
+    }
+    const since = (t - ringVisualOnAt) / 1000;
+    const tgt = (state.stage === 'playing' && state.phase === 'ringing' && state.ringing && since >= 0 && since < 0.80) ? 1 : 0;
+    state.ringPulse = damp(state.ringPulse, tgt, tgt ? 26 : 18, dt);
+    updateLamps(dt, tSec);
+  }
+
+  updateRain(dt);
+  if (state.stage !== 'dawn' && state.stage !== 'ending') {
+    lhBeam.rotation.y += dt * 0.55;
+    lhHaloMat.opacity = 0.4 + 0.14 * Math.sin(tSec * 2.1);
+  }
+  updateClock(dt);
+  updateCamera(dt, tSec);
+  camera.updateMatrixWorld();
+  projectSockets();
+  if (state.stage === 'playing') {
+    updatePreviewFrame();
+    updateHotspotClasses();
+  } else if (preview.active) hidePreview();
+
+  for (const c of permanentCables) {
+    const a = clamp((t - c.born) / 220, 0, 1);
+    const s = 0.72 + 0.28 * (1 - Math.pow(1 - a, 3)) + (a < 1 ? 0.08 * Math.sin(a * Math.PI) : 0);
+    c.plugA.scale.setScalar(s); c.plugB.scale.setScalar(s);
+  }
+
+  renderer.render(scene, camera);
+  if (state.perf.frames >= 4 && !window.__operator.ready) window.__operator.ready = true;
+}
+
+/* =====================================================================
+   15. INIT & EXPOSE
+   ===================================================================== */
+window.addEventListener('error', (e) => {
+  const l = document.getElementById('loading');
+  if (l && state.stage === 'loading') { l.classList.add('error'); const p = l.querySelector('p'); if (p) p.textContent = '불이 켜지지 않았어요: ' + (e.message || 'error'); }
+});
+
+window.__operator = {
+  ready: false,
+  THREE, renderer, scene, camera, world, sockets, hots, lampRefs, Sound, camRig,
+  state, LINES, CALLS, ENDINGS, LINE_ORDER, SOCKET_X, KIND_LABEL, CABLE_COLOR,
+  api: {
+    start: startGame, connect: attemptConnect, accept: acceptResult, retry: retryResult, replay: replayNight,
+    toggleMute, clickSocket: onSocketClick, computeEndingKey, applyDawn, frameCamera,
+  },
+  snapshot,
+};
+
+frameCamera();
+window.addEventListener('resize', () => { frameCamera(); });
+window.addEventListener('orientationchange', () => setTimeout(frameCamera, 150));
+applyDawn(0);
+updateHud();
+setStage('loading'); syncPhase();
+animate();
+
+</script>
+</body>
+</html>
