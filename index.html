@@ -157,29 +157,29 @@
   #ending{ position:fixed; inset:0; z-index:35; display:none; pointer-events:none; }
   body[data-stage="ending"] #ending{ display:block; }
   #ending .veil{ position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(10,7,14,0) 0%, rgba(10,7,14,.1) 40%, rgba(10,7,14,.72) 100%); }
-  .endingCard{ position:absolute; left:50%; bottom:calc(var(--safe-bottom) + 14px); transform:translateX(-50%) translateY(8px); width:min(94vw, 560px); max-height:62vh; overflow-y:auto; pointer-events:auto; opacity:0; transition:opacity .7s ease, transform .7s ease; background:linear-gradient(180deg, var(--card-a), var(--card-b)); border:1px solid var(--line); border-radius:16px; box-shadow:0 18px 50px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,224,180,.1); padding:16px 18px 16px; color:var(--cream); }
+  .endingCard{ position:absolute; left:50%; bottom:calc(var(--safe-bottom) + 14px); transform:translateX(-50%) translateY(8px); width:min(94vw, 560px); max-height:62vh; overflow-y:auto; pointer-events:auto; opacity:0; transition:opacity .7s ease, transform .7s ease; background:linear-gradient(180deg, var(--card-a), var(--card-b)); border:1px solid var(--line); border-radius:16px; box-shadow:0 18px 50px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,224,180,.1); padding:12px 16px 12px; color:var(--cream); }
   body.ending-in .endingCard{ opacity:1; transform:translateX(-50%) translateY(0); }
   .layout-column #ending .veil{ display:none; }
   .layout-column .endingCard{ left:auto; right:14px; top:66px; bottom:auto; transform:translateY(12px); width:var(--side-w); max-height:calc(100vh - 90px); }
   body.layout-column.ending-in .endingCard{ transform:none; }
   #endingKicker{ font-size:10.5px; font-weight:800; letter-spacing:.16em; color:#ffb65c; }
-  #endingTitle{ margin:6px 0 0; font-family:var(--serif); font-weight:900; font-size:clamp(22px, 5.4vw, 27px); letter-spacing:-.01em; color:#fff3df; line-height:1.25; word-break:keep-all; }
-  #endingStory{ margin:9px 0 0; font-family:var(--serif); font-size:13.5px; line-height:1.7; color:#e9dac2; word-break:keep-all; }
-  #endingStory p{ margin:0 0 8px; }
+  #endingTitle{ margin:4px 0 0; font-family:var(--serif); font-weight:900; font-size:clamp(22px, 5.4vw, 27px); letter-spacing:-.01em; color:#fff3df; line-height:1.25; word-break:keep-all; }
+  #endingStory{ margin:7px 0 0; font-family:var(--serif); font-size:12.6px; line-height:1.52; color:#e9dac2; word-break:keep-all; }
+  #endingStory p{ margin:0 0 5px; }
   #endingStory p:last-child{ margin-bottom:0; }
-  #endingClues{ display:none; margin-top:11px; padding:9px 11px; border-radius:10px; background:rgba(255,170,90,.12); border:1px solid rgba(255,180,100,.4); font-size:12.5px; font-weight:700; color:#ffdcab; line-height:1.55; word-break:keep-all; }
+  #endingClues{ display:none; margin-top:8px; padding:7px 10px; border-radius:10px; background:rgba(255,170,90,.12); border:1px solid rgba(255,180,100,.4); font-size:11.5px; font-weight:700; color:#ffdcab; line-height:1.42; word-break:keep-all; }
   #endingClues.on{ display:block; }
   #endingClues .t{ font-size:10px; letter-spacing:.09em; color:#ffb65c; font-weight:800; margin-bottom:3px; }
   #endingClues div + div{ margin-top:4px; }
-  #endingLog{ margin-top:11px; display:flex; flex-direction:column; gap:6px; }
-  .logRow{ display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:#efe2cc; background:rgba(255,255,255,.035); border:1px solid rgba(255,210,150,.14); border-radius:9px; padding:6px 9px; }
+  #endingLog{ margin-top:8px; display:flex; flex-direction:column; gap:4px; }
+  .logRow{ display:flex; align-items:center; gap:8px; font-size:11.8px; font-weight:700; color:#efe2cc; background:rgba(255,255,255,.035); border:1px solid rgba(255,210,150,.14); border-radius:8px; padding:4px 8px; }
   .logRow i{ width:9px; height:9px; border-radius:50%; flex:0 0 auto; box-shadow:0 0 8px currentColor; }
   .logRow .route{ flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .logRow .kind{ flex:0 0 auto; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px; }
   .kind.correct{ background:rgba(255,210,130,.18); color:#ffe2a8; border:1px solid rgba(255,210,130,.45); }
   .kind.twist{ background:rgba(255,120,88,.2); color:#ffc0b0; border:1px solid rgba(255,130,100,.5); }
   .kind.odd{ background:rgba(190,200,255,.14); color:#dfe4ff; border:1px solid rgba(190,200,255,.36); }
-  #replayBtn{ margin-top:13px; width:100%; }
+  #replayBtn{ margin-top:9px; width:100%; }
 
   /* ---------- credit / loading ---------- */
   #credit{ position:fixed; left:10px; bottom:4px; z-index:12; font-size:9px; letter-spacing:.02em; color:rgba(240,230,214,.5); pointer-events:none; white-space:nowrap; }
@@ -260,7 +260,7 @@
 <header id="topbar">
   <div class="brand"><i></i>교환수 <span class="brandSub">· 1978 교환실</span></div>
   <div class="topRight">
-    <div id="hud" aria-live="polite">교환 <b id="hudConn">0</b>/3 <span class="sep">·</span> 단서 <b id="hudClue">0</b></div>
+    <div id="hud" aria-live="polite">교환 <b id="hudConn">0</b>/5 <span class="sep">·</span> 단서 <b id="hudClue">0</b>/4</div>
     <button id="soundBtn" type="button" aria-pressed="false" aria-label="소리 켜짐 — 누르면 소리 끄기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/>
@@ -304,10 +304,10 @@
 <section id="intro">
   <div class="veil"></div>
   <div class="introCard">
-    <div class="kicker">Z-AXIS AWARDS 2027 · 2호작 프리미티브 프로토타입</div>
+    <div class="kicker">Z-AXIS AWARDS 2027 · 게이밍 트랙 · v3 (다섯 통)</div>
     <h1>교환수<small>THE NIGHT OPERATOR</small></h1>
     <div class="rule">울리는 전화를, 맞는 곳으로 이어 주세요</div>
-    <p class="desc">1978년, 비 오는 밤의 수동 교환실. 세 통의 전화가 울립니다. 요청은 정답 회선을 말해 주지 않아요 — <b>상황 단서와 교환실 메모장</b>을 근거로 이어 줄 곳을 추리하세요. 두 회선이 동시에 울리면 <b>급한 쪽부터</b>, 필요하면 <b>홀드·전환</b>하세요. 늦어도 게임오버는 없고, 지연 기록만 남습니다.</p>
+    <p class="desc">1978년, 비 오는 밤의 수동 교환실. 다섯 통의 전화가 울립니다. 요청은 정답 회선을 말해 주지 않아요 — <b>상황 단서와 교환실 메모장</b>을 근거로 이어 줄 곳을 추리하세요. 두 번은 <b>두 회선이 동시에</b> 울리니 <b>급한 쪽부터</b>, 필요하면 <b>홀드·전환</b>하세요. 어긋난 선에서 <b>반전 단서 4종</b>이 나오고, 늦어도 게임오버는 없이 지연 기록만 남습니다.</p>
     <button id="startBtn" class="btn" type="button">교환대 앞에 앉기</button>
     <p class="note">소리는 전부 자체 합성 (아날로그 벨 · 딸깍 · 은은한 빗소리)<br><b>M</b> 음소거 · 소리가 없어도 자막과 메모장만으로 100% 추리돼요</p>
   </div>
@@ -316,7 +316,7 @@
 <section id="ending" aria-live="polite">
   <div class="veil"></div>
   <div class="endingCard">
-    <div id="endingKicker">새벽 5시 40분 · 교대 시간</div>
+    <div id="endingKicker">새벽 5시 30분 · 교대 시간</div>
     <h2 id="endingTitle"></h2>
     <div id="endingStory"></div>
     <div id="endingClues"></div>
@@ -326,12 +326,13 @@
   </div>
 </section>
 
-<div id="credit">Primitive diorama (Box·Cylinder·Sphere·Tube) · three.js r170 local · Web Audio 자체 합성 · Meshy 0회</div>
+<div id="credit">교환대 프리미티브 + Meshy 6 Lite 소품 3종(CC BY 4.0) · three.js r170 local · Web Audio 자체 합성</div>
 
 <div id="loading"><div class="loadLamp"></div><p>교환대에 불을 켜는 중…</p></div>
 
 <script type="module">
 import * as THREE from 'three';
+import { GLTFLoader } from './vendor/GLTFLoader.js';
 
 /* =====================================================================
    교환수 — The Night Operator (primitive diorama prototype, 1978 수동 교환실)
@@ -340,7 +341,7 @@ import * as THREE from 'three';
        (외부 모델·텍스처 0, 이름표·하늘·시계판은 런타임 canvas 텍스처)
    Audio: Web Audio API 자체 합성 (외부 음원 0) — 아날로그 벨, 플러그 딸깍,
           회선 지지직, 맑은 통화 차임, 새벽 교대 벨, 은은한 빗소리
-   Flow: intro → playing(3통: ringing → 케이블 연결 → 정연결/오반전/엉뚱) → dawn → ending → 다시 하기
+   Flow: intro → playing(5통 · 3라운드: 단독1 → 동시2 → 동시2; ringing → 케이블 연결 → 정연결/반전 단서/엉뚱) → dawn → ending → 다시 하기
    ===================================================================== */
 
 const $ = (s) => document.querySelector(s);
@@ -355,7 +356,7 @@ const KF = '"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Goth
 const SF = '"Noto Serif CJK KR","Noto Serif KR","AppleMyungjo","Batang",Georgia,serif';
 
 /* =====================================================================
-   1. DATA — 네 회선, 세 통의 전화, 엔딩
+   1. DATA — 네 회선, 다섯 통의 전화(반전 단서 4종), 엔딩
    ===================================================================== */
 const LINES = {
   pier:       { id:'pier',       no:1, name:'부두', en:'PIER',       lamp:0xff7b4d, css:'#ff8f62', bell:[1320, 1580] },
@@ -369,29 +370,34 @@ const KIND_LABEL = { correct:'정연결', twist:'반전 단서', odd:'엉뚱한 
 const CABLE_COLOR = { correct:0xd9bd88, twist:0xc65a41, odd:0xc9a23f, delay:0x7c4a44 };
 const PREVIEW_COLOR = 0xf0b457;
 
-/* v2 — 교환실 메모장: 회선별 역할·인물·연결 근거 (무음에서도 100% 추리 가능) */
+/* v3 — 교환실 메모장: 회선별 역할·인물·연결 근거 (무음에서도 100% 추리 가능) */
 const MEMO = [
-  { id:'pier',       text:'<b>1 부두</b> 막배가 드나들고 짐을 내리는 곳. 안개가 짙으면 뱃길을 밝혀 줄 불빛을 기다린다.' },
-  { id:'bakery',     text:'<b>2 빵집</b> 새벽 빵을 굽는 곳. 밀가루 자루가 떨어지면 새벽 첫차 편으로 받고, 갓 구운 빵도 첫차에 싣는다.' },
-  { id:'lighthouse', text:'<b>3 등대</b> 등대지기가 밤새 불을 지켜 안개 속 뱃길을 밝힌다. 불빛이 흐리면 배들이 들어올 길을 잃는다.' },
+  { id:'pier',       text:'<b>1 부두</b> 막배가 드나들고 짐을 내리는 곳. 안개가 짙으면 뱃길을 밝혀 줄 불빛을 기다리고, 내린 짐 자루는 새벽 첫차에 실어 보낸다.' },
+  { id:'bakery',     text:'<b>2 빵집</b> 새벽 빵을 굽는 곳. 밀가루 자루가 떨어지면 새벽 첫차 편으로 받고, 갓 구운 빵도 첫차에 싣는다. 오븐은 새벽 네 시면 이미 뜨겁다.' },
+  { id:'lighthouse', text:'<b>3 등대</b> 등대지기가 밤새 불을 지켜 안개 속 뱃길을 밝힌다. 불빛이 흐리면 배들도, 안개 속에서 길 잃은 사람들도 제 길을 찾지 못한다.' },
   { id:'station',    text:'<b>4 역전</b> 막차 기관사가 밤을 지키는 플랫폼. 새벽 첫차가 서고, 빵과 짐이 오간다.' },
 ];
-const MEMO_NOTE = '어젯밤 소문 — 등대지기가 부두 창고에 밀가루 자루 두 포대를 내려놨다고 한다. 막차도 안개 때문에 20분 늦출지 모른다.';
+const MEMO_NOTE = '어젯밤 소문 — 등대지기가 부두 창고에 밀가루 자루 두 포대를 내려놨다고 한다. 막차도 안개 때문에 20분 늦출지 모른다. 안개에 묶인 막배 선원들은 오늘 새벽 아침을 못 먹는다고도 한다.';
 
-/* v2 — 벨소리 bandpass 중심(Hz): 회선별 1.3~1.8kHz, Q 2.0 */
+/* v2 — 벨소리 bandpass 중심(Hz): 회선별 1.3~1.8kHz, Q 2.4 */
 const BELL_BAND_MIN = 1340, BELL_BAND_MAX = 1760, BELL_Q = 2.4;
 function bellBandHz(pitches){ return Math.round(clamp(((pitches[0] + pitches[1]) / 2) + 180, BELL_BAND_MIN, BELL_BAND_MAX)); }
 
+/* v3 — 다섯 통의 전화 (02:00 → 05:30)
+   라운드 0: c1 단독
+   라운드 1: c2 + c3 동시 울림 (긴급/보통)
+   라운드 2: c4 + c5 동시 울림 (긴급/보통)
+   반전 단서 4종: c1(부두→빵집 · 밀가루), c2(등대→역전 · 막차), c3(빵집→부두 · 갓 구운 빵), c4(역전→등대 · 플랫폼 불빛) */
 const CALLS = [
   {
-    id:'c1', from:'pier', expected:'lighthouse', clock:137, urgency:'normal', waitMs:0,
+    id:'c1', from:'pier', expected:'lighthouse', clock:125, urgency:'normal', waitMs:0,
     request:'여보세요, 부두예요. 안개 때문에 막배 등불이 안 보여요. 불을 봐야 출항하죠.',
     correct:{
       exchange:[
         { who:'pier', text:'등대지기님, 안개가 너무 짙어요. 막배가 앞을 못 봐요.' },
         { who:'lighthouse', text:'걱정 마세요. 지금 바로 불빛을 부두 쪽으로 돌릴게요.' },
       ],
-      story:'02시 41분 — 등대 불빛이 안개를 뚫자, 막배가 천천히 부두로 미끄러져 들어왔다.',
+      story:'02시 12분 — 등대 불빛이 안개를 뚫자, 막배가 천천히 부두로 미끄러져 들어왔다.',
     },
     twist:{
       to:'bakery', clueId:'flour',
@@ -401,7 +407,7 @@ const CALLS = [
         { who:'bakery', text:'아이고, 그럼 밀가루가 안 오네요… 잠깐! 어젯밤 등대지기님이 부두 창고에 밀가루 자루를 내려놨다던데요?' },
         { who:'pier', text:'맞다, 창고에 두 자루 있어요. 새벽 썰물 때 꺼내면 되겠네요.' },
       ],
-      story:'02시 47분 — 잘못 이어진 선 하나가, 오늘 새벽 빵의 재료를 살려 냈다.',
+      story:'02시 18분 — 잘못 이어진 선 하나가, 오늘 새벽 빵의 재료를 살려 냈다.',
     },
     odd:{
       station:{
@@ -409,19 +415,19 @@ const CALLS = [
           { who:'pier', text:'역전이요? 기차는 아직 안 왔는데…' },
           { who:'station', text:'야간 당직 기관사입니다. 부두 쪽 짐이 있으면 새벽 기차에 실어 보내죠. 메모해 둘게요.' },
         ],
-        story:'02시 53분 — 부두의 짐이 새벽 기차에 실릴지도 모른다는 소문이 조용히 돌았다.',
+        story:'02시 21분 — 부두의 짐이 새벽 기차에 실릴지도 모른다는 소문이 조용히 돌았다.',
       },
     },
   },
   {
-    id:'c2', from:'lighthouse', expected:'pier', clock:178, urgency:'urgent', waitMs:26000,
+    id:'c2', from:'lighthouse', expected:'pier', clock:160, urgency:'urgent', waitMs:26000,
     request:'여보세요, 등대예요. 오늘 밤 안개가 유난히 짙어 불빛이 흐려요. 막배가 천천히 들어오도록, 막배가 정박하는 곳에 미리 알려 주세요.',
     correct:{
       exchange:[
         { who:'lighthouse', text:'부두예요? 안개가 짙어 불빛이 잘 안 보일 거예요. 배들은 천천히 들어오세요.' },
         { who:'pier', text:'알겠습니다! 지금 막배에 신호 보낼게요. 고맙습니다, 등대지기님.' },
       ],
-      story:'03시 52분 — 등대와 부두 사이, 오늘 밤 첫 번째 약속이 오갔다.',
+      story:'02시 48분 — 등대와 부두 사이, 오늘 밤 첫 번째 약속이 오갔다.',
     },
     twist:{
       to:'station', clueId:'train',
@@ -431,7 +437,7 @@ const CALLS = [
         { who:'station', text:'기관사입니다. 마침 잘됐네요 — 안개 때문에 막차는 20분 늦춰 출발하려던 참이었어요. 부두로 가는 손님들이 아직 안개 속이거든요.' },
         { who:'lighthouse', text:'그럼 서로 기다려 주는 거네요. 불빛은 새벽 5시에 가장 밝아집니다.' },
       ],
-      story:'03시 58분 — 서로 다른 두 불빛이, 같은 시각을 약속했다.',
+      story:'02시 56분 — 서로 다른 두 불빛이, 같은 시각을 약속했다.',
     },
     odd:{
       bakery:{
@@ -439,39 +445,104 @@ const CALLS = [
           { who:'lighthouse', text:'빵집이요? 새벽에 불이 켜져 있네요.' },
           { who:'bakery', text:'등대 불빛이 창에 비쳐서 오븐 온도를 맞추고 있었어요. 덕분에 빵이 잘 부풀어요.' },
         ],
-        story:'03시 22분 — 등대 불빛이 빵집 창에 닿았다. 아무도 시키지 않은 일이었다.',
+        story:'02시 52분 — 등대 불빛이 빵집 창에 닿았다. 아무도 시키지 않은 일이었다.',
       },
     },
   },
   {
-    id:'c3', from:'bakery', expected:'station', clock:246, urgency:'normal', waitMs:45000,
+    id:'c3', from:'bakery', expected:'station', clock:185, urgency:'normal', waitMs:45000,
     request:'여보세요, 빵집이에요! 밀가루 자루가 떨어졌는데 새벽 첫차에 실려 온다고 했어요. 갓 구운 새벽 빵도 첫차 편으로 보내야 해요.',
     correct:{
       exchange:[
         { who:'bakery', text:'기관사님, 갓 구운 새벽 빵 다 나왔어요. 오늘은 유난히 부풀었네요.' },
         { who:'station', text:'고맙습니다! 막차 출발 전에 플랫폼에서 제가 받아 두죠.' },
       ],
-      story:'04시 52분 — 빵 냄새가 플랫폼까지 퍼지자, 막차 손님들이 하나둘 웃기 시작했다.',
+      story:'03시 10분 — 빵 냄새가 플랫폼까지 퍼지자, 막차 손님들이 하나둘 웃기 시작했다.',
     },
-    twist:null,
+    twist:{
+      to:'pier', clueId:'bread_run',
+      clue:'뜻밖의 아침 단서 — 「부두로 간 갓 구운 빵, 안개에 묶인 막배 선원들의 새벽」',
+      exchange:[
+        { who:'bakery', text:'부두예요? 막배가 아직 출항을 못 했다고요? 그럼 아침 먹을 것도 없겠네요!' },
+        { who:'pier', text:'맞아요, 안개가 걷힐 때까지 선원들이 꼼짝없이 묶여 있어요. 빵 냄새가 여기까지 오네요.' },
+        { who:'bakery', text:'갓 구운 거 한 바구니 막배로 보내 드릴게요. 출항 전에 뜨끈하게 먹어야죠.' },
+      ],
+      story:'03시 16분 — 첫차에 실을 빵 몇 개가, 안개에 묶인 막배의 아침으로 먼저 건너갔다.',
+    },
     odd:{
-      pier:{
-        exchange:[
-          { who:'bakery', text:'부두예요? 갓 구운 빵 냄새가 안개를 타고 갔나 봐요.' },
-          { who:'pier', text:'여기 배 위에서 다 맡았습니다. 다음엔 빵 좀 부두로 보내 주세요.' },
-        ],
-        story:'04시 34분 — 부두와 빵집 사이, 오늘 밤 두 번째 약속이 생겼다.',
-      },
       lighthouse:{
         exchange:[
           { who:'bakery', text:'등대지기님, 아직 안 주무세요?' },
           { who:'lighthouse', text:'불을 지켜야죠. 창에 비친 빵 냄새에 배가 고파지네요.' },
         ],
-        story:'04시 36분 — 등대지기가 자정 이후 처음으로 웃었다.',
+        story:'03시 13분 — 등대지기가 자정 이후 처음으로 웃었다.',
+      },
+    },
+  },
+  {
+    id:'c4', from:'station', expected:'bakery', clock:250, urgency:'urgent', waitMs:30000,
+    request:'여보세요, 역전이에요. 안개 때문에 막차가 20분 늦어졌어요. 플랫폼에서 기다리는 손님들이 새벽 추위에 떨고 있어요. 뜨끈한 게 나오는 곳에 말을 걸어 주세요.',
+    correct:{
+      exchange:[
+        { who:'station', text:'빵집이죠? 안개 때문에 막차가 20분 늦어졌어요. 플랫폼에서 기다리는 손님들이 얼어붙겠어요.' },
+        { who:'bakery', text:'아이고, 그럼 제가 갓 구운 빵 한 바구니 들고 플랫폼으로 가야겠네요! 막차 오기 전에 도착하게요.' },
+      ],
+      story:'04시 18분 — 플랫폼에 퍼진 갓 구운 빵 냄새에, 막차 손님들의 새벽 추위가 녹았다.',
+    },
+    twist:{
+      to:'lighthouse', clueId:'platform_light',
+      clue:'길을 밝힌 단서 — 「플랫폼을 비춘 등대 불빛, 안개 속 막차 손님들이 길을 찾았다」',
+      exchange:[
+        { who:'station', text:'여보세요, 등대지기님? 막차가 20분 늦어졌는데, 안개가 너무 짙어 손님들이 플랫폼까지 못 찾아와요.' },
+        { who:'lighthouse', text:'그렇군요. 지금 불빛을 역 쪽으로 넘겨 줄게요. 안개 위로 하나씩 걸어오는 게 보일 겁니다.' },
+        { who:'station', text:'불빛이 닿자 안개 속에서 사람들이 하나둘 나타나네요! 고맙습니다, 등대지기님.' },
+      ],
+      story:'04시 26분 — 잘못 이어진 선 하나가, 안개 속 막차 손님들의 길을 밝혔다.',
+    },
+    odd:{
+      pier:{
+        exchange:[
+          { who:'station', text:'여보세요, 부두예요? 막차가 20분 늦어졌다고 전해 왔는데, 거기선 배는 잘 들어오고 있나요?' },
+          { who:'pier', text:'한 척도 못 들어와요. 안개가 너무 짙어서요. 서로 답답한 밤이네요.' },
+        ],
+        story:'04시 22분 — 역전과 부두가 안개 이야기로 잠깐 한숨을 나눴다.',
+      },
+    },
+  },
+  {
+    id:'c5', from:'pier', expected:'station', clock:295, urgency:'normal', waitMs:48000,
+    request:'여보세요, 부두예요. 막배에서 내린 짐 자루가 산더미예요. 안개가 걷히기 전에 새벽 첫차에 실어 보내야 하는데, 기차가 서는 곳에 말을 걸어 주세요.',
+    correct:{
+      exchange:[
+        { who:'pier', text:'기관사님, 막배에서 내린 짐 자루가 산더미예요. 새벽 첫차에 실어 주셔야 해요.' },
+        { who:'station', text:'걱정 마세요. 첫차 출발 전에 화물칸 비워 두겠습니다. 짐을 부두 쪽으로 보내 주세요.' },
+      ],
+      story:'05시 02분 — 막배의 짐 자루가 첫차에 오르자, 부두의 밤이 비로소 가벼워졌다.',
+    },
+    twist:null,
+    odd:{
+      bakery:{
+        exchange:[
+          { who:'pier', text:'빵집이요? 막배에서 내린 짐 자루를 첫차에 실어야 하는데… 혹시 첫차 시간 아세요?' },
+          { who:'bakery', text:'글쎄요, 저도 첫차에 밀가루를 싣느라 정신없어요. 같이 뛰어가 보죠!' },
+        ],
+        story:'04시 58분 — 부두와 빵집이 첫차 시간을 두고 수화기 너머로 셋을 세어 봤다.',
+      },
+      lighthouse:{
+        exchange:[
+          { who:'pier', text:'등대지기님, 짐 자루가 너무 많아서 첫차를 놓칠까 봐 걱정이에요.' },
+          { who:'lighthouse', text:'안개는 새벽 다섯 시에 가장 옅어집니다. 서두르지 않아도 첫차는 기다려 줄 겁니다.' },
+        ],
+        story:'04시 56분 — 등대지기가 짐 자루 이야기에 잠깐 웃었다.',
       },
     },
   },
 ];
+
+/* v3 — 라운드 구성: 단독 1통 → 동시 울림 2통 → 동시 울림 2통 = 총 5통 */
+const ROUNDS = [[0], [1, 2], [3, 4]];
+const TOTAL_CALLS = CALLS.length;          // 5
+const TOTAL_TWIST_CLUES = CALLS.filter((c) => c.twist).length; // 4
 
 /* v2 — 상호배타적 엔딩 판정 (위에서 첫 참인 조건 적용)
    ① 미해결 긴급 통화(지연/만료) 하나라도 → delayed 「지연된 새벽 교대」
@@ -480,12 +551,12 @@ const CALLS = [
 const ENDINGS = {
   delayed: { branch:'delayed', label:'지연된 새벽 교대', title:'지연된 새벽 교대',
     story:[
-      '새벽 5시 40분. 대기 시간을 넘긴 전화가 끊겨 나갔다. 수화기 너머로 “여보세요?” 하는 소리가 한 번, 그리고 고요. 교환대에는 붉은 지연 점이 하나 남았다.',
+      '새벽 5시 30분. 대기 시간을 넘긴 전화가 끊겨 나갔다. 수화기 너머로 “여보세요?” 하는 소리가 한 번, 그리고 고요. 교환대에는 붉은 지연 점이 하나 남았다.',
       '그래도 나머지 선은 제 길을 찾았고, 늦은 교대 벨이 울린다. 수첩에는 이렇게 적혀 있다. “끊긴 선은 내일 첫 통으로 다시 걸자.”',
     ] },
   crossedTwist: { branch:'crossed', label:'엇갈린 인연의 교대 · 반전 단서 포함', title:'엇갈린 인연의 교대',
     story:[
-      '교환수는 한 번, 부른 곳과 다른 곳으로 선을 이어 줬다. 보통이라면 틀린 연결. 그런데 그 선을 따라 마을이 한 뼘 더 가까워졌다. 창밖이 주황빛으로 물들고, 비가 그친다.',
+      '교환수는 몇 번, 부른 곳과 다른 곳으로 선을 이어 줬다. 보통이라면 틀린 연결. 그런데 그 선을 따라 마을이 한 뼘 더 가까워졌다. 창밖이 주황빛으로 물들고, 비가 그친다.',
       '수첩에는 이렇게 적혀 있다. “틀린 선이 아니었다. 아직 이름이 없던 인연이었다.”',
     ] },
   crossedOdd: { branch:'crossed', label:'엇갈린 인연의 교대 · 엉뚱한 연결', title:'엇갈린 인연의 교대',
@@ -495,7 +566,7 @@ const ENDINGS = {
     ] },
   perfect: { branch:'perfect', label:'완벽한 새벽 교대', title:'완벽한 새벽 교대',
     story:[
-      '등대 불빛이 막배를 부두로 이끌었고, 갓 구운 빵은 막차에 실렸다. 세 통 모두 부른 곳과 맞는 곳으로 이어졌다. 지연도, 다시 걸 오연결도 없이 새벽 교대가 찾아왔다.',
+      '등대 불빛이 막배를 부두로 이끌었고, 갓 구운 빵은 막차에 실렸고, 막배의 짐 자루는 새벽 첫차에 올랐다. 다섯 통 모두 부른 곳과 맞는 곳으로 이어졌다. 지연도, 다시 걸 오연결도 없이 새벽 교대가 찾아왔다.',
       '교환대의 램프가 하나씩 잠이 든다. 수첩에는 한 줄만 적혀 있다. “오늘 밤, 무사고.”',
     ] },
 };
@@ -521,7 +592,7 @@ const state = {
   ringPulse: { pier: 0, bakery: 0, lighthouse: 0, station: 0 },
   ringOnAt: { pier: -1e9, bakery: -1e9, lighthouse: -1e9, station: -1e9 },
   ringIdx: 0, recentDelay: null, lastReject: null, rejectTimers: {},
-  clockMin: 137, clockTargetMin: 137,
+  clockMin: 125, clockTargetMin: 125,
   endingKey: null, endingBranch: null,
   folded: false, memoOpen: false, springTauMs: 70,
   ptrSm: { x: -1, y: -1, init: false },
@@ -1067,7 +1138,8 @@ lampGroup.add(lampShade);
 const shadeMat = new THREE.MeshStandardMaterial({ color: 0x6f5530, roughness: 0.45, metalness: 0.5, emissive: 0x3a2408, emissiveIntensity: 0.55, side: THREE.DoubleSide });
 lampShade.add(new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.215, 0.23, 24, 1, true), shadeMat));
 const bulbMat = new THREE.MeshStandardMaterial({ color: 0xffe6b8, emissive: 0xffd28a, emissiveIntensity: 2.6, roughness: 0.3 });
-lampShade.add(sph(0.07, bulbMat, 0, -0.04, 0, 16));
+const bulbMesh = sph(0.07, bulbMat, 0, -0.04, 0, 16);
+lampShade.add(bulbMesh);
 const lampHalo = makeHalo(0xffc27a, 0, -0.05, 0, 1.25, 0.55);
 lampShade.add(lampHalo);
 lampLight = new THREE.PointLight(0xffb45c, 5.4, 9, 2);
@@ -1140,6 +1212,170 @@ clockMin.add(box(0.016, 0.17, 0.01, M.bakelite, 0, 0.075, 0));
 // soft contact shadows on the desk under phone & mug
 world.add(box(0.9, 0.003, 0.6, shadowMat.clone(), -1.88, 1.0925, 0.66));
 world.add(box(0.4, 0.003, 0.3, shadowMat.clone(), 1.05, 1.0925, 0.62));
+
+/* =====================================================================
+   6.9 v3 — Meshy 6 Lite 소품 3종 (GLB 로드·정규화·버텍스 컬러 재음영)
+   교환대 본체(소켓 4개·램프·케이블)는 절차적 도형 그대로 — 앵커 불변.
+   GLB가 없거나 로드에 실패하면 기존 절차적 phone/chair/lampGroup이 그대로 남는다.
+   ===================================================================== */
+const PROP_DEFS = [
+  { id:'phone', file:'./assets/vintage_rotary_phone.glb', targetH:0.30, pos:[-1.88, 1.091, 0.64], rotY:0.46, hide:() => { phone.visible = false; } },
+  { id:'chair', file:'./assets/swivel_desk_chair.glb',   targetH:1.04, pos:[-1.52, 0.0,   1.18], rotY:0.62, hide:() => { chair.visible = false; } },
+  { id:'lamp',  file:'./assets/desk_lamp.glb',           targetH:0.76, pos:[ 2.04, 1.091, 0.56], rotY:-0.55, hide:() => { lampGroup.visible = false; } },
+];
+const propEntries = {};
+PROP_DEFS.forEach((d) => { propEntries[d.id] = { id:d.id, file:d.file, status:'pending', source:'procedural', tris:0, rawTris:0, bytes:0, size:[0,0,0], error:null }; });
+const propStatus = {
+  settled: false,
+  snapshot() {
+    return {
+      settled: this.settled,
+      items: PROP_DEFS.map((d) => {
+        const e = propEntries[d.id];
+        return { id:e.id, file:e.file, status:e.status, source:e.source, tris:e.tris, rawTris:e.rawTris, bytes:e.bytes, size:e.size.map((v) => +v.toFixed(3)), error:e.error };
+      }),
+    };
+  },
+};
+const propGlowAnchor = new THREE.Group(); world.add(propGlowAnchor); let propGlowReady = false;
+const gltfLoader = new GLTFLoader();
+
+function countTris(root) {
+  let tris = 0;
+  root.traverse((o) => { if (o.isMesh && o.geometry) { const g = o.geometry; tris += g.index ? g.index.count / 3 : (g.attributes.position ? g.attributes.position.count / 3 : 0); } });
+  return Math.round(tris);
+}
+function normalizeProp(root, targetH) {
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const s = targetH / Math.max(1e-5, size.y);
+  const holder = new THREE.Group();
+  root.scale.setScalar(s);
+  root.position.set(-center.x * s, -box.min.y * s, -center.z * s);
+  holder.add(root);
+  holder.updateMatrixWorld(true);
+  return { holder, scaledSize: size.clone().multiplyScalar(s) };
+}
+/* 단색 매트/베이클라이트 톤: 기존 교환대(올리브·브라스·월넛) 팔레트에 맞게 면별 버텍스 컬러 재음영 */
+function paintProp(root, spec) {
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root);
+  const minY = box.min.y, H = Math.max(1e-5, box.max.y - box.min.y);
+  const baseC = new THREE.Color(spec.base), darkC = new THREE.Color(spec.dark), accC = new THREE.Color(spec.accent || spec.base);
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), ab = new THREE.Vector3(), ac = new THREE.Vector3(), n = new THREE.Vector3(), cen = new THREE.Vector3();
+  let faceIdx = 0;
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry;
+    geo.computeVertexNormals();
+    const pos = geo.attributes.position;
+    const colors = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i += 3) {
+      a.fromBufferAttribute(pos, i); b.fromBufferAttribute(pos, i + 1); c.fromBufferAttribute(pos, i + 2);
+      ab.subVectors(b, a); ac.subVectors(c, a); n.crossVectors(ab, ac).normalize();
+      cen.copy(a).add(b).add(c).multiplyScalar(1 / 3);
+      const hf = (cen.y - minY) / H;
+      let col = baseC;
+      const picked = spec.pick ? spec.pick(cen, n, hf) : null;
+      if (picked === 'dark') col = darkC; else if (picked === 'accent') col = accC; else if (picked && picked.isColor) col = picked;
+      const j = 0.93 + 0.12 * ((((faceIdx++) * 2654435761) >>> 0) % 1000) / 1000;
+      for (let k = 0; k < 3; k++) { colors[(i + k) * 3] = col.r * j; colors[(i + k) * 3 + 1] = col.g * j; colors[(i + k) * 3 + 2] = col.b * j; }
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    o.geometry = geo;
+    o.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: spec.roughness ?? 0.55, metalness: spec.metalness ?? 0.2, flatShading: true });
+    o.castShadow = false; o.receiveShadow = false;
+  });
+}
+
+/* 팔레트: 베이클라이트(#2c2823·#3a342e) · 브라스(#b28c4c) · 월넛(#4b301c·#6a4526) */
+const PROP_PAINT = {
+  phone: { base:0x322c26, dark:0x1e1a17, accent:0xb28c4c, roughness:0.42, metalness:0.24,
+    pick: (cen, n, hf) => {
+      if (hf < 0.10) return 'dark';                              // 바닥 받침
+      if (n.y > 0.72 && hf > 0.30 && hf < 0.86) return 'accent'; // 다이얼·거치대 상면 브라스 감
+      return null;
+    } },
+  chair: { base:0x6a4526, dark:0x3d2716, accent:0xb28c4c, roughness:0.62, metalness:0.14,
+    pick: (cen, n, hf) => {
+      if (hf < 0.20) return 'dark';                              // 캐스터·다리 받침
+      if (hf >= 0.20 && hf < 0.32) return 'accent';              // 중앙 스위블 기둥 브라스
+      return null;
+    } },
+  lamp: { base:0x6f5530, dark:0x3d2c18, accent:0xb28c4c, roughness:0.42, metalness:0.55,
+    pick: (cen, n, hf) => {
+      if (hf < 0.14) return 'dark';                              // 무게추 베이스
+      if (hf > 0.42 && hf < 0.62) return 'accent';               // 구부러진 목대 브라스
+      return null;
+    } },
+};
+
+async function loadProp(def) {
+  const e = propEntries[def.id];
+  try {
+    const gl = await gltfLoader.loadAsync(def.file);
+    const root = gl.scene;
+    const rawTris = countTris(root);
+    const norm = normalizeProp(root, def.targetH);
+    paintProp(root, PROP_PAINT[def.id]);
+    const wrap = new THREE.Group();
+    wrap.position.set(def.pos[0], def.pos[1], def.pos[2]); wrap.rotation.y = def.rotY || 0;
+    wrap.add(norm.holder);
+    world.add(wrap);
+    def.hide();
+    e.status = 'loaded'; e.source = 'glb'; e.tris = rawTris; e.rawTris = rawTris;
+    e.size = [norm.scaledSize.x, norm.scaledSize.y, norm.scaledSize.z];
+    // 책상 스탠드: 갓 안쪽에서 기존 따뜻한 호박색 PointLight가 퍼지도록 앵커를 옮긴다
+    if (def.id === 'lamp') {
+      wrap.updateMatrixWorld(true);
+      const wb = new THREE.Box3().setFromObject(wrap);
+      const topY = wb.min.y + (wb.max.y - wb.min.y) * 0.70;
+      let sx = 0, sz = 0, cnt = 0, domeMinY = Infinity, domeMaxY = -Infinity;
+      const v = new THREE.Vector3();
+      root.traverse((o) => {
+        if (!o.isMesh) return;
+        const pos = o.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
+          if (v.y >= topY) { sx += v.x; sz += v.z; cnt++; if (v.y < domeMinY) domeMinY = v.y; if (v.y > domeMaxY) domeMaxY = v.y; }
+        }
+      });
+      const ax = cnt ? sx / cnt : wrap.position.x, az = cnt ? sz / cnt : wrap.position.z;
+      propGlowAnchor.position.set(ax, (domeMinY + domeMaxY) / 2 - 0.05, az);
+      propGlowAnchor.rotation.set(0, 0, 0.18);
+      if (!propGlowReady) {
+        propGlowAnchor.add(bulbMesh); bulbMesh.position.set(0, 0.0, 0); bulbMesh.scale.setScalar(0.95);
+        propGlowAnchor.add(lampHalo); lampHalo.position.set(0, -0.01, 0);
+        propGlowAnchor.add(lampLight); lampLight.position.set(0, -0.02, 0);
+        propGlowAnchor.add(lampCone); lampCone.position.set(0, -0.30, 0);
+        propGlowReady = true;
+      }
+      e.glowAnchor = propGlowAnchor.position.toArray().map((q) => +q.toFixed(3));
+    }
+  } catch (err) {
+    e.status = 'fallback'; e.source = 'procedural'; e.error = String((err && err.message) || err).slice(0, 160);
+    console.warn('[prop fallback]', def.id, e.error);
+  }
+}
+const PROPS_ENABLED = false; // 소품 GLB(assets/props_manifest.json) 배포 시 true · 절차 도형만 배포할 때 false
+const propsReady = (async () => {
+  // 소품 매니페스트가 있을 때만 GLB를 요청한다 (없으면 절차 도형만으로 조용히 동작)
+  let enabled = new Set();
+  if (PROPS_ENABLED) {
+    try {
+      const res = await fetch('./assets/props_manifest.json', { cache: 'no-store' });
+      if (res.ok) { const man = await res.json(); enabled = new Set((man.props || []).map((p) => String(p.file || '').replace(/^\.\//, ''))); }
+    } catch (_) {}
+  }
+  await Promise.all(PROP_DEFS.map(async (def) => {
+    if (!enabled.has(def.file.replace(/^\.\//, ''))) { propEntries[def.id].status = 'procedural'; return; }
+    await loadProp(def);
+  }));
+  propStatus.settled = true;
+  return propStatus.snapshot();
+})();
 
 /* =====================================================================
    7. CABLE SYSTEM (3D patch cables — TubeGeometry + plugs)
@@ -1746,7 +1982,10 @@ function expireCall(p) {
   Sound.dropTone();
   if (state.selected === call.from) { state.selected = null; state.dragging = false; clearPreview(); press = null; }
   if (state.focus === p.ci) state.focus = state.pending.length ? state.pending[0].ci : null;
-  if (!state.pending.length) { beginDawn(); return; }
+  if (!state.pending.length) {
+    if (state.round < ROUNDS.length - 1) { startRound(state.round + 1); return; }
+    beginDawn(); return;
+  }
   showRingingUI();
   updateHud();
 }
@@ -1814,8 +2053,8 @@ function showResultUI(res) {
   ui.capFold.hidden = false; ui.capFold.setAttribute('aria-pressed', 'false'); ui.capFold.textContent = '기록 접기';
   ui.miniLink.hidden = false;
   const resolved = state.connections.length + state.delays.length + 1;
-  const remainCalls = state.pending.length + (res.ci === 0 ? 2 : 0);
-  ui.miniLink.innerHTML = `<i style="background:${dotCol};color:${dotCol}"></i><span>${KIND_LABEL[res.kind]} · 처리 ${resolved}/3${state.delays.length ? ` · 지연 ${state.delays.length}` : ''}</span><span class="mk">${remainCalls ? `남은 통 ${remainCalls}` : '마지막 통'}</span>`;
+  const remainCalls = Math.max(0, TOTAL_CALLS - resolved);
+  ui.miniLink.innerHTML = `<i style="background:${dotCol};color:${dotCol}"></i><span>${KIND_LABEL[res.kind]} · 처리 ${resolved}/${TOTAL_CALLS}${state.delays.length ? ` · 지연 ${state.delays.length}` : ''}</span><span class="mk">${remainCalls ? `남은 통 ${remainCalls}` : '마지막 통'}</span>`;
   ui.capText.style.display = 'none'; ui.capText.innerHTML = '';
   ui.capHint.style.display = 'none'; ui.capHint.textContent = '';
   ui.capExchange.style.display = ''; ui.capExchange.innerHTML = '';
@@ -1837,7 +2076,7 @@ function showResultUI(res) {
   lineEls.forEach((el) => { timers.push(setTimeout(() => el.classList.add('on'), t)); t += 680; });
   timers.push(setTimeout(() => narr.classList.add('on'), t)); t += 600;
   if (res.clue) { timers.push(setTimeout(() => { ui.clueCard.textContent = '✦ ' + res.clue; ui.clueCard.className = 'on'; }, t)); t += 620; }
-  const noMore = state.pending.length === 0 && res.ci !== 0;
+  const noMore = state.pending.length === 0 && state.round === ROUNDS.length - 1;
   let acts;
   if (res.kind === 'correct') {
     acts = `<button type="button" class="btn sm" data-act="${noMore ? 'finish' : 'next'}">${noMore ? '새벽 맞이하기' : '다음 통 받기'}</button>`;
@@ -1857,15 +2096,12 @@ function startRound(round) {
   state.round = round; state.phase = 'ringing'; syncPhase();
   state.result = null; state.selected = null; state.dragging = false; state.hoverTarget = null; press = null;
   clearPreview();
-  if (round === 0) {
-    state.pending = [{ ci: 0, total: 0, left: 0, held: false }];
-    state.focus = 0;
-    state.clockTargetMin = CALLS[0].clock;
-  } else {
-    state.pending = [1, 2].map((ci) => ({ ci, total: CALLS[ci].waitMs, left: CALLS[ci].waitMs, held: false }));
-    state.focus = 1; // 긴급한 등대 통화를 먼저 보여 준다
-    state.clockTargetMin = CALLS[1].clock;
-  }
+  const cis = ROUNDS[round];
+  state.pending = cis.map((ci) => ({ ci, total: CALLS[ci].waitMs || 0, left: CALLS[ci].waitMs || 0, held: false }));
+  // 동시 울림이면 긴급한 통화를 먼저 보여 준다
+  const urgentCi = cis.find((ci) => CALLS[ci].urgency === 'urgent');
+  state.focus = urgentCi !== undefined ? urgentCi : cis[0];
+  state.clockTargetMin = CALLS[state.focus].clock;
   state.ringIdx = 0; Sound.nextRingAt = 0;
   LINE_ORDER.forEach((id) => { state.ringOnAt[id] = -1e9; });
   showRingingUI();
@@ -1930,11 +2166,13 @@ function acceptResult() {
   updateHud();
   if (state.pending.length > 0) {
     state.phase = 'ringing'; syncPhase();
-    state.focus = state.pending[0].ci;
+    const pf = state.pending[0];
+    state.focus = pf.ci;
+    if (CALLS[pf.ci].clock > state.clockTargetMin) state.clockTargetMin = CALLS[pf.ci].clock;
     Sound.nextRingAt = 0; state.ringIdx = 0;
     showRingingUI();
-  } else if (r.ci === 0) {
-    startRound(1); // 단독 1통을 마치면 두 회선이 동시에 울리는 구간으로
+  } else if (state.round < ROUNDS.length - 1) {
+    startRound(state.round + 1); // 라운드의 통을 모두 마치면 다음 라운드(동시 울림)로
   } else {
     beginDawn();
   }
@@ -1976,13 +2214,15 @@ function buildEndingLog() {
   return rows.join('');
 }
 function showEndingUI(E) {
-  ui.endingKicker.textContent = '새벽 5시 40분 · 교대 시간';
+  ui.endingKicker.textContent = '새벽 5시 30분 · 교대 시간';
   ui.endingTitle.textContent = E.title;
   ui.endingStory.innerHTML = E.story.map((p) => `<p>${esc(p)}</p>`).join('');
-  if (state.clues.length) {
-    ui.endingClues.className = 'on';
-    ui.endingClues.innerHTML = `<div class="t">오늘 밤 챙긴 단서 ${state.clues.length}</div>` + state.clues.map((c) => `<div>✦ ${esc(c.text)}</div>`).join('');
-  } else { ui.endingClues.className = ''; ui.endingClues.innerHTML = ''; }
+  // v3: 엔딩 카드에 항상 "반전 단서 N/4 수집" 표시
+  ui.endingClues.className = 'on';
+  const clueCount = `${state.clues.length}/${TOTAL_TWIST_CLUES}`;
+  ui.endingClues.innerHTML = `<div class="t">오늘 밤 반전 단서 ${clueCount} 수집</div>` + (state.clues.length
+    ? state.clues.map((c) => `<div>✦ ${esc(c.text)}</div>`).join('')
+    : `<div>이번 밤에는 챙긴 반전 단서가 없었습니다.</div>`);
   if (state.corrections > 0) {
     ui.endingNote.className = 'on';
     ui.endingNote.textContent = `↺ 정정 ${state.corrections}회 — 플러그를 빼고 다시 걸어 제자리를 찾았습니다.`;
@@ -2004,7 +2244,7 @@ function resetNight() {
   state.folded = false; captionCard.classList.remove('folded');
   state.endingKey = null; state.endingBranch = null;
   state.attempts = { invalid: 0, self: 0, retries: 0, correct: 0, twist: 0, odd: 0, delays: 0, holds: 0 };
-  state.dawnT = 0; state.clockMin = 137; state.clockTargetMin = 137; state.ringing = null;
+  state.dawnT = 0; state.clockMin = 125; state.clockTargetMin = 125; state.ringing = null;
   state.ptrSm.init = false;
   setMemoOpen(false);
   ui.delayNote.hidden = true; ui.delayNote.textContent = '';
@@ -2033,7 +2273,7 @@ function beginDawn() {
   ui.dualPanel.hidden = true;
   setStage('dawn');
   state.dawnStart = nowMs(); state.dawnT = 0;
-  state.clockTargetMin = 340;
+  state.clockTargetMin = 330;
   Sound.dawnBegin();
   updateHud();
 }
@@ -2248,6 +2488,8 @@ function snapshot() {
   const dpVisible = !ui.dualPanel.hidden;
   return {
     stage: state.stage, phase: state.phase, callIndex: state.callIndex, round: state.round, ringing: state.ringing,
+    rounds: ROUNDS.map((r) => r.slice()), roundCount: ROUNDS.length, totalCalls: TOTAL_CALLS, totalTwistClues: TOTAL_TWIST_CLUES,
+    props: propStatus.snapshot(),
     pending: state.pending.map((p) => ({ ci: p.ci, from: CALLS[p.ci].from, urgency: CALLS[p.ci].urgency, total: p.total, left: +p.left.toFixed(0), held: p.held })),
     focus: state.focus, ringingLines: state.pending.map((p) => CALLS[p.ci].from),
     delays: state.delays.map((d) => ({ ...d })), corrections: state.corrections, correctionByCi: { ...state.correctionByCi },
@@ -2292,7 +2534,7 @@ function snapshot() {
     },
     hint: ui.hintText.textContent,
     ending: {
-      title: ui.endingTitle.textContent, story: ui.endingStory.textContent, clues: ui.endingClues.textContent, note: ui.endingNote.textContent,
+      title: ui.endingTitle.textContent, story: ui.endingStory.textContent, clues: ui.endingClues.textContent, clueCount: state.clues.length, note: ui.endingNote.textContent,
       log: Array.from(ui.endingLog.querySelectorAll('.logRow')).map((r) => r.textContent),
       logKinds: Array.from(ui.endingLog.querySelectorAll('.logRow')).map((r) => r.dataset.kind),
       visible: document.body.dataset.stage === 'ending',
@@ -2331,7 +2573,7 @@ function animate() {
     state.perf.lowered = true;
     applySize();
   }
-  if (state.stage === 'loading' && state.perf.frames >= 3) { setStage('intro'); syncPhase(); }
+  if (state.stage === 'loading' && state.perf.frames >= 3 && propStatus.settled) { setStage('intro'); syncPhase(); }
 
   if (state.stage === 'dawn') {
     const tD = clamp((t - state.dawnStart) / 4600, 0, 1);
@@ -2380,7 +2622,7 @@ function animate() {
   }
 
   renderer.render(scene, camera);
-  if (state.perf.frames >= 4 && !window.__operator.ready) window.__operator.ready = true;
+  if (state.perf.frames >= 4 && propStatus.settled && !window.__operator.ready) window.__operator.ready = true;
 }
 
 /* =====================================================================
@@ -2395,6 +2637,7 @@ window.__operator = {
   ready: false,
   THREE, renderer, scene, camera, world, sockets, hots, lampRefs, Sound, camRig,
   state, LINES, CALLS, ENDINGS, MEMO, MEMO_NOTE, LINE_ORDER, SOCKET_X, KIND_LABEL, CABLE_COLOR,
+  ROUNDS, TOTAL_CALLS, TOTAL_TWIST_CLUES, propStatus, propEntries, propGlowAnchor, propsReady,
   constants: { SPRING_TAU_MS: 70, BELL_BAND_MIN, BELL_BAND_MAX, BELL_Q, REJECT_MS: 240, HOLD_DRAIN_RATE: 0.35 },
   api: {
     start: startGame, connect: attemptConnect, accept: acceptResult, retry: retryResult, replay: replayNight,

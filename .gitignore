@@ -1,2 +1,10 @@
-qa.py
+# 배포 저장소에서 제외 (공개 저장소에는 index.html·assets/*.glb·vendor·README만)
+assets/raw/
 _preview/
+concept/
+qa.py
+tools/
+*.bak
+*.log
+__pycache__/
+.DS_Store
