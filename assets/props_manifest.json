@@ -1,0 +1,43 @@
+{
+ "props": [
+  {
+   "id": "phone",
+   "file": "assets/vintage_rotary_phone.glb",
+   "raw_file": "assets/raw/vintage_rotary_phone.raw.glb",
+   "raw_tris": 119110,
+   "tris": 8000,
+   "ratio": 0.0672,
+   "raw_verts": 59555,
+   "verts": 4000,
+   "raw_bytes": 2144764,
+   "bytes": 192912,
+   "target": 8000
+  },
+  {
+   "id": "chair",
+   "file": "assets/swivel_desk_chair.glb",
+   "raw_file": "assets/raw/swivel_desk_chair.raw.glb",
+   "raw_tris": 84840,
+   "tris": 10000,
+   "ratio": 0.1179,
+   "raw_verts": 42396,
+   "verts": 4986,
+   "raw_bytes": 1527616,
+   "bytes": 240576,
+   "target": 10000
+  },
+  {
+   "id": "lamp",
+   "file": "assets/desk_lamp.glb",
+   "raw_file": "assets/raw/desk_lamp.raw.glb",
+   "raw_tris": 66198,
+   "tris": 8000,
+   "ratio": 0.1208,
+   "raw_verts": 33095,
+   "verts": 3996,
+   "raw_bytes": 1192300,
+   "bytes": 192816,
+   "target": 8000
+  }
+ ]
+}
