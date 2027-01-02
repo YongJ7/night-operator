@@ -1219,11 +1219,12 @@ world.add(box(0.4, 0.003, 0.3, shadowMat.clone(), 1.05, 1.0925, 0.62));
    GLB가 없거나 로드에 실패하면 기존 절차적 phone/chair/lampGroup이 그대로 남는다.
    ===================================================================== */
 const PROP_DEFS = [
-  { id:'phone', file:'./assets/vintage_rotary_phone.glb', targetH:0.30, pos:[-1.88, 1.091, 0.64], rotY:0.46, hide:() => { phone.visible = false; } },
-  { id:'chair', file:'./assets/swivel_desk_chair.glb',   targetH:1.04, pos:[-1.52, 0.0,   1.18], rotY:0.62, hide:() => { chair.visible = false; } },
-  { id:'lamp',  file:'./assets/desk_lamp.glb',           targetH:0.76, pos:[ 2.04, 1.091, 0.56], rotY:-0.55, hide:() => { lampGroup.visible = false; } },
+  { id:'phone', file:'./assets/vintage_rotary_phone.glb', targetH:0.25, pos:[-1.86, 1.091, 0.50], rotY:0.62, hide:() => { phone.visible = false; } },
+  { id:'chair', file:'./assets/swivel_desk_chair.glb',   targetH:0.94, pos:[-1.60, 0.0,   1.06], rotY:0.62, hide:() => { chair.visible = false; } },
+  { id:'lamp',  file:'./assets/desk_lamp.glb',           targetH:0.58, pos:[ 2.08, 1.091, 0.60], rotY:-0.55, hide:() => { lampGroup.visible = false; } },
 ];
 const propEntries = {};
+const propWraps = {};
 PROP_DEFS.forEach((d) => { propEntries[d.id] = { id:d.id, file:d.file, status:'pending', source:'procedural', tris:0, rawTris:0, bytes:0, size:[0,0,0], error:null }; });
 const propStatus = {
   settled: false,
@@ -1292,13 +1293,13 @@ function paintProp(root, spec) {
 
 /* 팔레트: 베이클라이트(#2c2823·#3a342e) · 브라스(#b28c4c) · 월넛(#4b301c·#6a4526) */
 const PROP_PAINT = {
-  phone: { base:0x322c26, dark:0x1e1a17, accent:0xb28c4c, roughness:0.42, metalness:0.24,
+  phone: { base:0x322c26, dark:0x1e1a17, accent:0x8f6c34, roughness:0.46, metalness:0.22,
     pick: (cen, n, hf) => {
       if (hf < 0.10) return 'dark';                              // 바닥 받침
-      if (n.y > 0.72 && hf > 0.30 && hf < 0.86) return 'accent'; // 다이얼·거치대 상면 브라스 감
+      if (n.y > 0.86 && hf > 0.32 && hf < 0.52) return 'accent'; // 다이얼 상면만 브라스
       return null;
     } },
-  chair: { base:0x6a4526, dark:0x3d2716, accent:0xb28c4c, roughness:0.62, metalness:0.14,
+  chair: { base:0x6a4526, dark:0x3d2716, accent:0x9a7a3e, roughness:0.78, metalness:0.06,
     pick: (cen, n, hf) => {
       if (hf < 0.20) return 'dark';                              // 캐스터·다리 받침
       if (hf >= 0.20 && hf < 0.32) return 'accent';              // 중앙 스위블 기둥 브라스
@@ -1324,6 +1325,7 @@ async function loadProp(def) {
     wrap.position.set(def.pos[0], def.pos[1], def.pos[2]); wrap.rotation.y = def.rotY || 0;
     wrap.add(norm.holder);
     world.add(wrap);
+    propWraps[def.id] = wrap;
     def.hide();
     e.status = 'loaded'; e.source = 'glb'; e.tris = rawTris; e.rawTris = rawTris;
     e.size = [norm.scaledSize.x, norm.scaledSize.y, norm.scaledSize.z];
@@ -1359,7 +1361,7 @@ async function loadProp(def) {
     console.warn('[prop fallback]', def.id, e.error);
   }
 }
-const PROPS_ENABLED = false; // 소품 GLB(assets/props_manifest.json) 배포 시 true · 절차 도형만 배포할 때 false
+const PROPS_ENABLED = true; // 소품 GLB(assets/props_manifest.json) 배포 시 true · 절차 도형만 배포할 때 false
 const propsReady = (async () => {
   // 소품 매니페스트가 있을 때만 GLB를 요청한다 (없으면 절차 도형만으로 조용히 동작)
   let enabled = new Set();
@@ -2645,7 +2647,8 @@ window.__operator = {
   ready: false,
   THREE, renderer, scene, camera, world, sockets, hots, lampRefs, Sound, camRig,
   state, LINES, CALLS, ENDINGS, MEMO, MEMO_NOTE, LINE_ORDER, SOCKET_X, KIND_LABEL, CABLE_COLOR,
-  ROUNDS, TOTAL_CALLS, TOTAL_TWIST_CLUES, propStatus, propEntries, propGlowAnchor, propsReady,
+  ROUNDS, TOTAL_CALLS, TOTAL_TWIST_CLUES, propStatus, propEntries, propWraps, propGlowAnchor, propsReady,
+  proceduralProps: { phone, chair, lampGroup },
   constants: { SPRING_TAU_MS: 70, BELL_BAND_MIN, BELL_BAND_MAX, BELL_Q, REJECT_MS: 240, HOLD_DRAIN_RATE: 0.35 },
   api: {
     start: startGame, connect: attemptConnect, accept: acceptResult, retry: retryResult, replay: replayNight,

@@ -12,7 +12,7 @@ v3에서 넓힌 것:
 - **소품 3종** — `assets/vintage_rotary_phone.glb`(다이얼 전화기) · `assets/swivel_desk_chair.glb`(회전의자) · `assets/desk_lamp.glb`(책상 스탠드). 로컬 `vendor/GLTFLoader.js`로 로드해 베이클라이트/브라스/월넛 팔레트의 **면별 버텍스 컬러**로 재음영, 책상 스탠드 갓 아래로 기존 호박색 `PointLight`를 옮겨 배치.
   **교환대 본체(소켓 4개·램프·케이블 좌표계)는 v2의 절차적 도형 그대로** — 앵커 정합성 100% 보존. GLB가 없거나 로드에 실패하면 기존 절차적 phone/chair/lampGroup이 그대로 남는 폴백을 갖는다.
 
-> **Meshy 상태 (v3)**: 소품 3종 생성 직전에 브라우저 도구가 `energy_exhausted — usage credits are used up`로 차단되어 **Meshy 생성·다운로드 0회**(무료 다운로드 잔여 4회 그대로)로 남았다. 컨셉 이미지 3장(`concept/phone_concept.png`·`chair_concept.png`·`lamp_concept.png`)과 생성·경량화 파이프라인(`tools/decimate_props.py`, `vendor/GLTFLoader.js`, `index.html`의 소품 로더·폴백)은 준비되어 있고, 브라우저 도구가 풀리면 바로 3소품을 만들어 배포에 추가하면 된다. 현재 배포본은 **절차적 도형 폴백**으로 동작한다. Z-Axis 제출 폼·`projects/horong-xr/`는 건드리지 않았다.
+> **Meshy 상태 (v3)**: 2027-01-02 브라우저 도구가 복구되어 **Meshy 6 Lite(무텍스처·CC BY 4.0·높은 디테일·포즈 끔)로 컨셉 이미지 3장을 이미지→3D 생성·다운로드**했다(생성당 10크레딧: 80→50, 무료 다운로드 한도 x4→x1 — **예비 1회는 남겨 둠**). 현재 배포본은 절차 도형이 아니라 **실제 GLB 3종**을 로드한다(절차 도형은 폴백으로만 남음). Z-Axis 제출 폼·`projects/horong-xr/`는 건드리지 않았다.
 
 ## 실행
 
@@ -87,23 +87,31 @@ python3 tools/decimate_props.py
 
 | 자산 | 프롬프트/컨셉 | 생성 결과 (raw) | 경량화 (`assets/`) | 크레딧 | 다운로드 한도 |
 |---|---|---|---|---|---|
-| vintage_rotary_phone | `concept/phone_concept.png` (1970s rotary dial telephone, chunky bakelite silhouette) | 미생성 (브라우저 도구 `energy_exhausted`) | — | 80 (변동 없음) | x4 (변동 없음) |
-| swivel_desk_chair | `concept/chair_concept.png` (1970s wooden swivel chair, caster base) | 미생성 | — | 80 | x4 |
-| desk_lamp | `concept/lamp_concept.png` (three.js 로컬 렌더 — 1970s dome desk lamp) | 미생성 | — | 80 | x4 |
+| vintage_rotary_phone | `concept/phone_concept.png` (1970s rotary dial telephone, chunky bakelite silhouette) | 119,110 tris / 59,555 verts / 2,094 KB | 8,000 tris / 188 KB (6.7%) | 80→70 | x4→x3 |
+| swivel_desk_chair | `concept/chair_concept.png` (1970s wooden swivel chair, caster base) | 84,840 tris / 42,396 verts / 1,492 KB | 10,000 tris / 235 KB (11.8%) | 70→60 | x3→x2 |
+| desk_lamp | `concept/lamp_concept.png` (three.js 로컬 렌더 — 1970s dome desk lamp) | 66,198 tris / 33,095 verts / 1,164 KB | 8,000 tris / 188 KB (12.1%) | 60→**50** | x2→**x1** |
+
+- 세 소품 모두 단일 메시·무텍스처. 화면 동시 지오메트리 34,142 tris · 드로우콜 185(데스크톱 1280×720 기준).
+- 배치(튜닝 후): 전화기 0.25m `(-1.86, 1.091, 0.50)` rotY 0.62 · 의자 0.94m `(-1.60, 0, 1.06)` rotY 0.62 · 스탠드 0.58m `(2.08, 1.091, 0.60)` rotY −0.55. 앵커는 원본 컨셉보다 조금씩 조정 — 원래 값은 소품이 책상 밖으로 삐져나오고 스탠드 갓이 4 역전 소켓을 가렸다.
+- 스탠드 갓 안쪽 앵커(`propGlowAnchor` y=1.53)로 기존 호박색 PointLight·전구·halo·cone을 옮겨 붙였다.
+- 증빙: `_preview/meshy_evidence/01_settings_6lite_CCBY_10cost.png`(6 Lite·CC BY 4.0·10크레딧 설정) ~ `11_lamp_download_done_x1.png`(다운로드 x4→x3→x2→x1 순차).
 
 ## 파일
 
 | 파일 | 크기 | 설명 |
 |---|---|---|
-| `index.html` | 163,187 B (2,668행) | UI·CSS·three.js 장면·GLB 소품 로더·오디오·게임 로직 전체 (단일 파일) |
-| `qa.py` | 66,050 B (923행) | Playwright QA **194개 체크** + 스크린샷 4장 + 오디오/벨 스펙트럼 프로브 |
-| `assets/vintage_rotary_phone.glb` | (미포함) | Meshy 6 Lite 다이얼 전화기 — 브라우저 차단으로 미생성, 절차 도형 폴백 |
-| `assets/swivel_desk_chair.glb` | (미포함) | Meshy 6 Lite 회전의자 — 〃 |
-| `assets/desk_lamp.glb` | (미포함) | Meshy 6 Lite 책상 스탠드 — 〃 |
-| `assets/props_manifest.json` | — | 경량화 전후 삼각형 수·용량 기록 (QA가 읽음) — GLB 추가 시 생성 |
+| `index.html` | 163,286 B (2,671행) | UI·CSS·three.js 장면·GLB 소품 로더·오디오·게임 로직 전체 (단일 파일) |
+| `qa.py` | 67,735 B (952행) | Playwright QA **201개 체크** + 스크린샷 4장 + 오디오/벨 스펙트럼 프로브 (섹션 선택: `QA_ONLY=main,branches,mobile`) |
+| `assets/vintage_rotary_phone.glb` | 192,912 B | Meshy 6 Lite 다이얼 전화기 (원본 119,110 tris → 8,000 tris) |
+| `assets/swivel_desk_chair.glb` | 240,576 B | Meshy 6 Lite 회전의자 (84,840 → 10,000 tris) |
+| `assets/desk_lamp.glb` | 192,816 B | Meshy 6 Lite 책상 스탠드 (66,198 → 8,000 tris) |
+| `assets/props_manifest.json` | 873 B | 경량화 전후 삼각형 수·용량 기록 (QA가 읽음) |
 | `vendor/three.module.min.js` | 691,648 B | three.js r170 (horong-xr 사본과 바이트 동일) |
 | `vendor/GLTFLoader.js` · `vendor/BufferGeometryUtils.js` | 110,266 B · 31,768 B | three.js r170 addons 로컬 사본 (import 경로만 상대 경로로 수정) |
-| `_preview/v3_01_desk_props_desktop.png` | 1280×720 | 교환대 + 소품(현재 절차 폴백), 1통 울림·메모장 |
+| `_preview/v3_props_desktop.png` | 1280×720 | 교환대 + **Meshy 소품 3종**, 1통 울림·메모장 (데스크톱) |
+| `_preview/v3_props_mobile.png` | 390×844 DPR2 | 모바일 시작 화면 — 소품 3종이 책상 위·아래에 배치된 그대로 |
+| `_preview/v3_props_closeup.png` | 1,984×672 | 소품 3종 근접(전화기·의자·스탠드) — 오버레이를 끄고 카메라를 각 소품으로 당겨 촬영 |
+| `_preview/v3_01_desk_props_desktop.png` | 1280×720 | QA가 찍는 교환대 + 소품, 1통 울림·메모장 |
 | `_preview/v3_02_dual_ring_round4.png` | 1280×720 | 후반 동시 울림(4 역전 긴급 + 1 부두 보통) + 메모장 |
 | `_preview/v3_03_mobile_play.png` | 390×844 | 모바일 동시 울림 1구간 — 카드가 소켓·소품을 가리지 않음 |
 | `_preview/v3_04_ending_5calls.png` | 1280×720 | 5행 교환 기록 + `반전 단서 4/4 수집` 엔딩 |
@@ -112,7 +120,8 @@ python3 tools/decimate_props.py
 
 ## QA 요약
 
-- 최근 실행(`_preview/qa_report.json`): **194개 중 174개 통과**. 실패 20개는 전부 Meshy GLB 3종 부재(404·폴백 상태)에서 오는 검사(소품 로드·`props_manifest.json`·해당 404의 콘솔/네트워크)뿐이고, 게임 로직·레이아웃·오디오 검사는 전부 통과.
+- 최근 실행(`_preview/qa_report.json`, 2027-01-02): **201개 중 201개 전부 통과**(실패 0) · 콘솔 오류 0 · 네트워크 24건 전부 200/204, 외부 요청 0.
+- 소품 검사: 3개 GLB HTTP 200·로드, 경량화(≤20,000 tris)와 매니페스트 크기 일치, 램프 빛 앵커가 GLB 갓 안쪽(y=1.53), 절차 도형 phone/chair/lampGroup 숨김, 배치 스케일(전화 0.25m·의자 0.94m·스탠드 0.58m).
 - 데스크톱 1280×720 · 모바일 390×844 DPR2 터치. 가로 넘침 0, 외부 요청 0, 클리핑 0.
 - 5통 전체 루프: 1통 드래그(70ms 스프링) → 동시 울림 ①(홀드 0.35x·전환·다시 받기) → 반전 단서 4종 4/4 → 동시 울림 ② → 새벽 → 「엇갈린 인연의 교대」·5행 기록·`4/4 수집`.
 - 상호배타 엔딩 3종 전부 도달: perfect(전부 정연결, `0/4 수집`, 정정 1회) · crossedTwist(4/4) · crossedOdd(5통 전부 엉뚱) · delayed(긴급 26s 만료 → 지연 배지, 5행).
@@ -120,7 +129,8 @@ python3 tools/decimate_props.py
 
 ## 알려진 한계
 
-- Meshy 6 Lite GLB는 무텍스처·단일 메시이며, 색은 런타임 버텍스 컬러(베이클라이트·브라스·월넛)로만 입힌다.
+- Meshy 6 Lite GLB는 무텍스처·단일 메시이며, 색은 런타임 버텍스 컬러(베이클라이트·브라스·월넛)로만 입힌다. 의자 시트·스탠드 갓처럼 위를 향한 면은 장면 조명을 받아 밝게 뜬다(의도된 우드/쿠션 톤이지만 실기기에서 한 번 더 볼 만하다).
+- 모바일 390px 세로 화면에서는 카메라가 소켓 쪽으로 당겨져 전화기·스탠드가 화면 가장자리에서 잘린다(교환대 본체·소켓 가독성 우선이라 v2와 같은 프레이밍).
 - 같은 소켓에 플러그 2개가 꽂히면 +x 7cm 적층(최대 2개) — v2와 동일.
 - 지연된 통화는 되살릴 수 없다(기록에 `지연`으로만 남음). 보류(홀드)는 한 번에 한 통만.
 - 그림자·포스트프로세스 없음(가짜 접촉 그림자 radial 알파), 빗줄기는 InstancedMesh 76개.
