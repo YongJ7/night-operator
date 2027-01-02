@@ -115,7 +115,8 @@ python3 tools/decimate_props.py
 | `_preview/v3_02_dual_ring_round4.png` | 1280×720 | 후반 동시 울림(4 역전 긴급 + 1 부두 보통) + 메모장 |
 | `_preview/v3_03_mobile_play.png` | 390×844 | 모바일 동시 울림 1구간 — 카드가 소켓·소품을 가리지 않음 |
 | `_preview/v3_04_ending_5calls.png` | 1280×720 | 5행 교환 기록 + `반전 단서 4/4 수집` 엔딩 |
-| `_preview/meshy_evidence/` | — | Meshy 생성 화면 증빙 (Z-Axis 툴 어워드용) |
+| `_preview/meshy_evidence/` | — | Meshy 생성 화면 증빙 (Z-Axis 제출용) — `01`~`11` 설정/생성/다운로드 한도, `12`~`15` 적용·라이브 화면 |
+| `_preview/v3_props_live.png` | 1280×720 | 라이브 `https://yongj7.github.io/night-operator/` 헤드리스 확인 화면 |
 | `_preview/qa_report.json` | — | QA 결과·오디오 프로브·네트워크/콘솔 로그 |
 
 ## QA 요약
